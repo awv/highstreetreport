@@ -130,13 +130,21 @@ def main():
 
     rich_snaps = extract_rich_snapshots()
 
+    # Preserve natural street walk order (No.1 -> No.33, Nat. Provincial Bank -> No.84)
+    street_order = [re.sub(r"\b(Nos?)\.\s+(?=\d)", r"\1.", c["address"]) for c in stats["column_metadata"]]
+    doors_data = build_door_timelines()
+    ordered_doors = {a: doors_data[a] for a in street_order if a in doors_data}
+    for a in doors_data:
+        if a not in ordered_doors:
+            ordered_doors[a] = doors_data[a]
+
     payload = {
         "sectors": stats["sectors"],
         "yearly": stats["yearly"],
         "decade_churn": stats["decade_churn"],
         "benchmark_years": BENCHMARK_YEARS,
         "snapshots": rich_snaps,
-        "doors": build_door_timelines(),
+        "doors": ordered_doors,
     }
     payload_json = json.dumps(payload, separators=(",", ":"))
 
