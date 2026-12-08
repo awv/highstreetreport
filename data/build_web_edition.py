@@ -1,0 +1,938 @@
+#!/usr/bin/env python3
+"""
+Builds the unified, self-contained Newport Cornucopia Broadsheet Edition
+at web/index.html — integrating the full flowing editorial report, all six
+embedded high-res SVG plates, and the interactive time-machine & plot explorer.
+"""
+
+import csv
+import json
+import re
+from pathlib import Path
+from parse_and_analyze import classify_chunk, DEMOLISHED_PLOTS, LANDMARKS_AFTER, SECTORS
+
+BASE_DIR = Path("/Users/robgale/.gemini/antigravity/scratch/newport-high-street-cornucopia")
+CSV_PATH = BASE_DIR / "data" / "master_list.csv"
+STATS_PATH = BASE_DIR / "data" / "summary_stats.json"
+WEB_OUT = BASE_DIR / "web" / "index.html"
+
+BENCHMARK_YEARS = [1850, 1885, 1910, 1938, 1960, 1985, 2005, 2026]
+
+
+def extract_rich_snapshots():
+    with open(CSV_PATH, newline="", encoding="utf-8") as f:
+        rows = list(csv.reader(f))
+
+    cols = []
+    side = "East"
+    for i, h in enumerate(rows[1]):
+        if i < 2:
+            continue
+        if i < len(rows[0]) and "Left side up" in rows[0][i]:
+            side = "West"
+        h_clean = h.strip()
+        if h_clean:
+            cols.append((i, h_clean, side))
+        elif i == 95:
+            cols.append((i, "Prince's Chambers", side))
+
+    snaps = {}
+    for r in rows[2:]:
+        if len(r) < 2 or not r[1].strip():
+            continue
+        yr = int(r[1].strip())
+        if yr not in BENCHMARK_YEARS:
+            continue
+        yr_list = []
+        for idx_order, (i, addr, side_name) in enumerate(cols):
+            val = r[i].strip() if i < len(r) else ""
+            dem_info = DEMOLISHED_PLOTS.get(addr)
+            if not val:
+                if dem_info and yr >= dem_info[0]:
+                    sec, sub, occ = "Demolished", dem_info[1], f"Demolished ({dem_info[1]})"
+                else:
+                    sec, sub, occ = "Blank", "Unrecorded / Not Yet Numbered", "Unrecorded"
+            else:
+                lines = [l.strip() for l in val.splitlines() if l.strip()]
+                p_chunk = "\n".join(lines[:2]) if len(lines) >= 2 else lines[0]
+                sec, sub = classify_chunk(p_chunk)
+                if sec in ("UNCLASSIFIED", "Unknown", "Vacant", "Rebuilding") and len(lines) > 2:
+                    sf, subf = classify_chunk(val)
+                    if sf in SECTORS:
+                        sec, sub = sf, subf
+                if sec == "Demolished" or (dem_info and yr >= dem_info[0] and sec in ("Blank", "Unknown")):
+                    sec = "Demolished"
+                occ = lines[0] + (f" — {lines[1]}" if len(lines) > 1 else "")
+            yr_list.append({
+                "a": re.sub(r"\b(Nos?)\.\s+(?=\d)", r"\1.", addr),
+                "s": side_name,
+                "c": sec,
+                "t": sub,
+                "o": occ,
+                "l": LANDMARKS_AFTER.get(addr, ""),
+            })
+        snaps[str(yr)] = yr_list
+    return snaps
+
+
+def plate_figure(stem, alt, caption):
+    return f"""
+    <figure class="report-plate">
+      <div class="plate-frame">
+        <img src="../infographics/{stem}.svg" alt="{alt}" loading="lazy">
+      </div>
+      <figcaption class="plate-actions">
+        <span>{caption}</span>
+        <span class="dl-links">
+          <a href="../infographics/{stem}.svg" download>SVG</a>
+          <a href="../infographics/{stem}.png" download>Retina PNG</a>
+        </span>
+      </figcaption>
+    </figure>
+    """
+
+
+def main():
+    with open(STATS_PATH, encoding="utf-8") as f:
+        stats = json.load(f)
+
+    rich_snaps = extract_rich_snapshots()
+
+    payload = {
+        "sectors": stats["sectors"],
+        "yearly": stats["yearly"],
+        "decade_churn": stats["decade_churn"],
+        "benchmark_years": BENCHMARK_YEARS,
+        "snapshots": rich_snaps,
+    }
+    payload_json = json.dumps(payload, separators=(",", ":"))
+
+    html_content = f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Changing Soul of Newport High Street (1744–2026) — Newport Cornucopia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=JetBrains+Mono:wght@500;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,400&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  <style>
+    :root {{
+      --paper: #f5efe1;
+      --paper-dark: #eae0ca;
+      --paper-card: #faf6ec;
+      --ink: #1d1914;
+      --ink-muted: #5a4e3f;
+      --accent: #7c1f16;
+      --accent-gold: #9a7432;
+      --rule: #3a3126;
+      --rule-light: rgba(58, 49, 38, 0.25);
+
+      --font-masthead: 'UnifrakturMaguntia', 'Cinzel Decorative', Georgia, serif;
+      --font-headline: 'Playfair Display', Georgia, serif;
+      --font-body: 'Libre Baskerville', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }}
+
+    *, *::before, *::after {{ box-sizing: border-box; }}
+
+    html {{
+      background-color: #dfd4be;
+      color: var(--ink);
+      scroll-behavior: smooth;
+    }}
+
+    body {{
+      margin: 0;
+      padding: clamp(0.75rem, 2.5vw, 2.25rem);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 0.96rem + 0.2vw, 1.1rem);
+      line-height: 1.78;
+    }}
+
+    .broadsheet {{
+      max-inline-size: 76rem;
+      margin-inline: auto;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      box-shadow: 0 18px 45px rgba(29, 25, 20, 0.18);
+      padding: clamp(1.25rem, 3.5vw, 3.5rem);
+      position: relative;
+    }}
+
+    .broadsheet::before {{
+      content: "";
+      position: absolute;
+      inset: 0.55rem;
+      border: 1px solid var(--rule-light);
+      pointer-events: none;
+    }}
+
+    /* Masthead */
+    .masthead {{
+      text-align: center;
+      border-block-end: 3px double var(--rule);
+      padding-block-end: 1.5rem;
+      margin-block-end: 2.25rem;
+    }}
+    .masthead-brand {{
+      font-family: var(--font-masthead);
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.1;
+    }}
+    .masthead-meta {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-block: 1px solid var(--rule);
+      padding-block: 0.45rem;
+      margin-block: 0.75rem 1.35rem;
+    }}
+    .headline {{
+      font-family: var(--font-headline);
+      font-size: clamp(1.9rem, 3.8vw, 3.05rem);
+      font-weight: 900;
+      line-height: 1.14;
+      margin: 0.5rem auto;
+      max-inline-size: 56rem;
+    }}
+    .deck {{
+      font-family: var(--font-body);
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      color: var(--ink-muted);
+      max-inline-size: 52rem;
+      margin: 0.6rem auto 0;
+      font-style: italic;
+    }}
+
+    /* Prose Column */
+    .prose {{
+      max-inline-size: 48rem;
+      margin-inline: auto;
+    }}
+    .prose p {{
+      margin-block: 0 1.35rem;
+    }}
+    .dropcap::first-letter {{
+      float: inline-start;
+      font-family: var(--font-headline);
+      font-size: 3.9rem;
+      font-weight: 900;
+      line-height: 0.84;
+      padding-inline-end: 0.55rem;
+      padding-block-start: 0.2rem;
+      color: var(--accent);
+    }}
+    .prose h2 {{
+      font-family: var(--font-headline);
+      font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+      line-height: 1.22;
+      color: var(--ink);
+      margin-block: 2.6rem 0.85rem;
+      padding-block-end: 0.35rem;
+      border-block-end: 1px solid var(--rule-light);
+    }}
+
+    /* KPI Strip */
+    .kpi-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11.5rem, 1fr));
+      gap: 1rem;
+      margin-block: 0 2.5rem;
+    }}
+    .kpi-card {{
+      background: var(--paper-card);
+      border: 1px solid var(--rule-light);
+      border-inline-start: 4px solid var(--accent);
+      padding: 0.9rem 1.1rem;
+      border-radius: 3px;
+    }}
+    .kpi-num {{
+      font-family: var(--font-headline);
+      font-size: 1.95rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--accent);
+    }}
+    .kpi-label {{
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-block-start: 0.25rem;
+      color: var(--ink);
+    }}
+    .kpi-sub {{
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }}
+
+    /* Embedded Report Plates */
+    .report-plate {{
+      margin: 2.4rem 0;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-light);
+      padding: clamp(0.6rem, 1.5vw, 1.1rem);
+      border-radius: 4px;
+    }}
+    .plate-frame {{
+      background: var(--paper);
+      border: 1px solid var(--rule-light);
+      border-radius: 2px;
+      overflow: hidden;
+    }}
+    .plate-frame img {{
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }}
+    .plate-actions {{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-block-start: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }}
+    .dl-links a {{
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.76rem;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.28rem 0.65rem;
+      border-radius: 3px;
+      margin-inline-start: 0.35rem;
+    }}
+    .dl-links a:hover {{
+      background: var(--accent);
+      color: #fff;
+    }}
+
+    /* Interactive Panels */
+    .interactive-panel {{
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 4px;
+      padding: clamp(1rem, 2.5vw, 1.75rem);
+      margin-block: 2.5rem;
+    }}
+    .section-kicker {{
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-block-end: 0.2rem;
+    }}
+    .panel-title {{
+      font-family: var(--font-headline);
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      margin: 0 0 0.5rem;
+    }}
+    .scrubber-header {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-block-end: 0.85rem;
+    }}
+    .year-readout {{
+      font-family: var(--font-headline);
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }}
+    .era-badge {{
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: var(--paper-dark);
+      color: var(--ink);
+      padding: 0.28rem 0.68rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule-light);
+    }}
+    input[type="range"].year-slider {{
+      inline-size: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 1.75rem;
+    }}
+    .quick-years {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-block: 0.5rem 1.15rem;
+    }}
+    .quick-btn {{
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-light);
+      padding: 0.28rem 0.62rem;
+      border-radius: 3px;
+      cursor: pointer;
+    }}
+    .quick-btn:hover, .quick-btn[aria-pressed="true"] {{
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }}
+    .bar-rows {{ display: grid; gap: 0.45rem; }}
+    .bar-row {{
+      display: grid;
+      grid-template-columns: minmax(9.5rem, 14rem) 1fr 4.8rem;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+    }}
+    @media (max-width: 560px) {{
+      .bar-row {{ grid-template-columns: 1fr 4.2rem; }}
+      .bar-track-wrap {{ grid-column: 1 / -1; }}
+    }}
+    .bar-track-wrap {{
+      background: var(--paper-dark);
+      height: 1.1rem;
+      border-radius: 2px;
+      overflow: hidden;
+    }}
+    .bar-fill {{ height: 100%; transition: width 0.16s ease-out; }}
+    .bar-val {{
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }}
+
+    /* Door-by-Door Strip Map */
+    .pavement-label {{
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-block: 1rem 0.35rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }}
+    .plot-strip {{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 0.6rem;
+      background: var(--paper);
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+    }}
+    .plot-tile {{
+      inline-size: 2.15rem;
+      block-size: 2.6rem;
+      border: 1px solid rgba(29,25,20,0.2);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.1s ease;
+    }}
+    .plot-tile:hover, .plot-tile:focus-visible {{
+      transform: scale(1.18);
+      z-index: 3;
+      outline: 2px solid var(--ink);
+    }}
+    .landmark-divider {{
+      inline-size: 0.45rem;
+      block-size: 2.6rem;
+      border-inline-start: 2px dashed var(--accent);
+      margin-inline: 2px;
+      align-self: center;
+    }}
+    .inspector-box {{
+      margin-block-start: 0.85rem;
+      padding: 0.85rem 1.05rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-inline-start: 5px solid var(--accent-gold);
+      border-radius: 3px;
+      min-block-size: 4.4rem;
+    }}
+
+    /* Responsive Data Table */
+    .table-wrapper {{
+      overflow: auto;
+      max-inline-size: 100%;
+      max-block-size: min(560px, 78vh);
+      container-type: inline-size;
+      border: 1px solid var(--rule-light);
+      background: var(--paper-card);
+      margin-block: 2rem;
+    }}
+    table.heritage-table {{
+      inline-size: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      --label-2: "Avg Active Plots";
+      --label-3: "Avg Vacant Plots";
+      --label-4: "True Vacancy Rate";
+      --label-5: "10-Yr Ground-Floor Survival";
+      --label-6: "Era Summary";
+    }}
+    table.heritage-table caption {{
+      text-align: start;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.05rem;
+      background: var(--paper-dark);
+      border-block-end: 1px solid var(--rule-light);
+    }}
+    table.heritage-table thead {{
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+      background: var(--paper-dark);
+    }}
+    table.heritage-table th,
+    table.heritage-table td {{
+      padding: 0.6rem 0.85rem;
+      border-block-end: 1px solid var(--rule-light);
+      text-align: start;
+      font-variant-numeric: tabular-nums;
+    }}
+    table.heritage-table tbody th {{
+      position: sticky;
+      inset-inline-start: 0;
+      background: var(--paper-card);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--accent);
+      z-index: 1;
+    }}
+    @container (width < 600px) {{
+      table.heritage-table,
+      table.heritage-table thead,
+      table.heritage-table tbody,
+      table.heritage-table tr,
+      table.heritage-table th,
+      table.heritage-table td {{ display: block; }}
+      table.heritage-table thead {{ display: none; }}
+      table.heritage-table tr {{ margin-block-end: 1rem; border: 1px solid var(--rule-light); }}
+      table.heritage-table tbody th {{ position: sticky; inset-block-start: 0; background: var(--paper-dark); }}
+      table.heritage-table td:nth-child(2)::before {{ content: var(--label-2) ": "; font-weight: 700; }}
+      table.heritage-table td:nth-child(3)::before {{ content: var(--label-3) ": "; font-weight: 700; }}
+      table.heritage-table td:nth-child(4)::before {{ content: var(--label-4) ": "; font-weight: 700; }}
+      table.heritage-table td:nth-child(5)::before {{ content: var(--label-5) ": "; font-weight: 700; }}
+      table.heritage-table td:nth-child(6)::before {{ content: var(--label-6) ": "; font-weight: 700; }}
+    }}
+  </style>
+</head>
+<body>
+  <article class="broadsheet">
+    <header class="masthead">
+      <p class="masthead-brand">Newport Cornucopia</p>
+      <div class="masthead-meta">
+        <span>Special Archival Report</span>
+        <span>1744 – 2026 · 283 Years · 114 Numbered Properties</span>
+        <span>Newport, Monmouthshire</span>
+      </div>
+      <h1 class="headline">The Changing Soul of Newport High Street (1744–2026)</h1>
+      <p class="deck">An archival investigation tracing the changing commercial life of Newport’s oldest thoroughfare across 114 numbered properties and 283 years of recorded trade (1744–2026).</p>
+    </header>
+
+    <section class="kpi-grid" aria-label="Headline archival statistics">
+      <div class="kpi-card">
+        <div class="kpi-num">114 Plots</div>
+        <div class="kpi-label">Numbered Properties</div>
+        <div class="kpi-sub">Across 283 years (1744–2026)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">93 Shops</div>
+        <div class="kpi-label">Edwardian Peak (1906–08)</div>
+        <div class="kpi-sub">Vs. 41 active frontages in 2026</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">41% → 0%</div>
+        <div class="kpi-label">Apparel &amp; Footwear</div>
+        <div class="kpi-sub">33 shops in 1938 · Zero since 2018</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">32 Plots</div>
+        <div class="kpi-label">Lost to Clearances</div>
+        <div class="kpi-sub">21 erased in 1971–72 Old Green</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-num">56.1%</div>
+        <div class="kpi-label">Hospitality &amp; Dining Today</div>
+        <div class="kpi-sub">Pubs, music venues, cafes &amp; food</div>
+      </div>
+    </section>
+
+    <div class="prose">
+      <p class="dropcap">For nearly three centuries, High Street has served as the commercial barometer of Newport. Long before Commercial Street stretched south toward the docks or modern shopping centres reshaped the city’s retail gravity, High Street was the narrow funnel through which almost every traveller, drover, mail coach, and merchant entered Monmouthshire’s rising port town from Newport Bridge. To trace every numbered doorway along its East and West sides from the mid-eighteenth century to 2026 is to watch the economic history of urban Britain play out in miniature on a single Welsh street.</p>
+
+      <p>By collating occupancy records year by year across 114 numbered address plots—walking south down the left-hand East side from <code>No.1</code> by Newport Bridge to <code>No.33</code> toward Westgate, and walking back north up the West side from the <code>National Provincial Bank</code> corner and <code>No.34</code> at Bridge Street to <code>No.84</code> beyond Shaftesbury Street—more than a thousand distinct ground-floor business names emerge across 283 years of recorded trade. Measured strictly across ground-floor frontages, the archive reveals a street that expanded to an Edwardian peak of ninety-three simultaneously trading shops in 1906–1908, dressed generations of South Walians during an interwar menswear boom when over two-fifths of the street sold clothing or shoes, endured the physical amputation of nearly a third of its historic plots during twentieth-century road clearances, and ultimately reinvented itself after the complete disappearance of the high-street clothes shop. Today, more than fifty-six per cent of active ground-floor frontages on High Street are devoted to pubs, live music venues, cafes, and restaurants—a dramatic shift from a century ago, when the street was overwhelmingly a place to buy clothes, boots, and provisions.</p>
+    </div>
+
+    {plate_figure("01_changing_soul_1844_2026", "Plate I: The Changing Soul of Newport High Street (1744–2026)", "<strong>Plate I:</strong> Ground-floor trade sector composition (1844–2026) with the 1744–1843 coaching-inn prologue.")}
+
+    <!-- Interactive Scrubber -->
+    <section class="interactive-panel" aria-labelledby="scrubber-heading">
+      <div class="section-kicker">Interactive Companion · Ground-Floor Trade Mix</div>
+      <h3 id="scrubber-heading" class="panel-title">Inspect High Street Year-by-Year (1844–2026)</h3>
+      <div class="scrubber-header">
+        <div>
+          <span id="yr-display" class="year-readout">1910</span>
+          <span id="yr-era" class="era-badge" style="margin-inline-start:0.75rem;">Edwardian Peak</span>
+        </div>
+        <div id="yr-meta" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-muted);"></div>
+      </div>
+      <input id="yr-slider" class="year-slider" type="range" min="1844" max="2026" value="1910" aria-label="Select year from 1844 to 2026">
+      <div class="quick-years" id="quick-years-bar"></div>
+      <div class="bar-rows" id="sector-bars"></div>
+    </section>
+
+    <div class="prose">
+      <h2>Coaching Inns, River Craft, and Chartist Footsteps (1744–1843)</h2>
+      <p>During the century before annual town directories and systematic street numbering took hold, High Street enters the historical record almost entirely through its great coaching and posting inns. That early prominence does not mean Georgian High Street lacked shops—rather, coaching inns, posting houses, and pubs were the establishments most likely to advertise in early regional newspapers and to be named as venues for auctions, public meetings, and stagecoach departures. The earliest anchor in the archive appears in 1744 at <code>No.1</code>, immediately beside the river crossing, where William Morgan kept the <em>Heathcock Inn</em>. Under a succession of landlords—William Hughes in the 1760s, William Davis in the 1780s, Henry Jones in the 1820s, and John and Sarah Church in the 1840s—the <em>Heathcock</em> greeted arrivals off the bridge for 106 years before evolving into the <em>Bridge Hotel</em> in 1850 and finally falling to bridge-approach widening in 1894. Nine years after the <em>Heathcock</em> first appears, the <em>King’s Head Inn</em> enters the ledger in 1753 at <code>Nos.7</code> and <code>7-8</code>. Outlasting every other commercial name on the street, the <em>King’s Head</em> logged an astonishing 260 active years before closing as a hotel after 2012 and becoming <em>King’s Court Apartments</em> in 2016. Just across Carpenter’s Arms Lane at <code>No.9</code>, Richard Hopkins was keeping the <em>Carpenters Arms</em> by 1785; though wine merchants <em>John Dobell &amp; Co.</em> occupied the primary directory listing on that plot between 1873 and 1952 alongside the pub, a public house still trades there as <em>Carpenters</em> in 2026, spanning 242 years of Newport history.</p>
+
+      <p>Around these timbered inns, early nineteenth-century records offer tentative flashes of a working river port—including a single 1801 entry under <code>No.37</code> noting <em>“John Wells? Carpenter and Boat Builder”</em>, a reminder of how closely the yards behind the West side communicated with the Usk quays and Pillgwenlly wharves. Two decades later, the opening of the <em>Masonic Hall</em> at <code>No.15</code> in 1821 and the publication of <em>Pigot’s Directory</em> in 1822 bring Georgian High Street into sharper focus. Wine merchant David Harrhy, ironmonger Thomas Hawkins at <code>No.45</code>, saddler and harness maker J. Llewelyn Brown at <code>No.46</code>, grocer Peter Napper at <code>No.65</code>, surgeon and county coroner William Brewer at <code>No.66</code>, and bootmaker Morris Morris at <code>No.73</code> already formed the spine of a self-contained market town. Most evocative of all are tentative entries in 1822 and 1830 placing <em>John Frost</em> around <code>Nos.52–53</code>. Long before he marched down Stow Hill at the head of the Chartists toward the Westgate Hotel in November 1839, Newport’s famous draper and reformist mayor was rooted in the daily commercial life of High Street.</p>
+
+      <h2>The Self-Sufficient Victorian Emporium (1844–1889)</h2>
+      <p>By 1844, propelled by the opening of Newport’s Town Dock in 1842 and surging Monmouthshire coal exports, street-wide directory coverage leaps to fifty-seven active ground-floor shops—with not a single vacant frontage recorded. What distinguishes mid-Victorian High Street from any modern shopping street is that it did not merely retail goods manufactured elsewhere; it actively fashioned, cured, stitched, and blended what it sold on the premises. In 1845, four-fifths of the street was dedicated to feeding, clothing, shoeing, or equipping the town and its horse-drawn hinterland.</p>
+
+      <p>A pedestrian strolling High Street in the late 1840s passed currier and tanner William Rees at <code>No.40</code> (succeeded there by tanner W.H. Parsons until 1884), saddlers J. Llewelyn Brown and Edward Daniel, and coachbuilder Lazarus Roberts at <code>No.51</code>. Grocers such as John Morgan at <code>No.36</code> and William Compton at <code>No.57</code> doubled as tallow chandlers, rendering candles behind their provision counters, while Benjamin Jeffreys sold hardware under the emblem of <em>“The Golden Key”</em> at <code>No.18</code> and blacksmiths Hawkins &amp; Webb worked iron at <code>No.45</code>. At <code>No.39</code>, Mary Loder plaited straw bonnets for nearly twenty years, while cabinet makers David Jones (<code>No.26</code>) and Moss &amp; Newman (<code>No.52</code>) furnished growing Victorian parlours.</p>
+
+      <p>Because the archive draws from contemporary newspaper notices as well as directories, it also preserves vivid curiosities of nineteenth-century street life. In 1847, <code>No.55</code> enters the record purely via an advertisement for a <em>“Pointer Dog For Sale, owner unknown”</em>. A year later, bootmaker John Whitchurch at <code>No.16</code> was sharing premises with <em>Signor Morosini, Portrait Painter (Milan)</em>, while <code>No.11</code> briefly housed <em>J.J. Evans &amp; Co.’s India Rubber and Gutta Percha Depot</em> in 1851 before Cornelius Evans turned it into a musical-instrument shop. By 1856, early photographic pioneers Villiers &amp; Andrews had established studios alongside silversmith Nugent Wells at <code>No.59</code>.</p>
+
+      <p>As Newport’s docklands boomed through the 1870s and 1880s, active occupancy climbed steadily from sixty plots to seventy-nine, while ground-floor commercial vacancy averaged a vanishingly small 0.1 per cent across the entire 1880s. Financial institutions began claiming prominent masonry corners—most enduringly at the southern foot of the West side, where the <em>Provincial Banking Corporation</em> opened in 1865 and merged into the <em>National Provincial Bank of England</em> in 1870, establishing the banking house that still trades on the exact same plot as <em>NatWest</em> 162 years later. Over the same decades, the Victorian temperance movement planted alcohol-free rivals directly opposite the street’s coaching taverns, led by C. Lee’s <em>Great Western Coffee Tavern</em> at <code>No.64</code> (1882) and Harry Davies’s <em>Shaftesbury Temperance Hotel</em> and restaurant at <code>Nos.72–73</code> (1894).</p>
+    </div>
+
+    {plate_figure("03_rise_and_extinction_small_multiples", "Plate III: The Rise & Extinction of Everyday High Street Trades", "<strong>Plate III:</strong> Twelve bellwether ground-floor trades tracked across 182 years, from horse-drawn leather crafts to modern hospitality.")}
+
+    <div class="prose">
+      <h2>Edwardian Peak, Chain Tailors, and Glimpses Overhead (1890–1939)</h2>
+      <p>Between 1890 and the outbreak of the First World War, High Street reached the absolute peak of its commercial density. Street-widening works in 1891–93, the bustle of <em>Market Arcade</em> and <em>Newport Arcade</em>, and the addition of numbered commercial frontages along the northern Shaftesbury stretch (<code>Nos.75–84</code> from 1894–95) lifted active ground-floor occupancy to ninety-three shops in 1906–1908, holding above ninety right through the 1910s and 1920s.</p>
+
+      <p>Modern mass retail, media, and entertainment crystallised on High Street during these decades. In 1897, the <em>South Wales Argus</em> moved into <code>No.14</code> (expanding across <code>No.15</code> in 1923), anchoring Newport journalism on the street for the next seventy-two years opposite offices of the <em>Western Mail</em> and the <em>Monmouthshire Evening Post</em>. In 1908, tucked inside <em>Greenland &amp; Co.’s</em> famous <em>“Noah’s Ark Corridor”</em> at <code>No.50</code>, <em>Marks and Spencer</em> operated an early <em>1d Bazaar</em>, while in 1911 <code>No.56</code> flickered to life as the <em>Newport Electric Theatre</em>—renamed the <em>Rialto Cinema</em> in 1920.</p>
+
+      <p>Although this archival project focused primarily on ground-floor shopfronts—meaning upper-floor offices were noted only incidentally when they caught the eye in directory listings or newspaper advertisements, and cannot be used to judge whether upper floors house fewer or more tenants today—those incidental glimpses reveal an evocative layer of named <em>Chambers</em> overhead. Across various years, directory entries refer to <em>Emlyn Chambers</em> (<code>No.38a</code>), <em>Mercantile</em> and <em>High Street Chambers</em> (<code>Nos.51–52</code>), <em>Griffin</em> and <em>Kelvin Chambers</em> (<code>No.27</code>), <em>Winchester Chambers</em> (<code>No.28</code>), <em>Pembroke Chambers</em> (<code>No.30</code>), <em>Queen’s Chambers</em> (<code>No.41</code>), <em>King’s Chambers</em> (<code>No.67</code>), <em>Imperial Chambers</em> (<code>No.70</code>), <em>Shaftesbury Chambers</em> (<code>No.74</code>), <em>Castle Chambers</em> (<code>No.84</code>), and <em>Prince’s Chambers</em> by Station Approach. Within those stairwells worked coal exporters, colliery proprietors, solicitors such as <em>Davis, Lloyd &amp; Wilson</em>, architects <em>Fawckner, Habershon &amp; Co.</em>, dentists, trade unions, and tax inspectors—an intricate professional world operating directly above the drapers and tea rooms below.</p>
+    </div>
+
+    {plate_figure("06_churn_giants_and_chambers", "Plate VI: Chains, Commercial Churn & Glimpses Above the Shops", "<strong>Plate VI:</strong> Ground-floor ten-year business stability, multi-plot consolidation, and qualitative examples of named upper-floor Chambers.")}
+
+    <div class="prose">
+      <p>At street level, the interwar years belonged overwhelmingly to clothing and footwear. As everyday butchery and greengrocery concentrated inside Newport Market or followed tram and bus routes into expanding residential suburbs, regional and national clothing multiples competed fiercely for High Street window space. By 1938, thirty-three of High Street’s eighty active plots—41.3 per cent of the entire street—were occupied by tailors, drapers, milliners, hatters, or shoe shops. <em>Montague Burton</em> simultaneously operated two multi-plot tailoring palaces—one built on the demolished <em>Old Ship Inn</em> site at <code>Nos.20–21</code> in 1929, and a second spanning <code>Nos.31–33</code> from 1935—alongside <em>The Fifty Shilling Tailors</em> (<code>No.19</code>), <em>Alexandre</em> (<code>No.24</code>), <em>Hodges &amp; Sons</em> (<code>Nos.29–30</code>), <em>Weaver to Wearer</em> (<code>Nos.38–38a</code>), local stalwart <em>Masters &amp; Co. (“The Newport Clothiers”, <code>Nos.39–40</code>)</em>, <em>Baker &amp; Manhire</em> (<code>No.40a</code>), <em>E.G. Taylor &amp; Sons</em> (<code>No.43</code>), <em>Kimptons</em> (<code>No.44</code>), <em>G.A. Dunn &amp; Co.</em> (<code>No.48</code>), and footwear rivals <em>W. Evans &amp; Co.</em>, <em>George Oliver</em>, <em>Stead &amp; Simpson</em>, and <em>Trueform</em>. Multi-plot businesses, which had accounted for barely four per cent of frontages in 1850, occupied forty per cent of active plots by 1938. Over the same decade, however, municipal road planners took their first major bite out of the street’s fabric, demolishing <code>Nos.71–77</code> in 1935–36 to widen Shaftesbury Street.</p>
+
+      <h2>Wartime Freeze, Mid-Century Modernity, and the 1972 Bulldozer (1940–1979)</h2>
+      <p>The Second World War locked High Street’s commercial roster in place: fully 85.0 per cent of ground-floor businesses trading in 1940 survived to the end of the decade, the highest ten-year stability rate in the street’s history. Vacant units were pressed into home-front service, most memorably in 1941 when <em>Cadbury’s Food Hints Shop</em> opened at <code>No.50</code> to stage wartime cookery demonstrations, followed by recruiting offices for the Monmouthshire Regiment, the Army, WRAC, and the RAF, and the <em>Newport War Saving Centre</em> in 1946. As peace returned in 1945, <em>British Home Stores</em> took over <code>Nos.25–26</code>, joining <em>W.H. Smith &amp; Son</em> (<code>Nos.35–35a</code>, which had replaced <em>Cordey’s Supply Stores</em> in 1922) at the heart of post-war shopping trips.</p>
+
+      <p>Throughout the 1950s and 1960s, High Street remained prosperous and virtually full, averaging seventy-nine active plots and barely one per cent vacancy. Pre-war milk bars at <code>No.23a</code> (<em>Farmer Giles</em> and <em>Fortsnacks</em>) gave way in 1960 to Newport’s <em>Wimpy Bar</em>, while wireless, television, and record shops—<em>Max Stone</em>, <em>Rediffusion</em>, <em>Boyds of Bond Street</em>, <em>Godfrey &amp; Co.</em>, and later <em>Spillers Records</em>—reflected rising household affluence. Even in 1968, when <em>C&amp;A Modes</em> arrived alongside <em>British Home Stores</em> and <em>Watches of Switzerland</em>, few shoppers would have guessed how abruptly the northern streetscape was about to end.</p>
+    </div>
+
+    {plate_figure("02_shrinking_street_and_vacancy", "Plate II: Expansion, Peak & Bulldozer: The Shrinking High Street", "<strong>Plate II:</strong> Active commercial frontages vs. permanently demolished plots and true commercial vacancy rate (1844–2026).")}
+
+    <div class="prose">
+      <p>Between 1971 and 1973, construction of the Old Green Roundabout and its dual-carriageway slip roads severed High Street from Newport Bridge and Newport Castle, permanently bulldozing twenty-one property plots across three separate blocks. On the upper East side, <code>Nos.3–7</code>—including the 107-year-old <em>Old Green Hotel</em>, <em>A.J. Esdaile Opticians</em>, <em>Bannister &amp; Thatcher Chemists</em>, and the <em>Western Mail</em> offices—disappeared completely, leaving the <em>King’s Head</em> at the truncated northern edge. Opposite, on the West side north of Thomas Street, every plot from <code>No.63</code> to <code>No.70</code> (<em>Wallace &amp; Jones</em>, <em>Fussells Sports</em>, <em>National Fur Co.</em>, and <em>Deco-Mart</em>) and from <code>No.78</code> to <code>No.84</code> beyond Shaftesbury Street (<em>Jay’s Furnishing Stores</em>, <em>J. Fletcher Kyrle Antiques</em>, and <em>John Hall Tools</em>) was erased.</p>
+
+      <p>That single engineering intervention provides a crucial methodological warning when reading historical street data: if blank post-1972 cells were counted naively as empty shops, modern High Street would appear half-abandoned, when in truth thirty-two historic plots across the 1894, 1935, 1947, and 1972 schemes ceased physically to exist (and <code>Nos.26–26a</code> were absorbed into Newport Market in 1979). Yet even when measured strictly against surviving buildings, the trauma of the 1972 amputation was unmistakable. Cut off from natural bridge footfall and pulled southward by the new Kingsway shopping precinct, High Street saw its ten-year ground-floor business survival plunge from 67.7 per cent in the 1960s to an all-time low of 31.0 per cent in the 1970s, while true commercial vacancy leapt from 1.4 per cent to 9.0 per cent.</p>
+    </div>
+
+    {plate_figure("04_street_anatomy_strip_map", "Plate IV: Door-by-Door: Four Eras of Newport High Street (1850–2026)", "<strong>Plate IV:</strong> Plot-by-plot spatial elevation across East and West sides across four benchmark eras (1850, 1910, 1960, and 2026).")}
+
+    <!-- Interactive Door-by-Door Explorer -->
+    <section class="interactive-panel" aria-labelledby="map-heading">
+      <div class="section-kicker">Interactive Street Walk · Eight Benchmark Snapshots</div>
+      <h3 id="map-heading" class="panel-title">Inspect Every Doorway Along East &amp; West Sides</h3>
+      <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Switch between eight benchmark years and hover or click any property tile from <strong>No.1</strong> to <strong>No.84</strong> to inspect its ground-floor occupant. Dashed crimson lines mark intersecting arcades and side streets.</p>
+      <div class="quick-years" id="snap-year-btns"></div>
+      <div class="inspector-box" id="plot-inspector" aria-live="polite">
+        <div style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted);">Hover or tap any numbered door tile below to inspect its historical occupant and trade classification.</div>
+      </div>
+      <div class="pavement-label">
+        <span>East Side (“Left Side Down from Bridge”: Nos.1 → 33)</span>
+        <span style="color:var(--accent-gold);">North (Bridge) → South (Westgate)</span>
+      </div>
+      <div class="plot-strip" id="strip-east"></div>
+      <div class="pavement-label">
+        <span>West Side (“Left Side Up from Bridge Street”: Nat. Prov. Bank &amp; Nos.34 → 84)</span>
+        <span style="color:var(--accent-gold);">South (Bridge St) → North (Shaftesbury St)</span>
+      </div>
+      <div class="plot-strip" id="strip-west"></div>
+    </section>
+
+    <div class="prose">
+      <h2>Extinction of the Clothes Shop and Rise of the Pub &amp; Hospitality Street (1980–2026)</h2>
+      <p>Over the past forty-five years, pushed by out-of-town retail parks, online commerce, and the southward shift of chain retail into <em>Friars Walk</em> in 2015, High Street experienced a wholesale inversion of its commercial identity. One after another, the traditional retail trades that had defined Victorian and mid-century Newport vanished from its sides. High Street’s last butcher, <em>Dewhurst</em> at <code>No.31</code>, closed after 1992 (succeeded on the same plot by <em>Greggs</em> in 1994). Dedicated shoe shops disappeared in the 1990s, followed by shoe-repairer <em>Footnotes</em> at <code>No.24a</code> in 2011. <em>W.H. Smith &amp; Son</em> departed <code>Nos.35–35a</code> after sixty-two years in 1984—making way for <em>McDonald’s</em> in 1988—while <em>Tandy Electronics</em>, <em>Gamlins Music</em>, and eventually long-serving newsagent <em>Supercigs / Supernews</em> (<code>No.32</code>, after 2023) followed them into history.</p>
+
+      <p>Most extraordinary of all was the fate of clothing and drapery. Having commanded forty-one per cent of the entire street in 1938 and thirty-seven per cent as late as 1960, Apparel, Drapery &amp; Footwear shrank to eight plots in 1985 and four plots in 2005. By 2012, for the first time since directory records began, there was not a single clothing or shoe shop trading on Newport High Street; apart from a brief appearance by handbag and accessories shop <em>Bibi Bags</em> at <code>No.28</code> between 2015 and 2017, the sector that once ruled the street has stood at zero plots for nine consecutive years through 2026.</p>
+
+      <p>In place of comparison goods, High Street rebuilt itself around experiences, services, and social gathering that cannot be replicated online. Culinary diversification arrived early at <code>No.11a</code>, where <em>Moti Raj Tandoori Restaurant</em> opened in 1979, followed by <em>Mughal Empire</em> and <em>Popadoms</em> at <code>No.11</code> (trading continuously for twenty-four years since 2003), alongside fast-food mainstays <em>McDonald’s</em> and <em>Greggs</em>, and specialist grocers <em>BR Stores</em> and <em>Classic African Foods</em>. Around the turn of the millennium, a wave of late-night bars and clubs (<em>Yates’s Wine Lodge</em>, <em>Chicago Rock</em>, <em>Edwards</em>, <em>Reflex</em>, <em>The Old Monk</em>, <em>La Bamba</em>) briefly drove commercial vacancy all the way back down to zero per cent in 2003, though rapid rebranding left 1990s and 2010s business survival rates hovering around thirty-five to thirty-nine per cent.</p>
+
+      <p>Out of that churn, however, a far more distinctive independent cultural corridor has taken root over the past decade. In 2017, grassroots music venue <em>Le Pub</em> moved into the old <em>South Wales Argus</em> press building at <code>Nos.14–15</code>, joining rock bar <em>McCann’s</em> (<code>No.10</code>) and historic pub survivors <em>Carpenters</em> (<code>No.9</code>) and <em>Ye Olde Murenger House</em> (<code>No.53</code>). Though <em>Ye Olde Murenger House</em> is often popularly cited as Newport’s oldest pub, it is not—earlier records link the building to a 1700s pub called the <em>Fleur de Lys</em>—and this archive specifically records the period it traded under the <em>Murenger House</em> name (from 1912 as a pub and restaurant, after confectioners Ewins used the building name from 1869). Opposite the regenerated Newport Market arcade, the four-plot frontage at <code>Nos.22–25</code>—revived as <em>Urban Tap House</em> and <em>Tiny Rebel</em> from 2015 to 2024—has transitioned in 2026 into <em>Low and Slow BBQ Restaurant</em>. Most symbolically of all, in 2025 the grand three-plot former <em>General Post Office</em> building at <code>Nos.60–62</code> reopened after years of post-nightclub dormancy as <em>The Corn Exchange</em> live music venue. Alongside hair and beauty studios (<em>Riff Raff</em>, <em>Harrison Rabbitt</em>, <em>VJ Nails</em>), <em>The Optic Shop</em>, charity and gaming outlets (<em>Tenovus</em>, <em>St David’s Hospice Care</em>, <em>Betfred</em>, <em>Stardust</em>), <em>Careers Wales</em>, and 162-year banking survivor <em>NatWest</em>, multi-plot hospitality and cultural venues now anchor fifty-six per cent of High Street’s occupied frontages. Commercial vacancy remains a genuine challenge—fourteen of fifty-five surviving commercial plots (25.5 per cent) stand vacant in 2026—yet that figure has already begun to ease from its 2025 peak of 29.1 per cent as larger historic buildings find new communal purpose.</p>
+    </div>
+
+    {plate_figure("05_centurions_and_stalwarts", "Plate V: The Centurions & Stalwarts of High Street (1744–2026)", "<strong>Plate V:</strong> Lifespan timeline of twenty-six of High Street’s longest-running ground-floor inns, banks, and merchants.")}
+
+    <div tabindex="0" role="region" aria-labelledby="decade-caption" class="table-wrapper">
+      <table class="heritage-table">
+        <caption id="decade-caption">Decadal Ground-Floor Ledger of Newport High Street (1850s–2020s)</caption>
+        <thead>
+          <tr>
+            <th scope="col">Decade</th>
+            <th scope="col">Avg Active Plots</th>
+            <th scope="col">Avg Vacant Plots</th>
+            <th scope="col">True Vacancy Rate</th>
+            <th scope="col">10-Yr Ground-Floor Survival</th>
+            <th scope="col">Era Summary</th>
+          </tr>
+        </thead>
+        <tbody id="decade-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <h2>Research Notes: How This Archive Was Compiled</h2>
+      <p>Building this continuous timeline of High Street required years of manual checking and cross-referencing across overlapping historical sources. Prior to the arrival of trade directories, eighteenth-century evidence comes from advertisements published in early regional newspapers such as <em>The Gloucester Journal</em>, which offer invaluable glimpses of High Street’s earliest inns, auctions, and coaching houses. The first street directories appeared in 1822, but between 1822 and the mid-1860s most entries lacked numbered street addresses; placing businesses onto specific plots during those decades meant cross-referencing directory names against contemporary advertisements in the <em>Monmouthshire Merlin</em>.</p>
+
+      <p>From the 1870s onwards, the backbone of the dataset was compiled by working systematically through every surviving street directory in Newport Library, recording each business predominantly with a focus on ground-floor shops while also noting many upper-floor tenants in the street’s named chambers. Where directories had missing years or gaps, entries were either inferred with care or cross-referenced against newspaper advertisements. When street directories ceased publication in the 1970s, <strong>Goad insurance maps</strong> became a primary source for tracking the 1980s through the 2000s; telephone directories and the <em>Yellow Pages</em> were also consulted, though they yielded little useful detail for filling specific gaps.</p>
+
+      <p>Throughout the master spreadsheet, any entry marked with a question mark (<code>?</code>) indicates that a business was likely trading on that plot at the time, though it cannot be confirmed beyond doubt. Similarly, while other businesses and residents are known to have been active on High Street in the late eighteenth and early nineteenth centuries, they have been omitted where they cannot be pinpointed reliably to a specific property.</p>
+
+      <h2>Methodological Note</h2>
+      <p>Every cell in the master archive was parsed and classified across ten commercial macro-sectors and thirty-four sub-trades with zero unclassified entries remaining. Because the archival collation focused on ground-floor commercial premises, all quantitative metrics—sector frontage shares, distinct-business totals, multi-plot consolidation, institutional longevity rankings, and decadal ten-year survival rates—are calculated strictly from primary ground-floor occupants. Upper-floor offices and named <em>Chambers</em> were recorded only incidentally where historical sources drew attention to them, and are therefore treated strictly as qualitative historical context without implying any upward or downward trend in upper-floor occupancy today.</p>
+
+      <p>Similarly, physical streetscape clearances (<code>Nos.1–2</code> in 1893–96; <code>Nos.71–77</code> in 1935–36; <code>Nos.58–59</code> absorbed in the 1947 Post Office rebuild; and <code>Nos.3–7</code>, <code>63–70</code>, and <code>78–84</code> demolished for the Old Green Interchange in 1971–73) as well as non-shop conversions (<code>Nos.26–26a</code> into Newport Market and <code>No.7-8</code> into residential apartments) are separated explicitly from empty retail units so that commercial vacancy rates measure genuine vacant shopfronts as a proportion of extant commercial buildings in every year. Because surviving records prior to 1844 consist primarily of inn recognizances and selective regional directories rather than door-by-door street surveys, proportional charts begin in 1844 while preserving 1744–1843 as High Street’s Georgian prologue.</p>
+    </div>
+
+    <footer style="border-block-start: 3px double var(--rule); margin-block-start: 2.5rem; padding-block-start: 1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-muted);">
+      <span><strong>Newport Cornucopia</strong> · Newport High Street Archival Report (1740–2026)</span>
+      <span>Ground-Floor Commercial Analysis &amp; Six Archival Plates</span>
+    </footer>
+  </article>
+
+  <script>
+    const DATA = {payload_json};
+
+    const SECTOR_COLORS = {{
+      "Apparel, Drapery & Footwear": "#7C1F16",
+      "Home, Hardware & Craft Makers": "#A65A2A",
+      "Food, Grocery & Provisions": "#C89632",
+      "Specialist Retail, Print & Luxury": "#2E6B6E",
+      "Finance, Legal & Professional": "#274059",
+      "Civic, Postal, Media & Utilities": "#6E5073",
+      "Health, Optical & Personal Care": "#547D58",
+      "Charity, Discount & Betting": "#C86446",
+      "Cafes, Dining & Fast Food": "#DF8A3B",
+      "Pubs, Inns, Hotels & Nightlife": "#1B5742"
+    }};
+
+    const STATE_BG = {{
+      "Vacant": "#D94E3B",
+      "Rebuilding": "#D1B375",
+      "Market/Residential": "#7A8B99",
+      "Demolished": "#CFC5B2",
+      "Unknown": "#E6DEC9",
+      "Blank": "#F0E9D8"
+    }};
+
+    const DECADE_NOTES = {{
+      "1850s": "Early Victorian market town: grocers, drapers, saddlers & coaching inns",
+      "1860s": "Arcade construction, curriers, bootmakers & Provincial Bank corner (1865)",
+      "1870s": "National Provincial Bank merger & rebuilding of mid-street blocks",
+      "1880s": "Booming port wealth; 79 active plots, 0.1% vacancy, coffee taverns",
+      "1890s": "Street widening & northern Shaftesbury extension (Nos.75–84)",
+      "1900s": "All-time peak (93 active shops); Marks & Spencer 1d Bazaar (1908)",
+      "1910s": "Newport Electric Theatre cinema opens; high WWI ground-floor stability",
+      "1920s": "W.H. Smith replaces Cordey's; Montague Burton & national multiples grow",
+      "1930s": "Apparel hits 41% of street; Nos.71–77 cleared for Shaftesbury St",
+      "1940s": "Wartime freeze (85% 10-yr survival); BHS & Cadbury's Food Hints Shop",
+      "1950s": "Post-war full occupancy (1% vacancy); milk bars, radio & TV dealers",
+      "1960s": "Wimpy Bar, C&A Modes & boutiques; calm before the 1972 road scheme",
+      "1970s": "1971–72 Old Green bulldozer erases 21 plots; survival plunges to 31%",
+      "1980s": "McDonald's arrives (1988); traditional food & drapery retreat",
+      "1990s": "Recession vacancy (15.6%) & rapid pub/bar rebranding wave",
+      "2000s": "Millennium nightlife boom; vacancy drops to 0% in 2003",
+      "2010s": "Friars Walk shift (2015); last clothing shop closes; Le Pub & Tiny Rebel",
+      "2020s": "Hospitality & dining hit 56%; Corn Exchange music venue opens (2025)"
+    }};
+
+    const slider = document.getElementById('yr-slider');
+    const yrDisplay = document.getElementById('yr-display');
+    const yrEra = document.getElementById('yr-era');
+    const yrMeta = document.getElementById('yr-meta');
+    const barsContainer = document.getElementById('sector-bars');
+    const quickBar = document.getElementById('quick-years-bar');
+
+    const QUICK_YRS = [1845, 1875, 1906, 1927, 1938, 1960, 1973, 1988, 2003, 2018, 2026];
+    QUICK_YRS.forEach(y => {{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quick-btn';
+      b.textContent = y;
+      b.addEventListener('click', () => {{
+        slider.value = y;
+        renderYear(y);
+      }});
+      quickBar.appendChild(b);
+    }});
+
+    function eraName(y) {{
+      if (y < 1870) return "Early/Mid-Victorian Market Street";
+      if (y < 1901) return "Late-Victorian Port & Arcade Expansion";
+      if (y < 1919) return "Edwardian Peak & WWI";
+      if (y < 1940) return "Interwar Chain Tailors & Street Widening";
+      if (y < 1971) return "Post-War Austerity to Mid-Century Boom";
+      if (y < 1995) return "Post-Old Green Demolition & Retail Shift";
+      if (y < 2015) return "Millennium Nightlife & Hospitality Wave";
+      return "Contemporary Hospitality, Salons & Live Music";
+    }}
+
+    function renderYear(yr) {{
+      const yd = DATA.yearly[String(yr)];
+      if (!yd) return;
+      yrDisplay.textContent = yr;
+      yrEra.textContent = eraName(yr);
+      const denom = yd.active_plots + yd.vacant;
+      const vacPct = denom > 0 ? ((100 * yd.vacant) / denom).toFixed(1) : "0.0";
+      yrMeta.textContent = `Active Frontages: ${{yd.active_plots}} · Distinct Ground-Floor Shops: ${{yd.distinct_businesses}} · Vacant: ${{yd.vacant}} (${{vacPct}}%)`;
+
+      Array.from(quickBar.children).forEach(btn => {{
+        btn.setAttribute('aria-pressed', Number(btn.textContent) === Number(yr) ? 'true' : 'false');
+      }});
+
+      const tot = Math.max(1, yd.active_plots);
+      const ordered = [...DATA.sectors].sort((a, b) => yd.sectors[b] - yd.sectors[a]);
+      barsContainer.innerHTML = ordered.map(sec => {{
+        const cnt = yd.sectors[sec] || 0;
+        const pct = ((100 * cnt) / tot).toFixed(1);
+        const col = SECTOR_COLORS[sec] || "#274059";
+        return `<div class="bar-row">
+          <div style="font-weight:700;">${{sec}}</div>
+          <div class="bar-track-wrap"><div class="bar-fill" style="width:${{pct}}%; background:${{col}};"></div></div>
+          <div class="bar-val"><strong>${{cnt}}</strong> (${{pct}}%)</div>
+        </div>`;
+      }}).join('');
+    }}
+
+    slider.addEventListener('input', () => renderYear(Number(slider.value)));
+    renderYear(1910);
+
+    // Door-by-Door Plot Inspector
+    const snapBtnsWrap = document.getElementById('snap-year-btns');
+    const stripEast = document.getElementById('strip-east');
+    const stripWest = document.getElementById('strip-west');
+    const inspector = document.getElementById('plot-inspector');
+
+    function showPlotDetail(yr, item) {{
+      const col = SECTOR_COLORS[item.c] || STATE_BG[item.c] || "#888";
+      const lm = item.l ? ` <span style="color:var(--accent); font-weight:700;">(Next to ${{item.l}})</span>` : "";
+      inspector.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; font-family:var(--font-sans);">
+          <div>
+            <span style="display:inline-block; width:11px; height:11px; border-radius:2px; background:${{col}}; margin-right:6px;"></span>
+            <strong style="font-size:1rem;">${{item.a}} (${{item.s}} Side) in ${{yr}}</strong>${{lm}}
+          </div>
+          <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--accent);">${{item.c}} — ${{item.t}}</span>
+        </div>
+        <div style="font-family:var(--font-body); font-size:0.95rem; margin-top:0.35rem;">${{item.o}}</div>
+      `;
+    }}
+
+    function renderStripMap(yr) {{
+      Array.from(snapBtnsWrap.children).forEach(b => {{
+        b.setAttribute('aria-pressed', Number(b.textContent) === Number(yr) ? 'true' : 'false');
+      }});
+      const items = DATA.snapshots[String(yr)] || [];
+      stripEast.innerHTML = '';
+      stripWest.innerHTML = '';
+
+      items.forEach(item => {{
+        const target = item.s === 'East' ? stripEast : stripWest;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'plot-tile';
+        const bg = SECTOR_COLORS[item.c] || STATE_BG[item.c] || '#EFE7D6';
+        const isDark = Boolean(SECTOR_COLORS[item.c]) || item.c === 'Vacant' || item.c === 'Market/Residential';
+        btn.style.background = bg;
+        btn.style.color = isDark ? '#FFFFFF' : '#5A4E3F';
+        if (item.c === 'Demolished') {{
+          btn.style.backgroundImage = 'repeating-linear-gradient(45deg, #d8ceb8, #d8ceb8 4px, #bfb39b 4px, #bfb39b 6px)';
+        }}
+        const shortAddr = item.a.replace('No.', '').trim().replace('Nat. Provincial Bank', 'NPB').replace("Prince's Chambers", 'PC');
+        btn.textContent = shortAddr;
+        btn.title = `${{item.a}} (${{yr}}): ${{item.o}}`;
+        btn.addEventListener('mouseenter', () => showPlotDetail(yr, item));
+        btn.addEventListener('focus', () => showPlotDetail(yr, item));
+        btn.addEventListener('click', () => showPlotDetail(yr, item));
+        target.appendChild(btn);
+
+        if (item.l && !item.l.startsWith('End of')) {{
+          const div = document.createElement('span');
+          div.className = 'landmark-divider';
+          div.title = item.l;
+          target.appendChild(div);
+        }}
+      }});
+    }}
+
+    DATA.benchmark_years.forEach(yr => {{
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'quick-btn';
+      b.textContent = yr;
+      b.addEventListener('click', () => renderStripMap(yr));
+      snapBtnsWrap.appendChild(b);
+    }});
+    renderStripMap(1910);
+
+    const tbody = document.getElementById('decade-tbody');
+    tbody.innerHTML = DATA.decade_churn.map(d => `
+      <tr>
+        <th scope="row">${{d.decade}}</th>
+        <td>${{d.avg_active_plots}}</td>
+        <td>${{d.avg_vacant_plots}}</td>
+        <td><strong>${{d.vacancy_rate_pct}}%</strong></td>
+        <td>${{d.survival_rate_pct}}% (${{d.survived}}/${{d.biz_start}})</td>
+        <td>${{DECADE_NOTES[d.decade] || ""}}</td>
+      </tr>
+    `).join('');
+  </script>
+</body>
+</html>
+"""
+    WEB_OUT.parent.mkdir(parents=True, exist_ok=True)
+    WEB_OUT.write_text(html_content, encoding="utf-8")
+    print(f"✔ Built unified interactive report at {WEB_OUT} ({len(html_content):,} bytes)")
+
+
+if __name__ == "__main__":
+    main()

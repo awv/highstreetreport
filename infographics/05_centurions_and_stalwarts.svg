@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980">
+  <title>The Centurions &amp; Stalwarts of Newport High Street</title>
+  <defs>
+    <pattern id="diagHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#DED4BE"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ABA08C" stroke-width="2"/>
+    </pattern>
+    <pattern id="vacantHatch" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#FBEAE5"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#D94E3B" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <style>
+    .kicker { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; fill: #7C1F16; }
+    .title { font-family: 'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size: 30px; font-weight: 800; fill: #1D1914; }
+    .subtitle { font-family: 'Libre Baskerville', 'Georgia', 'Baskerville', serif; font-size: 14.5px; fill: #5A4E3F; }
+    .sec-head { font-family: 'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size: 16.5px; font-weight: 700; fill: #1D1914; }
+    .axis-lbl { font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #5A4E3F; }
+    .axis-title { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; fill: #5A4E3F; }
+    .annot-title { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1D1914; }
+    .annot-sub { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 10.8px; fill: #5A4E3F; }
+    .legend-lbl { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 12px; font-weight: 600; fill: #1D1914; }
+    .footer { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11px; fill: #5A4E3F; }
+  </style>
+  <!-- Broadsheet Paper Background & Double Frame -->
+  <rect x="0" y="0" width="1400" height="980" fill="#F5EFE1"/>
+  <rect x="14" y="14" width="1372" height="952" fill="none" stroke="#3A3126" stroke-width="1.5"/>
+  <rect x="19" y="19" width="1362" height="942" fill="none" stroke="#CFC3AC" stroke-width="1"/>
+
+
+  <text x="46" y="48" class="kicker">NEWPORT CORNUCOPIA · PLATE V · INSTITUTIONAL LONGEVITY</text>
+  <text x="1354" y="48" text-anchor="end" class="kicker" style="fill:#9A7432;">HIGH STREET ARCHIVE (1740–2026)</text>
+  <line x1="46" y1="57" x2="1354" y2="57" stroke="#3A3126" stroke-width="1.2"/>
+  <text x="46" y="88" class="title">The Centurions &amp; Stalwarts of High Street (1744–2026)</text>
+  <text x="46" y="111" class="subtitle">Twenty-six of the longest-running inns, merchants, banks, and modern anchors recorded on Newport High Street, ranked by active trading years</text>
+  <line x1="46" y1="124" x2="1354" y2="124" stroke="#CFC3AC" stroke-width="1"/>
+
+<line x1="365.0" y1="154" x2="365.0" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="365.0" y="148" text-anchor="middle" class="axis-lbl">1740</text>
+<line x1="422.6" y1="154" x2="422.6" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="422.6" y="148" text-anchor="middle" class="axis-lbl">1760</text>
+<line x1="480.1" y1="154" x2="480.1" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="480.1" y="148" text-anchor="middle" class="axis-lbl">1780</text>
+<line x1="537.7" y1="154" x2="537.7" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="537.7" y="148" text-anchor="middle" class="axis-lbl">1800</text>
+<line x1="595.2" y1="154" x2="595.2" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="595.2" y="148" text-anchor="middle" class="axis-lbl">1820</text>
+<line x1="652.8" y1="154" x2="652.8" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="652.8" y="148" text-anchor="middle" class="axis-lbl">1840</text>
+<line x1="710.3" y1="154" x2="710.3" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="710.3" y="148" text-anchor="middle" class="axis-lbl">1860</text>
+<line x1="767.9" y1="154" x2="767.9" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="767.9" y="148" text-anchor="middle" class="axis-lbl">1880</text>
+<line x1="825.4" y1="154" x2="825.4" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="825.4" y="148" text-anchor="middle" class="axis-lbl">1900</text>
+<line x1="883.0" y1="154" x2="883.0" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="883.0" y="148" text-anchor="middle" class="axis-lbl">1920</text>
+<line x1="940.5" y1="154" x2="940.5" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="940.5" y="148" text-anchor="middle" class="axis-lbl">1940</text>
+<line x1="998.1" y1="154" x2="998.1" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="998.1" y="148" text-anchor="middle" class="axis-lbl">1960</text>
+<line x1="1055.6" y1="154" x2="1055.6" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="1055.6" y="148" text-anchor="middle" class="axis-lbl">1980</text>
+<line x1="1113.2" y1="154" x2="1113.2" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<text x="1113.2" y="148" text-anchor="middle" class="axis-lbl">2000</text>
+<line x1="1170.7" y1="154" x2="1170.7" y2="877.1999999999999" stroke="#DDD2BC" stroke-width="1"/>
+<line x1="1188.0" y1="154" x2="1188.0" y2="877.1999999999999" stroke="#7C1F16" stroke-width="1.3"/>
+<text x="1188.0" y="148" text-anchor="middle" class="axis-lbl" style="font-weight:700; fill:#7C1F16;">2026</text>
+<line x1="1032.6" y1="154" x2="1032.6" y2="877.1999999999999" stroke="#7C1F16" stroke-dasharray="3,3" stroke-width="1.1"/>
+<rect x="46" y="164.0" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="183.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 1.</text>
+<text x="82" y="183.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">King&#x27;s Head Inn / Hotel</text>
+<rect x="402.4" y="171.0" width="745.3" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="182.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">260 yrs (1753–2012)</text>
+<text x="408.4" y="182.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; font-weight:700; fill:#FFF;">No.7, No.7-8</text>
+<text x="54" y="210.2" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 2.</text>
+<text x="82" y="210.2" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">The Greyhound</text>
+<rect x="661.4" y="198.2" width="518.0" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="209.7" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">181 yrs (1843–2023)</text>
+<text x="655.4" y="209.2" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.49</text>
+<rect x="46" y="218.4" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="237.4" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 3.</text>
+<text x="82" y="237.4" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">NatWest / National Provincial Bank ★</text>
+<rect x="724.7" y="225.4" width="463.3" height="15" rx="3" fill="#274059" fill-opacity="0.9"/>
+<text x="1198" y="236.9" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">162 yrs (1865–Present)</text>
+<text x="718.7" y="236.4" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">Nat. Provincial Bank</text>
+<text x="54" y="264.6" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 4.</text>
+<text x="82" y="264.6" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Tredegar Arms Hotel</text>
+<rect x="641.3" y="252.6" width="454.7" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="264.1" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">159 yrs (1836–1994)</text>
+<text x="635.3" y="263.6" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.54</text>
+<rect x="46" y="272.8" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="291.8" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 5.</text>
+<text x="82" y="291.8" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Taylor&#x27;s / E.G. Taylor &amp; Sons (Drapers)</text>
+<rect x="647.0" y="279.8" width="365.5" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="291.3" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">128 yrs (1838–1965)</text>
+<text x="641.0" y="290.8" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.41, No.43</text>
+<text x="54" y="319.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 6.</text>
+<text x="82" y="319.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">General Post Office</text>
+<rect x="678.7" y="307.0" width="371.2" height="15" rx="3" fill="#6E5073" fill-opacity="0.9"/>
+<text x="1198" y="318.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">127 yrs (1849–1978)</text>
+<text x="672.7" y="318.0" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.26, No.26a…</text>
+<rect x="46" y="327.2" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="346.2" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 7.</text>
+<text x="82" y="346.2" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Carpenters Arms ★</text>
+<rect x="494.5" y="334.2" width="693.5" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="345.7" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">121 yrs (1785–Present)</text>
+<text x="488.5" y="345.2" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.9</text>
+<text x="54" y="373.4" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 8.</text>
+<text x="82" y="373.4" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Ye Olde Murenger House (Pub &amp; Restaurant) ★</text>
+<rect x="860.0" y="361.4" width="328.0" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="372.9" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">114 yrs (1912–Present)</text>
+<text x="854.0" y="372.4" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.53</text>
+<rect x="46" y="381.6" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="400.6" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;"> 9.</text>
+<text x="82" y="400.6" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Old Green Inn / Hotel</text>
+<rect x="724.7" y="388.6" width="305.0" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="400.1" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">107 yrs (1865–1971)</text>
+<text x="718.7" y="399.6" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.2, No.3</text>
+<text x="54" y="427.79999999999995" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">10.</text>
+<text x="82" y="427.79999999999995" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Heathcock Inn</text>
+<rect x="376.5" y="415.79999999999995" width="302.2" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="427.29999999999995" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">106 yrs (1744–1849)</text>
+<text x="382.5" y="426.79999999999995" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; font-weight:700; fill:#FFF;">No.1</text>
+<rect x="46" y="436.0" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="455.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">11.</text>
+<text x="82" y="455.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">George Oliver (Bootmaker)</text>
+<rect x="759.2" y="443.0" width="284.9" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="454.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">100 yrs (1877–1976)</text>
+<text x="753.2" y="454.0" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.27a, No.42</text>
+<text x="54" y="482.2" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">12.</text>
+<text x="82" y="482.2" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Bunch of Grapes</text>
+<rect x="641.3" y="470.2" width="267.6" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="481.7" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">94 yrs (1836–1929)</text>
+<text x="635.3" y="481.2" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.17, No.18</text>
+<rect x="46" y="490.4" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="509.4" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">13.</text>
+<text x="82" y="509.4" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Hodges &amp; Sons (Clothiers)</text>
+<rect x="831.2" y="497.4" width="256.1" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="508.9" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">90 yrs (1902–1991)</text>
+<text x="825.2" y="508.4" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.30, No.31…</text>
+<text x="54" y="536.5999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">14.</text>
+<text x="82" y="536.5999999999999" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">John Dobell &amp; Co. (Wine Merchants)</text>
+<rect x="747.7" y="524.5999999999999" width="244.6" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="536.0999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">86 yrs (1873–1958)</text>
+<text x="741.7" y="535.5999999999999" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.9</text>
+<rect x="46" y="544.8" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="563.8" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">15.</text>
+<text x="82" y="563.8" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">W. Evans &amp; Co. (Bootmakers)</text>
+<rect x="788.0" y="551.8" width="238.8" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="563.3" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">84 yrs (1887–1970)</text>
+<text x="782.0" y="562.8" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.12, No.13</text>
+<text x="54" y="591.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">16.</text>
+<text x="82" y="591.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Baker &amp; Manhire (Drapers)</text>
+<rect x="759.2" y="579.0" width="233.1" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="590.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">82 yrs (1877–1958)</text>
+<text x="753.2" y="590.0" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.40a</text>
+<rect x="46" y="599.2" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="618.2" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">17.</text>
+<text x="82" y="618.2" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Old Ship Inn</text>
+<rect x="672.9" y="606.2" width="224.5" height="15" rx="3" fill="#1B5742" fill-opacity="0.9"/>
+<text x="1198" y="617.7" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">76 yrs (1847–1925)</text>
+<text x="666.9" y="617.2" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.21</text>
+<text x="54" y="645.4" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">18.</text>
+<text x="82" y="645.4" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Greenland &amp; Co. (Noah&#x27;s Ark)</text>
+<rect x="716.1" y="633.4" width="212.9" height="15" rx="3" fill="#2E6B6E" fill-opacity="0.9"/>
+<text x="1198" y="644.9" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">75 yrs (1862–1936)</text>
+<text x="710.1" y="644.4" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.38, No.39…</text>
+<rect x="46" y="653.5999999999999" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="672.5999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">19.</text>
+<text x="82" y="672.5999999999999" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Masters &amp; Co. (The Newport Clothiers)</text>
+<rect x="776.5" y="660.5999999999999" width="212.9" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="672.0999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">75 yrs (1883–1957)</text>
+<text x="770.5" y="671.5999999999999" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.39, No.40</text>
+<text x="54" y="699.8" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">20.</text>
+<text x="82" y="699.8" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">John Henry Dean</text>
+<rect x="825.4" y="687.8" width="212.9" height="15" rx="3" fill="#7C1F16" fill-opacity="0.9"/>
+<text x="1198" y="699.3" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">75 yrs (1900–1974)</text>
+<text x="819.4" y="698.8" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.16</text>
+<rect x="46" y="708.0" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="727.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">21.</text>
+<text x="82" y="727.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Edward Hall &amp; Sons (Grocers)</text>
+<rect x="747.7" y="715.0" width="210.1" height="15" rx="3" fill="#C89632" fill-opacity="0.9"/>
+<text x="1198" y="726.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">74 yrs (1873–1946)</text>
+<text x="741.7" y="726.0" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.28</text>
+<text x="54" y="754.1999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">22.</text>
+<text x="82" y="754.1999999999999" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">South Wales Argus</text>
+<rect x="816.8" y="742.1999999999999" width="204.3" height="15" rx="3" fill="#6E5073" fill-opacity="0.9"/>
+<text x="1198" y="753.6999999999999" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">72 yrs (1897–1968)</text>
+<text x="810.8" y="753.1999999999999" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.14, No.15</text>
+<rect x="46" y="762.4" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="781.4" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">23.</text>
+<text x="82" y="781.4" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Lloyds Bank</text>
+<rect x="903.1" y="769.4" width="201.4" height="15" rx="3" fill="#274059" fill-opacity="0.9"/>
+<text x="1198" y="780.9" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">71 yrs (1927–1997)</text>
+<text x="897.1" y="780.4" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.55</text>
+<text x="54" y="808.6" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">24.</text>
+<text x="82" y="808.6" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Edgar Fennell (Fishmonger)</text>
+<rect x="701.7" y="796.6" width="192.8" height="15" rx="3" fill="#C89632" fill-opacity="0.9"/>
+<text x="1198" y="808.1" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">68 yrs (1857–1924)</text>
+<text x="695.7" y="807.6" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.11</text>
+<rect x="46" y="816.8" width="1308" height="27.2" fill="#FAF6EC" fill-opacity="0.65"/>
+<text x="54" y="835.8" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">25.</text>
+<text x="82" y="835.8" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">McDonald&#x27;s ★</text>
+<rect x="1078.7" y="823.8" width="109.3" height="15" rx="3" fill="#DF8A3B" fill-opacity="0.9"/>
+<text x="1198" y="835.3" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">39 yrs (1988–Present)</text>
+<text x="1072.7" y="834.8" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.35, No.35a</text>
+<text x="54" y="863.0" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; fill:#5A4E3F;">26.</text>
+<text x="82" y="863.0" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:12px; font-weight:700; fill:#1D1914;">Greggs ★</text>
+<rect x="1095.9" y="851.0" width="92.1" height="15" rx="3" fill="#C89632" fill-opacity="0.9"/>
+<text x="1198" y="862.5" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:10.5px; font-weight:600; fill:#1D1914;">33 yrs (1994–Present)</text>
+<text x="1089.9" y="862.0" text-anchor="end" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:9.5px; fill:#5A4E3F;">No.31</text>
+<rect x="46" y="889.1999999999999" width="1308" height="52" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<text x="64" y="910.1999999999999" class="annot-title"><tspan style="fill:#7C1F16;">★ Trading in 2026</tspan>  ·  11 “Centurions” have logged 100+ active years on High Street (led by King’s Head Hotel at 260 years and The Greyhound at 181 years).</text>
+<text x="64" y="928.1999999999999" class="annot-sub">Note: Carpenters Arms (No.9) spans 242 years (1785–2026); from 1873–1952 directories listed wine merchants John Dobell &amp; Co. on the frontage alongside the historic pub.</text>
+
+  <line x1="46" y1="932" x2="1354" y2="932" stroke="#CFC3AC" stroke-width="1"/>
+  <text x="46" y="950" class="footer">Source: Newport High Street Master Archive (1740–2026). Dashed red vertical line marks the 1972 Old Green demolition.</text>
+  <text x="1354" y="950" text-anchor="end" class="footer" style="font-weight:700; fill:#7C1F16;">NEWPORT CORNUCOPIA</text>
+</svg>
