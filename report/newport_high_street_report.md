@@ -78,6 +78,16 @@ Out of that churn, however, a far more distinctive independent cultural corridor
 
 ---
 
+## The Two Sides of High Street and Chameleon Doorways
+
+Comparing the two sides of High Street reveals a striking modern asymmetry. During the Edwardian peak of 1910, the longer West side (`Nat. Provincial Bank` and `Nos.34–84`) supported fifty-three active ground-floor shops alongside thirty-seven on the East side (`Nos.1–33`), with barely two vacancies across the entire thoroughfare. Today, however, commercial vacancy is distributed very unevenly: in 2026, the East side carries nine vacant plots against seventeen active frontages (a **34.6 per cent** vacancy rate), more than double the West side’s five vacant plots against twenty-four active frontages (**17.2 per cent**). Whereas East-side vacancies cluster in smaller single-frontage units such as `Nos.16–18`, `20–21`, and `27–28`, the West side is anchored by larger multi-plot footprints including *NatWest*, *McDonald’s*, *Hogarths*, *Careers Wales*, and *The Corn Exchange*.
+
+Individual addresses also tell remarkably different stories of stability and reinvention. While *NatWest* (`162 years`) and *Ye Olde Murenger House* (`114 years`) stood firm, High Street’s most changeable address—`No.30`—cycled through **twenty-eight distinct ground-floor occupants** between 1844 and 2026: beginning with cabinet makers *D. Evans & Sons* in 1844, becoming *Evans & Richards’ “Bee Hive”* drapery in 1849, housing the *Society for Promoting Christian Knowledge*, *Tribe, Clarke & Co.*, and the *National Bank of Wales* in the 1870s–1880s, serving nearly a century of footwear and menswear under *Cash & Co.* (1895–1929), *Hodges & Sons* (1930–1991), *Dunn & Co.* (1992–97), and *Ciro Citterio* (1998–2005), before shifting through *Global* travel goods, *Ty Hafan* charity shop, and finally *BR Stores* in 2024–26. Across the street, `No.10` (`26 distinct occupants`), `No.22` (`26`), and `No.19` (`25`) proved similarly restless, turning over every six or seven years as High Street adapted to each new generation.
+
+![Plate VII: The Two Sides of High Street & Chameleon Doorways](../infographics/07_two_sides_and_chameleons.png)
+
+---
+
 ## The Ground-Floor Centurions of High Street
 
 Across nearly three centuries of trade, eleven ground-floor institutions achieved a century or more of active recorded life on High Street, led by the *King’s Head* (260 years), *The Greyhound* (181 years), and *NatWest / National Provincial Bank* (162 years and still trading on its 1865 corner):
@@ -95,6 +105,29 @@ Across nearly three centuries of trade, eleven ground-floor institutions achieve
 | **9** | **Old Green Inn / Hotel** | **107** | 1865–1971 | `No.2`, `No.3` | Demolished in 1972 Old Green scheme *(1799 Red Cow site)* |
 | **10** | **Heathcock Inn** | **106** | 1744–1849 | `No.1` | Became *Bridge Hotel* (1850–93); demolished 1894 |
 | **11** | **George Oliver (Bootmaker)** | **100** | 1877–1976 | `No.27a`, `No.42` | Closed 1976 after exactly 100 years |
+
+---
+
+## Appendix: First & Last Recorded Year of Iconic High Street Trades
+
+| Trade Category | First Recorded | Last Recorded | Peak Active Plots (Year) |
+| :--- | :---: | :---: | :---: |
+| **Pubs, Inns, Hotels & Live Venues** | 1744 | 2026 *(active)* | 18 plots (2023) |
+| **Grocers, Tea & Provisions** | 1808 | 2026 *(active)* | 12 plots (1877) |
+| **Ironmongers, Tools & Hardware** | 1801 | 2020 | 5 plots (1848) |
+| **Saddlers, Curriers & Coachbuilders** | 1822 | 1926 | 4 plots (1849) |
+| **Drapers, Milliners & Fashion** | 1822 | 2017 | 13 plots (1957) |
+| **Boot & Shoemakers / Footwear** | 1822 | 2011 | 8 plots (1925) |
+| **Chemists & Pharmacies** | 1830 | 2007 | 4 plots (1847) |
+| **Tailors, Clothiers & Menswear** | 1835 | 2005 | 25 plots (1932) |
+| **Booksellers, Stationers & Newsagents** | 1838 | 2005 | 6 plots (1922) |
+| **Butchers & Meat Purveyors** | 1844 | 1992 | 5 plots (1898) |
+| **Fishmongers & Poulterers** | 1844 | 1978 | 1 plot (1844–1978) |
+| **Music, Radio, TV & Electronics** | 1847 | 1992 | 4 plots (1982) |
+| **Tobacconists** | 1858 | 1991 | 4 plots (1937) |
+| **Photographers & Film Studios** | 1859 | 2000 | 1 plot (1859–2000) |
+| **Cinemas (*Electric Theatre / Rialto*)** | 1911 | 1922 | 1 plot (1911–1922) |
+| **Fast Food, Milk Bars & Takeaways** | 1937 | 2026 *(active)* | 6 plots (2008) |
 
 ---
 
