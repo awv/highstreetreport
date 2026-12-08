@@ -1141,7 +1141,7 @@ def main():
         const yrSpan = sy === ey ? `${{sy}}` : `${{sy}}–${{ey}}`;
         return `<div class="timeline-item" style="border-inline-start-color:${{col}};">
           <div class="tl-years">${{yrSpan}}</div>
-          <div><strong>${{occ.replace(/\n/g, ' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{sec}}</span></div>
+          <div><strong>${{occ.split('\\n').join(' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{sec}}</span></div>
         </div>`;
       }}).join('');
     }}
@@ -1168,7 +1168,7 @@ def main():
         const yrSpan = m.sy === m.ey ? `${{m.sy}}` : `${{m.sy}}–${{m.ey}}`;
         return `<div class="timeline-item" style="border-inline-start-color:${{col}};">
           <div class="tl-years">${{m.addr}}<br>${{yrSpan}}</div>
-          <div><strong>${{m.occ.replace(/\n/g, ' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{m.sec}}</span></div>
+          <div><strong>${{m.occ.split('\\n').join(' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{m.sec}}</span></div>
         </div>`;
       }}).join('') || '<div style="font-family:var(--font-sans); font-size:0.86rem; color:var(--ink-muted);">No matching records found.</div>';
     }}
