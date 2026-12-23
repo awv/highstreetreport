@@ -510,16 +510,21 @@ def main():
     /* Archival Source Coverage Ribbon */
     .source-ribbon {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 0.55rem;
       margin-block: 1.25rem 1.75rem;
+    }}
+    @media (max-width: 760px) {{
+      .source-ribbon {{
+        grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+      }}
     }}
     .source-era {{
       background: var(--paper-card);
       border: 1px solid var(--rule-light);
       border-block-start: 4px solid var(--accent-gold);
       border-radius: 3px;
-      padding: 0.65rem 0.8rem;
+      padding: 0.6rem 0.65rem;
       font-family: var(--font-sans);
     }}
     .source-era .se-yrs {{
@@ -1073,11 +1078,44 @@ def main():
       transform: translateY(-1px);
     }}
 
+    /* Back to Top Square Button */
+    .back-to-top {{
+      position: fixed;
+      right: 1.4rem;
+      bottom: 1.4rem;
+      z-index: 40;
+      width: 2.75rem;
+      height: 2.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--paper-card);
+      color: var(--accent);
+      border: 1.5px solid var(--rule);
+      border-radius: 4px;
+      box-shadow: 0 6px 18px rgba(29, 25, 20, 0.22);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+    }}
+    .back-to-top.is-visible {{
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }}
+    .back-to-top:hover {{
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }}
+
     /* Print / Save-as-PDF Broadsheet Rules */
     @media print {{
       html, body {{ background: #fff !important; padding: 0 !important; }}
       .broadsheet {{ box-shadow: none !important; border: 0 !important; padding: 0 !important; max-inline-size: 100% !important; }}
-      .broadsheet::before, .edition-bar, .supplement-teaser, .jump-nav, .interactive-panel, .dl-links {{ display: none !important; }}
+      .broadsheet::before, .edition-bar, .supplement-teaser, .jump-nav, .interactive-panel, .dl-links, .back-to-top {{ display: none !important; }}
       .report-plate, h2 {{ break-inside: avoid; page-break-inside: avoid; }}
       a {{ color: inherit !important; text-decoration: none !important; }}
     }}
@@ -1093,7 +1131,6 @@ def main():
         <a class="edition-tab" href="./flows.html">Supplement II · Trade Reincarnation</a>
         <a class="edition-tab" href="./walk.html">Supplement III · Street Walk</a>
       </div>
-      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">hs.newportcornucopia.co.uk</span>
     </nav>
 
     <header class="masthead">
@@ -1447,6 +1484,12 @@ def main():
       <span>Ground-Floor Commercial Analysis &amp; Eight Archival Plates</span>
     </footer>
   </article>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <path d="M9 14V4M9 4L4.5 8.5M9 4L13.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <dialog id="plate-lightbox" class="plate-lightbox" closedby="any" aria-labelledby="lightbox-title">
     <div class="lightbox-bar">
@@ -2134,6 +2177,17 @@ def main():
         if (e.key === 'Enter') renderMemoryCard(memYearInput.value);
       }});
       renderMemoryCard(1975);
+    }}
+
+    // Back to Top floating square button
+    const topBtn = document.getElementById('back-to-top');
+    if (topBtn) {{
+      window.addEventListener('scroll', () => {{
+        topBtn.classList.toggle('is-visible', window.scrollY > 420);
+      }}, {{ passive: true }});
+      topBtn.addEventListener('click', () => {{
+        window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      }});
     }}
   </script>
 </body>
