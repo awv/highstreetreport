@@ -1795,6 +1795,21 @@ def main():
       return occ.split('\\n')[0].split('|')[0].trim();
     }}
 
+    function canonicalShopKey(nm) {{
+      let s = nm.toLowerCase().replace(/['’]/g, '').replace(/&/g, ' and ').replace(/[^a-z0-9\\s]/g, ' ').replace(/\\s+/g, ' ').trim();
+      if (s.includes('post office')) return 'general post office';
+      if (s.includes('tredegar arms')) return 'tredegar arms';
+      if (s.includes('greyhound')) return 'greyhound';
+      if (s.includes('kings head')) return 'kings head';
+      if (s.includes('murenger')) return 'murenger house';
+      if (s.includes('carpenters arms') || s === 'carpenters') return 'carpenters arms';
+      if (s.includes('national provincial') || s.includes('natwest') || s.includes('national westminster')) return 'natwest';
+      s = s.replace(/^(the|ye olde)\\s+/, '');
+      s = s.replace(/\\s+(hotel|inn|tavern|pub|bar|ltd|limited|and co|and sons|and son|co|sons|son|bros|brothers|stores|store|shop|cafe|restaurant|wales|newport)+$/g, '').trim();
+      s = s.replace(/\\s+(hotel|inn|tavern|pub|bar|ltd|limited|and co|and sons|and son|co|sons|son|bros|brothers)+$/g, '').trim();
+      return s;
+    }}
+
     function getArrivalsAndDepartures(yr) {{
       const arrivals = [];
       const departures = [];
@@ -1802,13 +1817,12 @@ def main():
       const seenDep = new Set();
 
       for (const [addr, blocks] of Object.entries(DATA.doors)) {{
-        // blocks are newest-first; sort oldest-first to find true first/last appearances per shop name at this door
         const asc = [...blocks].reverse();
         const nameSpans = new Map();
         for (const [sy, ey, occ, sec] of asc) {{
           if (!SECTOR_COLORS[sec]) continue;
           const nm = cleanShopName(occ);
-          const key = nm.toLowerCase();
+          const key = canonicalShopKey(nm);
           if (!key || key === 'unknown' || key === 'blank') continue;
           if (!nameSpans.has(key)) {{
             nameSpans.set(key, {{ nm, sec, first: sy, last: ey }});
@@ -1816,6 +1830,7 @@ def main():
             const cur = nameSpans.get(key);
             cur.first = Math.min(cur.first, sy);
             cur.last = Math.max(cur.last, ey);
+            if (yr >= sy && yr <= ey) cur.nm = nm;
           }}
         }}
         for (const [key, info] of nameSpans.entries()) {{
@@ -1829,7 +1844,6 @@ def main():
           }}
         }}
       }}
-      // Prefer longest-lived / most notable businesses first
       arrivals.sort((a, b) => b.span - a.span || a.addr.localeCompare(b.addr));
       departures.sort((a, b) => b.span - a.span || a.addr.localeCompare(b.addr));
       return {{
