@@ -741,6 +741,92 @@
       color: var(--accent);
     }
 
+    /* Year You Were Born Memory Card */
+    .memory-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin-block: 0.75rem 1rem;
+    }
+    .memory-year-input {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 7.5rem;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--rule);
+      border-radius: 3px;
+      background: var(--paper);
+      color: var(--accent);
+      text-align: center;
+    }
+    .memory-card-preview {
+      background: var(--paper);
+      border: 2px solid var(--rule);
+      border-radius: 4px;
+      padding: 1.15rem 1.25rem;
+      position: relative;
+      box-shadow: inset 0 0 0 4px var(--paper), inset 0 0 0 5px var(--rule-light);
+    }
+    .mc-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      border-block-end: 1px solid var(--rule-light);
+      padding-block-end: 0.55rem;
+      margin-block-end: 0.8rem;
+    }
+    .mc-title {
+      font-family: var(--font-headline);
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0;
+    }
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+    }
+    .mc-box {
+      background: var(--paper-card);
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+      padding: 0.7rem 0.85rem;
+    }
+    .mc-box h4 {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 0.4rem;
+    }
+    .mc-shops {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .mc-shops li {
+      display: flex;
+      gap: 0.45rem;
+      align-items: baseline;
+    }
+    .mc-door {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-inline-size: 3.1rem;
+    }
+
     /* Print / Save-as-PDF Broadsheet Rules */
     @media print {
       html, body { background: #fff !important; padding: 0 !important; }
@@ -1081,6 +1167,21 @@
       </figcaption>
     </figure>
     
+
+    <section class="interactive-panel" id="sec-memory" aria-labelledby="memory-heading">
+      <div class="section-kicker">Personal Postcard Generator · 1844–2026</div>
+      <h3 id="memory-heading" class="panel-title">High Street in the Year You Were Born</h3>
+      <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Enter any year between <strong>1844</strong> and <strong>2026</strong> to generate a vintage <em>Newport Cornucopia</em> snapshot of High Street as it stood that year—complete with real shops you would have passed, a Then vs. Now pairing, and a downloadable postcard PNG.</p>
+      <div class="memory-controls">
+        <label for="memory-year" style="font-family:var(--font-sans); font-size:0.82rem; font-weight:700;">Pick a year:</label>
+        <input id="memory-year" class="memory-year-input" type="number" min="1844" max="2026" value="1978" aria-label="Enter a year between 1844 and 2026">
+        <button id="gen-memory-btn" type="button" class="action-pill">Generate Card</button>
+        <button id="shuffle-memory-btn" type="button" class="quick-btn" title="Pick a different set of shops from that year">↻ Shuffle Shops</button>
+        <button id="dl-memory-png" type="button" class="action-pill">Download Postcard PNG</button>
+        <a id="walk-memory-link" href="./walk.html#year=1978" class="quick-btn" style="text-decoration:none;">Walk High Street in 1978 →</a>
+      </div>
+      <div id="memory-card-preview" class="memory-card-preview" aria-live="polite"></div>
+    </section>
 
     <section class="interactive-panel" id="sec-finder" aria-labelledby="finder-heading">
       <div class="section-kicker">Full Archival Lookup · 1744–2026</div>
@@ -1572,6 +1673,257 @@
           if (e.target === lightbox) lightbox.close();
         });
       }
+    }
+
+    // High Street in the Year You Were Born — Personal Postcard Generator
+    const memYearInput = document.getElementById('memory-year');
+    const memPreview = document.getElementById('memory-card-preview');
+    const genMemBtn = document.getElementById('gen-memory-btn');
+    const shuffleMemBtn = document.getElementById('shuffle-memory-btn');
+    const dlMemBtn = document.getElementById('dl-memory-png');
+    const walkMemLink = document.getElementById('walk-memory-link');
+    let memSeedOffset = 0;
+    let lastMemState = null;
+
+    function cleanShopName(occ) {
+      return occ.split('\n')[0].split('|')[0].trim();
+    }
+
+    function getActiveDoorsInYear(yr) {
+      const list = [];
+      for (const [addr, blocks] of Object.entries(DATA.doors)) {
+        for (const [sy, ey, occ, sec] of blocks) {
+          if (yr >= sy && yr <= ey && SECTOR_COLORS[sec]) {
+            list.push({ addr, occ: cleanShopName(occ), fullOcc: occ.split('\n').join(' · '), sec });
+            break;
+          }
+        }
+      }
+      return list;
+    }
+
+    function getDoorIn2026(addr) {
+      const blocks = DATA.doors[addr] || [];
+      for (const [sy, ey, occ, sec] of blocks) {
+        if (2026 >= sy && 2026 <= ey) return { occ: cleanShopName(occ), sec };
+      }
+      return { occ: 'Demolished / cleared site', sec: 'Demolished' };
+    }
+
+    function renderMemoryCard(yr, offset) {
+      const y = Math.max(1844, Math.min(2026, Number(yr) || 1978));
+      memYearInput.value = y;
+      if (walkMemLink) {
+        walkMemLink.href = `./walk.html#year=${y}`;
+        walkMemLink.textContent = `Walk High Street in ${y} →`;
+      }
+      const yd = DATA.yearly[String(y)];
+      if (!yd) return;
+
+      const denom = yd.active_plots + yd.vacant;
+      const vacPct = denom > 0 ? ((100 * yd.vacant) / denom).toFixed(1) : '0.0';
+      const topSectors = [...DATA.sectors]
+        .map(s => [s, yd.sectors[s] || 0])
+        .filter(([, c]) => c > 0)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3);
+
+      const activeDoors = getActiveDoorsInYear(y);
+      // Pick 6 diverse shops deterministically using year + offset
+      const chosen = [];
+      const seenNames = new Set();
+      if (activeDoors.length > 0) {
+        const step = Math.max(1, Math.floor(activeDoors.length / 6));
+        const start = (y * 7 + offset * 5) % activeDoors.length;
+        for (let k = 0; k < activeDoors.length && chosen.length < 6; k++) {
+          const item = activeDoors[(start + k * step) % activeDoors.length];
+          const key = item.occ.toLowerCase();
+          if (!seenNames.has(key)) {
+            seenNames.add(key);
+            chosen.push(item);
+          }
+        }
+      }
+
+      // Pick a compelling Then vs. Now pairing (prefer a door that changed into an active 2026 shop)
+      let pair = null;
+      for (let k = 0; k < chosen.length; k++) {
+        const c = chosen[(k + offset) % chosen.length];
+        const now = getDoorIn2026(c.addr);
+        if (now.occ.toLowerCase() !== c.occ.toLowerCase()) {
+          pair = { addr: c.addr, thenOcc: c.occ, thenSec: c.sec, nowOcc: now.occ, nowSec: now.sec };
+          break;
+        }
+      }
+      if (!pair && chosen.length) {
+        const c = chosen[0];
+        const now = getDoorIn2026(c.addr);
+        pair = { addr: c.addr, thenOcc: c.occ, thenSec: c.sec, nowOcc: now.occ, nowSec: now.sec };
+      }
+
+      lastMemState = { y, era: eraName(y), activePlots: yd.active_plots, distinct: yd.distinct_businesses, vac: yd.vacant, vacPct, topSectors, chosen, pair };
+
+      const shopsHtml = chosen.map(c =>
+        `<li><span class="mc-door">${c.addr}</span><span><strong>${c.occ}</strong> <span style="color:var(--ink-muted); font-size:0.76rem;">(${c.sec})</span></span></li>`
+      ).join('');
+      const topHtml = topSectors.map(([s, c]) =>
+        `<li><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SECTOR_COLORS[s]};margin-right:6px;"></span><strong>${s}</strong> — ${c} plots</li>`
+      ).join('');
+
+      memPreview.innerHTML = `
+        <div class="mc-head">
+          <div>
+            <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase;">Newport Cornucopia · High Street Memory Card</div>
+            <h4 class="mc-title">Newport High Street in ${y}</h4>
+          </div>
+          <span class="era-badge">${eraName(y)}</span>
+        </div>
+        <div class="mc-grid">
+          <div class="mc-box">
+            <h4>The Street in ${y}</h4>
+            <p style="margin:0 0 0.5rem;"><strong>${yd.active_plots} active frontages</strong> (${yd.distinct_businesses} distinct ground-floor shops) · <strong>${yd.vacant} vacant</strong> (${vacPct}%).</p>
+            <ul class="mc-shops">${topHtml}</ul>
+          </div>
+          <div class="mc-box">
+            <h4>On a Walk Down High Street You’d Pass…</h4>
+            <ul class="mc-shops">${shopsHtml}</ul>
+          </div>
+          ${pair ? `<div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
+            <h4>Then vs. Now (${pair.addr})</h4>
+            <p style="margin:0 0 0.35rem;"><strong>${y}:</strong> ${pair.thenOcc} <span style="color:var(--ink-muted); font-size:0.76rem;">(${pair.thenSec})</span></p>
+            <p style="margin:0;"><strong>2026:</strong> ${pair.nowOcc} <span style="color:var(--ink-muted); font-size:0.76rem;">(${pair.nowSec})</span></p>
+          </div>` : ''}
+        </div>
+      `;
+    }
+
+    function downloadMemoryPostcard() {
+      if (!lastMemState) return;
+      const st = lastMemState;
+      const c = document.createElement('canvas');
+      c.width = 1200;
+      c.height = 630;
+      const ctx = c.getContext('2d');
+
+      // Parchment frame
+      ctx.fillStyle = '#F5EFE1';
+      ctx.fillRect(0, 0, 1200, 630);
+      ctx.strokeStyle = '#3A3126';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(18, 18, 1164, 594);
+      ctx.strokeStyle = 'rgba(58,49,38,0.28)';
+      ctx.lineWidth = 1;
+      ctx.strokeRect(26, 26, 1148, 578);
+      ctx.fillStyle = '#7C1F16';
+      ctx.fillRect(48, 48, 10, 534);
+
+      // Header
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('NEWPORT CORNUCOPIA · HIGH STREET MEMORY CARD', 80, 78);
+
+      ctx.fillStyle = '#1D1914';
+      ctx.font = '900 54px "Playfair Display", Georgia, serif';
+      ctx.fillText(`Newport High Street in ${st.y}`, 80, 140);
+
+      ctx.fillStyle = '#5A4E3F';
+      ctx.font = 'italic 21px "Libre Baskerville", Georgia, serif';
+      ctx.fillText(`${st.era} · ${st.activePlots} active frontages · ${st.vacPct}% vacancy`, 80, 178);
+
+      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(80, 200);
+      ctx.lineTo(1140, 200);
+      ctx.stroke();
+
+      // Left column: Real shops you'd pass
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '800 14px "JetBrains Mono", monospace';
+      ctx.fillText('ON A WALK DOWN HIGH STREET YOU WOULD HAVE PASSED:', 80, 236);
+
+      st.chosen.forEach((item, idx) => {
+        const yy = 276 + idx * 42;
+        ctx.fillStyle = '#9A7432';
+        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.fillText(item.addr, 80, yy);
+        ctx.fillStyle = '#1D1914';
+        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
+        const txt = item.occ.length > 36 ? item.occ.slice(0, 34) + '…' : item.occ;
+        ctx.fillText(txt, 165, yy);
+      });
+
+      // Right column: Top trades + Then vs Now
+      ctx.fillStyle = '#FAF6EC';
+      ctx.fillRect(680, 224, 460, 148);
+      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+      ctx.strokeRect(680, 224, 460, 148);
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '800 13px "JetBrains Mono", monospace';
+      ctx.fillText(`TOP TRADES IN ${st.y}`, 702, 254);
+      st.topSectors.forEach(([s, cnt], idx) => {
+        const yy = 288 + idx * 32;
+        ctx.fillStyle = SECTOR_COLORS[s] || '#1B5742';
+        ctx.fillRect(702, yy - 13, 14, 14);
+        ctx.fillStyle = '#1D1914';
+        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${s} (${cnt})`, 726, yy);
+      });
+
+      if (st.pair) {
+        ctx.fillStyle = '#FAF6EC';
+        ctx.fillRect(680, 392, 460, 128);
+        ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+        ctx.strokeRect(680, 392, 460, 128);
+        ctx.fillStyle = '#9A7432';
+        ctx.fillRect(680, 392, 6, 128);
+        ctx.fillStyle = '#7C1F16';
+        ctx.font = '800 13px "JetBrains Mono", monospace';
+        ctx.fillText(`THEN VS. NOW · ${st.pair.addr}`, 702, 422);
+        ctx.fillStyle = '#1D1914';
+        ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${st.y}: ${st.pair.thenOcc.slice(0, 34)}`, 702, 456);
+        ctx.fillStyle = '#1B5742';
+        ctx.fillText(`2026: ${st.pair.nowOcc.slice(0, 34)}`, 702, 490);
+      }
+
+      // Footer
+      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+      ctx.beginPath();
+      ctx.moveTo(80, 545);
+      ctx.lineTo(1140, 545);
+      ctx.stroke();
+      ctx.fillStyle = '#1D1914';
+      ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('The Changing Soul of Newport High Street (1744–2026)', 80, 578);
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '700 16px "JetBrains Mono", monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText('hs.newportcornucopia.co.uk', 1140, 578);
+
+      const a = document.createElement('a');
+      a.download = `newport-high-street-${st.y}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+    }
+
+    if (memYearInput && genMemBtn) {
+      genMemBtn.addEventListener('click', () => {
+        memSeedOffset = 0;
+        renderMemoryCard(memYearInput.value, memSeedOffset);
+      });
+      memYearInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          memSeedOffset = 0;
+          renderMemoryCard(memYearInput.value, memSeedOffset);
+        }
+      });
+      shuffleMemBtn.addEventListener('click', () => {
+        memSeedOffset += 1;
+        renderMemoryCard(memYearInput.value, memSeedOffset);
+      });
+      dlMemBtn.addEventListener('click', downloadMemoryPostcard);
+      renderMemoryCard(1978, 0);
     }
   </script>
 </body>

@@ -857,7 +857,10 @@ def build_walk_html():
       renderYear(Number(slider.value));
     }});
 
-    renderYear(1938);
+    const initHash = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('year');
+    const initYr = initHash ? Math.max(1844, Math.min(2026, Number(initHash) || 1938)) : 1938;
+    slider.value = initYr;
+    renderYear(initYr);
   </script>
 </body>
 </html>
