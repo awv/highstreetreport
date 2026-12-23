@@ -236,6 +236,37 @@ def build_walk_html():
       cursor: pointer;
     }}
     .play-btn:hover, .play-btn[aria-pressed="true"] {{ background: var(--accent); color: #fff; }}
+    .yr-jump-group {{
+      display: inline-flex;
+      align-items: stretch;
+      border: 1.5px solid var(--accent);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--paper);
+    }}
+    .yr-jump-input {{
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      width: 4.5rem;
+      padding: 0.22rem 0.35rem;
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+      text-align: center;
+    }}
+    .yr-jump-input:focus {{ outline: none; background: #fff; }}
+    .yr-jump-btn {{
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 0.24rem 0.65rem;
+      cursor: pointer;
+    }}
+    .yr-jump-btn:hover {{ background: #5b150e; }}
 
     /* Selected Shop Detail Strip */
     .shop-detail {{
@@ -551,6 +582,10 @@ def build_walk_html():
           <span id="yr-big" class="yr-big">1938</span>
           <span id="era-tag" class="era-tag">Interwar Chain Tailors Peak</span>
           <button id="play-walk" type="button" class="play-btn" aria-pressed="false">▶ Play 1850–2026</button>
+          <div class="yr-jump-group" title="Jump directly to any year between 1844 and 2026">
+            <input id="walk-year-input" class="yr-jump-input" type="number" min="1844" max="2026" value="1938" aria-label="Enter a year between 1844 and 2026">
+            <button id="walk-year-go" type="button" class="yr-jump-btn">Go</button>
+          </div>
         </div>
         <div id="dock-stats" class="dock-stats"></div>
       </div>
@@ -644,6 +679,8 @@ def build_walk_html():
     const facadeEast = document.getElementById('facade-east');
     const facadeWest = document.getElementById('facade-west');
     const playBtn = document.getElementById('play-walk');
+    const walkYrInput = document.getElementById('walk-year-input');
+    const walkYrGo = document.getElementById('walk-year-go');
 
     let playTimer = null;
 
@@ -879,6 +916,7 @@ def build_walk_html():
 
     function renderYear(yr) {{
       yrBig.textContent = yr;
+      if (walkYrInput) walkYrInput.value = yr;
       eraTag.textContent = eraName(yr);
       const eastUnits = buildSideUnits('E', yr);
       const westUnits = buildSideUnits('W', yr);
@@ -950,6 +988,20 @@ def build_walk_html():
       stopPlay();
       renderYear(Number(slider.value));
     }});
+
+    function jumpToInputYear() {{
+      stopPlay();
+      const y = Math.max(1844, Math.min(2026, Number(walkYrInput.value) || 1938));
+      slider.value = y;
+      renderYear(y);
+      history.replaceState(null, '', `#year=${{y}}`);
+    }}
+    if (walkYrGo && walkYrInput) {{
+      walkYrGo.addEventListener('click', jumpToInputYear);
+      walkYrInput.addEventListener('keydown', e => {{
+        if (e.key === 'Enter') jumpToInputYear();
+      }});
+    }}
 
     const legendWrap = document.getElementById('walk-legend');
     function renderLegendBar() {{
