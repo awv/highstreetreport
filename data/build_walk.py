@@ -367,11 +367,66 @@ def build_walk_html():
     }}
     .shop-win {{
       flex: 1;
-      height: 30px;
+      height: 32px;
       background: linear-gradient(135deg, #f8f0d8 0%, #e5d8b8 100%);
       border: 1.5px solid #4a3f33;
       border-radius: 1px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2px 3px;
+      font-family: var(--font-sans);
+      font-size: 0.53rem;
+      font-weight: 700;
+      line-height: 1.08;
+      color: #3a3126;
+      letter-spacing: 0;
+      overflow: hidden;
+    }}
+    .shop-bldg.is-dimmed {{
+      opacity: 0.24;
+    }}
+    .walk-legend {{
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.65rem;
+      margin-block-start: 0.6rem;
+      padding-block-start: 0.5rem;
+      border-block-start: 1px solid var(--rule-light);
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+    }}
+    .wleg-btn {{
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 3px;
+      padding: 0.14rem 0.42rem;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: 600;
+      color: var(--ink);
+    }}
+    .wleg-btn:hover {{
+      background: var(--paper);
+      border-color: var(--rule-light);
+    }}
+    .wleg-btn[aria-pressed="true"] {{
+      background: var(--ink);
+      color: #fff;
+    }}
+    .wleg-swatch {{
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      border: 1px solid rgba(0,0,0,0.2);
     }}
     .shop-door {{
       width: 14px;
@@ -507,8 +562,9 @@ def build_walk_html():
           <button type="button" class="pill-btn" data-side="W" aria-pressed="false">West Only</button>
         </div>
       </div>
+      <div id="walk-legend" class="walk-legend" aria-label="Trade colour key — click to spotlight"></div>
       <div id="shop-detail" class="shop-detail" aria-live="polite">
-        <span style="color:var(--ink-muted);">Click any shopfront below to inspect its full directory entry and open its 1744–2026 timeline. Scroll horizontally along either side of the street.</span>
+        <span style="color:var(--ink-muted);">Hover any shopfront below for an instant readout, or click to pin it and open its 1744–2026 timeline.</span>
       </div>
     </section>
 
@@ -547,6 +603,36 @@ def build_walk_html():
       "#6E5073", "#547D58", "#C86446", "#DF8A3B", "#1B5742",
       "#C84B39", "#B8944A", "#687886", "#8C8273", "#B8AF9E", "#D8CFC0"
     ];
+    const SHORT_SECTOR = [
+      "Apparel", "Hardware", "Grocery", "Specialist", "Finance",
+      "Civic / Press", "Health", "Charity", "Dining", "Pub / Inn", "Vacant"
+    ];
+    const LEGEND_LABELS = [
+      [0, "Apparel"], [2, "Food & Grocery"], [1, "Home & Craft"], [3, "Specialist Retail"],
+      [4, "Finance & Legal"], [5, "Civic & Press"], [6, "Health & Salons"],
+      [7, "Charity & Betting"], [8, "Cafes & Dining"], [9, "Pubs & Music"], [10, "Vacant"]
+    ];
+    let activeSectorFilter = null;
+    let pinnedDetailHtml = null;
+
+    function shortWindowTrade(occ, code) {{
+      if (code === 10) return "TO LET";
+      if (occ) {{
+        const parts = occ.split(/\\s*(?:\\||·)\\s*/).map(s => s.trim()).filter(Boolean);
+        if (parts.length >= 2) {{
+          let t = parts[1].replace(/\\(.*?\\)/g, '').replace(/\\b(and|&)\\b.*/i, '').trim();
+          t = t.replace(/[,;]+$/, '').trim();
+          if (t.length >= 3 && t.length <= 18 && !/^upstairs|^chambers|^mrs|^mr\\b/i.test(t)) {{
+            return t;
+          }}
+          if (t.length > 18) {{
+            const firstWords = t.split(/\\s+/).slice(0, 2).join(' ').replace(/\\s+(of|to|in|for|the|at)$/i, '');
+            if (firstWords.length <= 18) return firstWords;
+          }}
+        }}
+      }}
+      return SHORT_SECTOR[code] || "";
+    }}
 
     const slider = document.getElementById('dial-slider');
     const yrBig = document.getElementById('yr-big');
@@ -743,20 +829,22 @@ def build_walk_html():
         }}
 
         const bays = u.group.length;
-        const widthPx = bays === 1 ? 82 : bays * 82 + (bays - 1) * 3;
+        const widthPx = bays === 1 ? 90 : bays * 90 + (bays - 1) * 3;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.style.width = widthPx + 'px';
 
         const isVac = u.code === 10;
-        btn.className = 'shop-bldg' + (isVac ? ' is-vacant' : '');
+        const isDim = activeSectorFilter !== null && u.code !== activeSectorFilter;
+        btn.className = 'shop-bldg' + (isVac ? ' is-vacant' : '') + (isDim ? ' is-dimmed' : '');
         const col = CODE_COLORS[u.code];
         const upperWins = Array.from({{ length: Math.min(bays * 2, 8) }}, () => '<span class="upper-win"></span>').join('');
         const hasAwning = [0, 2, 8, 9].includes(u.code);
-        const signTxt = isVac ? 'VACANT · TO LET' : (u.sign || D.codes[u.code]);
+        const signTxt = isVac ? 'VACANT' : (u.sign || D.codes[u.code]);
+        const winLbl = shortWindowTrade(u.occ, u.code);
         const groundWindows = bays >= 2
-          ? `<span class="shop-win"></span><span class="shop-door"></span><span class="shop-win"></span>`
-          : `<span class="shop-win"></span><span class="shop-door"></span>`;
+          ? `<span class="shop-win">${{winLbl}}</span><span class="shop-door"></span><span class="shop-win">${{SHORT_SECTOR[u.code] || ''}}</span>`
+          : `<span class="shop-win">${{winLbl}}</span><span class="shop-door"></span>`;
         btn.innerHTML = `
           <div class="bldg-roof"></div>
           <div class="bldg-upper">${{upperWins}}</div>
@@ -766,18 +854,23 @@ def build_walk_html():
           <div class="bldg-num">${{u.shortRange}}${{bays > 1 ? ` (${{bays}} plots)` : ''}}</div>
         `;
 
+        const secName = D.codes[u.code];
+        const spanTxt = u.blk ? (u.blk[0] === u.blk[1] ? `${{u.blk[0]}}` : `${{u.blk[0]}}–${{u.blk[1]}}`) : `${{yr}}`;
+        const firstAddr = u.group[0].addr;
+        const detailHtml = `
+          <div>
+            <span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:${{CODE_COLORS[u.code]}};margin-right:6px;"></span>
+            <strong>${{u.addrLabel}} in ${{yr}}</strong> — ${{u.occ}}
+            <span style="color:var(--ink-muted); font-size:0.78rem;">(${{secName}} · span ${{spanTxt}})</span>
+          </div>
+          <a href="./index.html#door=${{encodeURIComponent(firstAddr)}}" style="color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap;">Full 1744–2026 history for ${{firstAddr}} →</a>
+        `;
+        btn.addEventListener('mouseenter', () => {{ shopDetail.innerHTML = detailHtml; }});
+        btn.addEventListener('focus', () => {{ shopDetail.innerHTML = detailHtml; }});
+        btn.addEventListener('mouseleave', () => {{ if (pinnedDetailHtml) shopDetail.innerHTML = pinnedDetailHtml; }});
         btn.addEventListener('click', () => {{
-          const secName = D.codes[u.code];
-          const spanTxt = u.blk ? (u.blk[0] === u.blk[1] ? `${{u.blk[0]}}` : `${{u.blk[0]}}–${{u.blk[1]}}`) : `${{yr}}`;
-          const firstAddr = u.group[0].addr;
-          shopDetail.innerHTML = `
-            <div>
-              <span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:${{CODE_COLORS[u.code]}};margin-right:6px;"></span>
-              <strong>${{u.addrLabel}} in ${{yr}}</strong> — ${{u.occ}}
-              <span style="color:var(--ink-muted); font-size:0.78rem;">(${{secName}} · span ${{spanTxt}})</span>
-            </div>
-            <a href="./index.html#door=${{encodeURIComponent(firstAddr)}}" style="color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap;">Full 1744–2026 history for ${{firstAddr}} →</a>
-          `;
+          pinnedDetailHtml = detailHtml;
+          shopDetail.innerHTML = detailHtml;
         }});
         container.appendChild(btn);
       }});
@@ -856,6 +949,25 @@ def build_walk_html():
       stopPlay();
       renderYear(Number(slider.value));
     }});
+
+    const legendWrap = document.getElementById('walk-legend');
+    function renderLegendBar() {{
+      legendWrap.innerHTML = '<span style="font-family:var(--font-mono);font-size:0.68rem;font-weight:700;color:var(--ink-muted);text-transform:uppercase;">Filter:</span>';
+      LEGEND_LABELS.forEach(([code, lbl]) => {{
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'wleg-btn';
+        b.setAttribute('aria-pressed', activeSectorFilter === code ? 'true' : 'false');
+        b.innerHTML = `<span class="wleg-swatch" style="background:${{CODE_COLORS[code]}};"></span>${{lbl}}`;
+        b.addEventListener('click', () => {{
+          activeSectorFilter = (activeSectorFilter === code) ? null : code;
+          renderLegendBar();
+          renderYear(Number(slider.value));
+        }});
+        legendWrap.appendChild(b);
+      }});
+    }}
+    renderLegendBar();
 
     const initHash = new URLSearchParams(window.location.hash.replace(/^#/, '')).get('year');
     const initYr = initHash ? Math.max(1844, Math.min(2026, Number(initHash) || 1938)) : 1938;
