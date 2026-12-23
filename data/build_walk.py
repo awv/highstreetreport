@@ -401,33 +401,48 @@ def build_walk_html():
       background: #c84b39 !important;
     }}
 
-    /* Demolished ghost plot styling */
-    .shop-bldg.is-demolished {{
-      background: rgba(207, 197, 178, 0.28);
-      border: 1.5px dashed #8a7f6f;
-      border-bottom: 0;
-      height: 112px;
+    /* Demolished / Cleared Road-Scheme Zone (grouped contiguous block) */
+    .cleared-zone {{
+      display: flex;
+      flex-direction: column;
       justify-content: center;
       align-items: center;
-      padding: 6px 4px;
-      text-align: center;
-      color: #6b6154;
-    }}
-    .ghost-lbl {{
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      font-weight: 700;
-      line-height: 1.25;
-    }}
-
-    /* Unrecorded / not yet built plot */
-    .shop-bldg.is-blank {{
-      background: rgba(245, 239, 225, 0.45);
-      border: 1px dotted #b3a794;
+      min-inline-size: 132px;
+      padding: 0.65rem 0.85rem;
+      height: 86px;
+      background: repeating-linear-gradient(-45deg, rgba(168, 157, 138, 0.22), rgba(168, 157, 138, 0.22) 6px, rgba(245, 239, 225, 0.45) 6px, rgba(245, 239, 225, 0.45) 12px);
+      border: 1.5px dashed #8a7f6f;
       border-bottom: 0;
-      height: 82px;
-      justify-content: flex-end;
-      color: #8c8070;
+      border-radius: 3px 3px 0 0;
+      color: #5a4e3f;
+      cursor: pointer;
+      text-align: center;
+      font-family: var(--font-sans);
+    }}
+    .cleared-zone:hover, .cleared-zone:focus-visible {{
+      border-color: var(--accent);
+      background-color: rgba(124, 31, 22, 0.06);
+      outline: 2px solid var(--accent);
+    }}
+    .cleared-badge {{
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-block-end: 0.2rem;
+    }}
+    .cleared-nos {{
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }}
+    .cleared-why {{
+      font-size: 0.66rem;
+      color: var(--ink-muted);
+      margin-block-start: 0.15rem;
     }}
 
     /* Intersecting Lane / Arcade Marker */
@@ -580,7 +595,10 @@ def build_walk_html():
       return shortSignName(occ).toLowerCase().replace(/[^a-z0-9]+/g, '');
     }}
 
-    // Group contiguous plots on a side that share the exact same active business (and don't cross a lane!)
+    // Build elevation units for a side in year yr:
+    // - Omit unrecorded/inactive sub-plots (code 14/15) so non-existent 'a'/'b' plots never create false gaps
+    // - Group contiguous Demolished plots (code 13) into one compact heritage clearance zone
+    // - Group contiguous active plots sharing the same business into one wide multi-bay shopfront
     function buildSideUnits(sideChar, yr) {{
       const yi = yr - D.startYear;
       const units = [];
@@ -590,11 +608,63 @@ def build_walk_html():
         if (d.s !== sideChar) {{ i++; continue; }}
 
         const code = hexVal(D.sec[i][yi]);
+        // Skip unrecorded/inactive plots (preserving any landmark lane after them)
+        if (code === 14 || code === 15) {{
+          if (LANDMARKS[d.a]) {{
+            units.push({{ type: 'lane', name: LANDMARKS[d.a] }});
+          }}
+          i++;
+          continue;
+        }}
+
         const flg = hexVal(D.flg[i][yi]);
         const blk = lookupBlock(i, yr);
-        const occ = blk ? blk[2] : (code === 13 ? "Demolished" : "Unrecorded");
-        const key = (code <= 9 && occ) ? normKey(occ) : "";
+        const occ = blk ? blk[2] : (code === 13 ? "Demolished" : "");
 
+        // Group contiguous Demolished plots (skipping any inactive sub-plots in between)
+        if (code === 13) {{
+          const group = [{{ di: i, addr: d.a, short: d.short, code, flg, occ, blk }}];
+          let j = i;
+          while (j + 1 < D.doors.length && D.doors[j + 1].s === sideChar) {{
+            if (LANDMARKS[D.doors[j].a]) break;
+            const nc = hexVal(D.sec[j + 1][yi]);
+            if (nc === 13) {{
+              j++;
+              const nb = lookupBlock(j, yr);
+              group.push({{ di: j, addr: D.doors[j].a, short: D.doors[j].short, code: 13, flg: 0, occ: nb ? nb[2] : "Demolished", blk: nb }});
+            }} else if (nc === 14 || nc === 15) {{
+              // Only absorb an inactive sub-plot if the next real plot is also demolished
+              let k = j + 1;
+              while (k < D.doors.length && D.doors[k].s === sideChar && !LANDMARKS[D.doors[k - 1].a] && (hexVal(D.sec[k][yi]) === 14 || hexVal(D.sec[k][yi]) === 15)) k++;
+              if (k < D.doors.length && D.doors[k].s === sideChar && hexVal(D.sec[k][yi]) === 13) {{
+                j++;
+              }} else {{
+                break;
+              }}
+            }} else {{
+              break;
+            }}
+          }}
+          const reasonMatch = occ.match(/\\(([^)]+)\\)/);
+          const reason = reasonMatch ? reasonMatch[1] : "Road clearance";
+          const addrLabel = group.length === 1 ? group[0].addr : `Nos.${{group[0].short}}–${{group[group.length - 1].short}}`;
+          units.push({{
+            type: 'cleared',
+            group,
+            code: 13,
+            occ,
+            blk,
+            reason,
+            addrLabel
+          }});
+          if (LANDMARKS[D.doors[j].a]) {{
+            units.push({{ type: 'lane', name: LANDMARKS[D.doors[j].a] }});
+          }}
+          i = j + 1;
+          continue;
+        }}
+
+        const key = (code <= 9 && occ) ? normKey(occ) : "";
         const group = [{{ di: i, addr: d.a, short: d.short, code, flg, occ, blk }}];
         let j = i;
         while (
@@ -647,37 +717,54 @@ def build_walk_html():
           return;
         }}
 
+        if (u.type === 'cleared') {{
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cleared-zone';
+          const wPx = Math.min(260, 128 + u.group.length * 16);
+          btn.style.width = wPx + 'px';
+          btn.innerHTML = `
+            <span class="cleared-badge">Cleared Site (${{u.group.length}} ${{u.group.length === 1 ? 'plot' : 'plots'}})</span>
+            <span class="cleared-nos">${{u.addrLabel}}</span>
+            <span class="cleared-why">${{u.reason}}</span>
+          `;
+          btn.addEventListener('click', () => {{
+            const firstAddr = u.group[0].addr;
+            shopDetail.innerHTML = `
+              <div>
+                <span style="display:inline-block;width:11px;height:11px;border-radius:2px;background:#8C8273;margin-right:6px;"></span>
+                <strong>${{u.addrLabel}} in ${{yr}}</strong> — Permanently cleared (${{u.reason}})
+              </div>
+              <a href="./index.html#door=${{encodeURIComponent(firstAddr)}}" style="color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap;">View pre-clearance history for ${{firstAddr}} →</a>
+            `;
+          }});
+          container.appendChild(btn);
+          return;
+        }}
+
         const bays = u.group.length;
         const widthPx = bays === 1 ? 82 : bays * 82 + (bays - 1) * 3;
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.style.width = widthPx + 'px';
 
-        if (u.code === 13) {{
-          btn.className = 'shop-bldg is-demolished';
-          btn.innerHTML = `<div class="ghost-lbl">CLEARED<br>${{u.shortRange}}</div>`;
-        }} else if (u.code === 15 || u.code === 14) {{
-          btn.className = 'shop-bldg is-blank';
-          btn.innerHTML = `<div class="bldg-num" style="background:#9c907f;">${{u.shortRange}}</div>`;
-        }} else {{
-          const isVac = u.code === 10;
-          btn.className = 'shop-bldg' + (isVac ? ' is-vacant' : '');
-          const col = CODE_COLORS[u.code];
-          const upperWins = Array.from({{ length: Math.min(bays * 2, 8) }}, () => '<span class="upper-win"></span>').join('');
-          const hasAwning = [0, 2, 8, 9].includes(u.code);
-          const signTxt = isVac ? 'VACANT · TO LET' : (u.sign || D.codes[u.code]);
-          const groundWindows = bays >= 2
-            ? `<span class="shop-win"></span><span class="shop-door"></span><span class="shop-win"></span>`
-            : `<span class="shop-win"></span><span class="shop-door"></span>`;
-          btn.innerHTML = `
-            <div class="bldg-roof"></div>
-            <div class="bldg-upper">${{upperWins}}</div>
-            <div class="bldg-fascia" style="background:${{col}};">${{signTxt}}</div>
-            ${{hasAwning ? `<div class="bldg-awning" style="background-color:${{col}};"></div>` : ''}}
-            <div class="bldg-ground">${{groundWindows}}</div>
-            <div class="bldg-num">${{u.shortRange}}${{bays > 1 ? ` (${{bays}} plots)` : ''}}</div>
-          `;
-        }}
+        const isVac = u.code === 10;
+        btn.className = 'shop-bldg' + (isVac ? ' is-vacant' : '');
+        const col = CODE_COLORS[u.code];
+        const upperWins = Array.from({{ length: Math.min(bays * 2, 8) }}, () => '<span class="upper-win"></span>').join('');
+        const hasAwning = [0, 2, 8, 9].includes(u.code);
+        const signTxt = isVac ? 'VACANT · TO LET' : (u.sign || D.codes[u.code]);
+        const groundWindows = bays >= 2
+          ? `<span class="shop-win"></span><span class="shop-door"></span><span class="shop-win"></span>`
+          : `<span class="shop-win"></span><span class="shop-door"></span>`;
+        btn.innerHTML = `
+          <div class="bldg-roof"></div>
+          <div class="bldg-upper">${{upperWins}}</div>
+          <div class="bldg-fascia" style="background:${{col}};">${{signTxt}}</div>
+          ${{hasAwning ? `<div class="bldg-awning" style="background-color:${{col}};"></div>` : ''}}
+          <div class="bldg-ground">${{groundWindows}}</div>
+          <div class="bldg-num">${{u.shortRange}}${{bays > 1 ? ` (${{bays}} plots)` : ''}}</div>
+        `;
 
         btn.addEventListener('click', () => {{
           const secName = D.codes[u.code];
