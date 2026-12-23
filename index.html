@@ -67,6 +67,93 @@
       pointer-events: none;
     }
 
+    /* Edition Switcher Bar (Always Visible, Zero Hidden Menus) */
+    .edition-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      background: var(--paper-dark);
+      border: 1px solid var(--rule);
+      padding: 0.45rem 0.75rem;
+      margin-block-end: 1.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+    }
+    .edition-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .edition-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-inline-end: 0.25rem;
+    }
+    .edition-tab {
+      text-decoration: none;
+      font-weight: 700;
+      color: var(--ink);
+      padding: 0.3rem 0.72rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule-light);
+      background: var(--paper-card);
+    }
+    .edition-tab:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .edition-tab.is-active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .supplement-teaser {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-inline-start: 5px solid var(--accent);
+      border-radius: 4px;
+      padding: 1rem 1.25rem;
+      margin-block: 1.75rem;
+    }
+    .supplement-teaser h4 {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      margin: 0.15rem 0 0.25rem;
+      color: var(--ink);
+    }
+    .supplement-teaser p {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+    .supplement-cta {
+      flex: none;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.55rem 1rem;
+      border-radius: 3px;
+    }
+    .supplement-cta:hover {
+      background: #5b150e;
+    }
+
     /* Masthead */
     .masthead {
       text-align: center;
@@ -658,7 +745,7 @@
     @media print {
       html, body { background: #fff !important; padding: 0 !important; }
       .broadsheet { box-shadow: none !important; border: 0 !important; padding: 0 !important; max-inline-size: 100% !important; }
-      .broadsheet::before, .jump-nav, .interactive-panel, .dl-links { display: none !important; }
+      .broadsheet::before, .edition-bar, .supplement-teaser, .jump-nav, .interactive-panel, .dl-links { display: none !important; }
       .report-plate, h2 { break-inside: avoid; page-break-inside: avoid; }
       a { color: inherit !important; text-decoration: none !important; }
     }
@@ -666,6 +753,15 @@
 </head>
 <body>
   <article class="broadsheet">
+    <nav class="edition-bar" aria-label="Newport Cornucopia Special Edition">
+      <div class="edition-tabs">
+        <span class="edition-label">Special Edition:</span>
+        <a class="edition-tab is-active" href="./index.html" aria-current="page">Main Broadsheet Report</a>
+        <a class="edition-tab" href="./tapestry.html">Supplement I · The 20,000-Tile Tapestry →</a>
+      </div>
+      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">hs.newportcornucopia.co.uk</span>
+    </nav>
+
     <header class="masthead">
       <p class="masthead-brand">Newport Cornucopia</p>
       <div class="masthead-meta">
@@ -839,6 +935,15 @@
       </figcaption>
     </figure>
     
+
+    <aside class="supplement-teaser" aria-label="Interactive Supplement I">
+      <div>
+        <div class="section-kicker" style="margin:0;">Special Supplement I · Full-Viewport Interactive Canvas</div>
+        <h4>See All 114 Doors × 183 Years at Once in The High Street Tapestry</h4>
+        <p>Explore 20,862 door-years on one canvas — spotlight any business (like <em>Burton</em> or <em>Argus</em>), switch to <em>Women Proprietors</em> or <em>Chains vs. Independents</em>, and see the 1935 &amp; 1972 clearances slice across the street.</p>
+      </div>
+      <a class="supplement-cta" href="./tapestry.html">Open Tapestry Supplement →</a>
+    </aside>
 
     <div class="prose">
       <p>Between 1971 and 1973, construction of the Old Green Roundabout and its dual-carriageway slip roads severed High Street from Newport Bridge and Newport Castle, permanently bulldozing twenty-one property plots across three separate blocks. On the upper East side, <code>Nos.3–7</code>—including the 107-year-old <em>Old Green Hotel</em>, <em>A.J. Esdaile Opticians</em>, <em>Bannister &amp; Thatcher Chemists</em>, and the <em>Western Mail</em> offices—disappeared completely, leaving the <em>King’s Head</em> at the truncated northern edge. Opposite, on the West side north of Thomas Street, every plot from <code>No.63</code> to <code>No.70</code> (<em>Wallace &amp; Jones</em>, <em>Fussells Sports</em>, <em>National Fur Co.</em>, and <em>Deco-Mart</em>) and from <code>No.78</code> to <code>No.84</code> beyond Shaftesbury Street (<em>Jay’s Furnishing Stores</em>, <em>J. Fletcher Kyrle Antiques</em>, and <em>John Hall Tools</em>) was erased.</p>
