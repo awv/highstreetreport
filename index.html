@@ -226,6 +226,7 @@
       margin-block: 2.6rem 0.85rem;
       padding-block-end: 0.35rem;
       border-block-end: 1px solid var(--rule-light);
+      scroll-margin-top: 4.5rem;
     }
 
     /* KPI Strip */
@@ -438,6 +439,7 @@
       border-radius: 4px;
       padding: clamp(1rem, 2.5vw, 1.75rem);
       margin-block: 2.5rem;
+      scroll-margin-top: 4.5rem;
     }
     .section-kicker {
       font-family: var(--font-sans);
@@ -981,7 +983,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/01_changing_soul_1844_2026.svg" alt="Plate I: The Changing Soul of Newport High Street (1744–2026)" loading="lazy">
+        <img src="./infographics/01_changing_soul_1844_2026.svg" alt="Plate I: The Changing Soul of Newport High Street (1744–2026)" width="1400" height="960">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate I:</strong> Ground-floor trade sector composition (1844–2026) with the 1744–1843 coaching-inn prologue.</span>
@@ -1032,7 +1034,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/03_rise_and_extinction_small_multiples.svg" alt="Plate III: The Rise & Extinction of Everyday High Street Trades" loading="lazy">
+        <img src="./infographics/03_rise_and_extinction_small_multiples.svg" alt="Plate III: The Rise & Extinction of Everyday High Street Trades" width="1400" height="1000">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate III:</strong> Twelve bellwether ground-floor trades tracked across 182 years, from horse-drawn leather crafts to modern hospitality.</span>
@@ -1057,7 +1059,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/06_churn_giants_and_chambers.svg" alt="Plate VI: Chains, Commercial Churn & Glimpses Above the Shops" loading="lazy">
+        <img src="./infographics/06_churn_giants_and_chambers.svg" alt="Plate VI: Chains, Commercial Churn & Glimpses Above the Shops" width="1400" height="920">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate VI:</strong> Ground-floor ten-year business stability, multi-plot consolidation, and qualitative examples of named upper-floor Chambers.</span>
@@ -1091,7 +1093,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/02_shrinking_street_and_vacancy.svg" alt="Plate II: Expansion, Peak & Bulldozer: The Shrinking High Street" loading="lazy">
+        <img src="./infographics/02_shrinking_street_and_vacancy.svg" alt="Plate II: Expansion, Peak & Bulldozer: The Shrinking High Street" width="1400" height="900">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate II:</strong> Active commercial frontages vs. permanently demolished plots and true commercial vacancy rate (1844–2026).</span>
@@ -1122,7 +1124,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/04_street_anatomy_strip_map.svg" alt="Plate IV: Door-by-Door: Four Eras of Newport High Street (1850–2026)" loading="lazy">
+        <img src="./infographics/04_street_anatomy_strip_map.svg" alt="Plate IV: Door-by-Door: Four Eras of Newport High Street (1850–2026)" width="1400" height="1148">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate IV:</strong> Plot-by-plot spatial elevation across East and West sides across four benchmark eras (1850, 1910, 1960, and 2026).</span>
@@ -1170,7 +1172,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/05_centurions_and_stalwarts.svg" alt="Plate V: The Centurions & Stalwarts of High Street (1744–2026)" loading="lazy">
+        <img src="./infographics/05_centurions_and_stalwarts.svg" alt="Plate V: The Centurions & Stalwarts of High Street (1744–2026)" width="1400" height="980">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate V:</strong> Lifespan timeline of twenty-six of High Street’s longest-running ground-floor inns, banks, and merchants.</span>
@@ -1203,7 +1205,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/07_two_sides_and_chameleons.svg" alt="Plate VII: The Two Sides of High Street & Chameleon Doorways" loading="lazy">
+        <img src="./infographics/07_two_sides_and_chameleons.svg" alt="Plate VII: The Two Sides of High Street & Chameleon Doorways" width="1400" height="940">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate VII:</strong> East vs. West side comparison (1844–2026) and four landmark addresses that reinvented themselves across generations.</span>
@@ -1226,7 +1228,7 @@
     
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/08_independents_vs_chains.svg" alt="Plate VIII: Local Independents vs. National Chains (1844–2026)" loading="lazy">
+        <img src="./infographics/08_independents_vs_chains.svg" alt="Plate VIII: Local Independents vs. National Chains (1844–2026)" width="1400" height="920">
       </div>
       <figcaption class="plate-actions">
         <span><strong>Plate VIII:</strong> Share of active ground-floor frontages held by local independent businesses vs. national chains and public bodies (1844–2026).</span>
@@ -1699,7 +1701,7 @@
     renderDoorTimeline(doorSelect.value, false);
 
     // URL Hash Deep-Linking (#door=No.30 or #year=1938)
-    function applyHashRoute() {
+    function applyHashRoute(isInitial) {
       const h = window.location.hash.replace(/^#/, '');
       if (!h) return;
       const params = new URLSearchParams(h);
@@ -1717,11 +1719,18 @@
         bizSearch.value = '';
         renderDoorTimeline(doorParam, false);
         const secEl = document.getElementById('sec-finder');
-        if (secEl) secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (secEl) {
+          const doScroll = () => secEl.scrollIntoView({ behavior: isInitial ? 'auto' : 'smooth', block: 'start' });
+          doScroll();
+          if (isInitial) {
+            window.addEventListener('load', doScroll, { once: true });
+            setTimeout(doScroll, 250);
+          }
+        }
       }
     }
-    applyHashRoute();
-    window.addEventListener('hashchange', applyHashRoute);
+    applyHashRoute(true);
+    window.addEventListener('hashchange', () => applyHashRoute(false));
 
     // Mobile Lightbox Zoom (<dialog closedby="any"> + Safari fallback)
     const lightbox = document.getElementById('plate-lightbox');

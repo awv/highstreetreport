@@ -75,11 +75,24 @@ def extract_rich_snapshots():
     return snaps
 
 
+PLATE_DIMS = {
+    "01_changing_soul_1844_2026": (1400, 960),
+    "02_shrinking_street_and_vacancy": (1400, 900),
+    "03_rise_and_extinction_small_multiples": (1400, 1000),
+    "04_street_anatomy_strip_map": (1400, 1148),
+    "05_centurions_and_stalwarts": (1400, 980),
+    "06_churn_giants_and_chambers": (1400, 920),
+    "07_two_sides_and_chameleons": (1400, 940),
+    "08_independents_vs_chains": (1400, 920),
+}
+
+
 def plate_figure(stem, alt, caption):
+    pw, ph = PLATE_DIMS.get(stem, (1400, 940))
     return f"""
     <figure class="report-plate">
       <div class="plate-frame">
-        <img src="./infographics/{stem}.svg" alt="{alt}" loading="lazy">
+        <img src="./infographics/{stem}.svg" alt="{alt}" width="{pw}" height="{ph}">
       </div>
       <figcaption class="plate-actions">
         <span>{caption}</span>
@@ -377,6 +390,7 @@ def main():
       margin-block: 2.6rem 0.85rem;
       padding-block-end: 0.35rem;
       border-block-end: 1px solid var(--rule-light);
+      scroll-margin-top: 4.5rem;
     }}
 
     /* KPI Strip */
@@ -589,6 +603,7 @@ def main():
       border-radius: 4px;
       padding: clamp(1rem, 2.5vw, 1.75rem);
       margin-block: 2.5rem;
+      scroll-margin-top: 4.5rem;
     }}
     .section-kicker {{
       font-family: var(--font-sans);
@@ -1738,7 +1753,7 @@ def main():
     renderDoorTimeline(doorSelect.value, false);
 
     // URL Hash Deep-Linking (#door=No.30 or #year=1938)
-    function applyHashRoute() {{
+    function applyHashRoute(isInitial) {{
       const h = window.location.hash.replace(/^#/, '');
       if (!h) return;
       const params = new URLSearchParams(h);
@@ -1756,11 +1771,18 @@ def main():
         bizSearch.value = '';
         renderDoorTimeline(doorParam, false);
         const secEl = document.getElementById('sec-finder');
-        if (secEl) secEl.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+        if (secEl) {{
+          const doScroll = () => secEl.scrollIntoView({{ behavior: isInitial ? 'auto' : 'smooth', block: 'start' }});
+          doScroll();
+          if (isInitial) {{
+            window.addEventListener('load', doScroll, {{ once: true }});
+            setTimeout(doScroll, 250);
+          }}
+        }}
       }}
     }}
-    applyHashRoute();
-    window.addEventListener('hashchange', applyHashRoute);
+    applyHashRoute(true);
+    window.addEventListener('hashchange', () => applyHashRoute(false));
 
     // Mobile Lightbox Zoom (<dialog closedby="any"> + Safari fallback)
     const lightbox = document.getElementById('plate-lightbox');
