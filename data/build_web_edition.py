@@ -1281,7 +1281,7 @@ def main():
     <section class="interactive-panel" id="sec-memory" aria-labelledby="memory-heading">
       <div class="section-kicker">Personal Postcard Generator · 1844–2026</div>
       <h3 id="memory-heading" class="panel-title">High Street in the Year You Were Born</h3>
-      <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Enter any year between <strong>1844</strong> and <strong>2026</strong> to generate a vintage <em>Newport Cornucopia</em> snapshot of High Street as it stood that year—complete with real shops you would have passed, a Then vs. Now pairing, and a downloadable postcard PNG.</p>
+      <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Enter any year between <strong>1844</strong> and <strong>2026</strong> to see what Newport High Street looked like that year—which shops arrived and departed, how it compares to 2026, and a one-click walk down its shopfronts.</p>
       <div class="memory-controls">
         <label for="memory-year" style="font-family:var(--font-sans); font-size:0.85rem; font-weight:700;">Enter a year:</label>
         <div class="memory-input-group">
@@ -1785,93 +1785,107 @@ def main():
       }}
     }}
 
-    // High Street in the Year You Were Born — Personal Postcard Generator
+    // High Street in the Year You Were Born — Personal Memory Card Generator
     const memYearInput = document.getElementById('memory-year');
     const memPreview = document.getElementById('memory-card-preview');
     const genMemBtn = document.getElementById('gen-memory-btn');
-    let memSeedOffset = 0;
     let lastMemState = null;
 
     function cleanShopName(occ) {{
       return occ.split('\\n')[0].split('|')[0].trim();
     }}
 
-    function getActiveDoorsInYear(yr) {{
-      const list = [];
+    function getArrivalsAndDepartures(yr) {{
+      const arrivals = [];
+      const departures = [];
+      const seenArr = new Set();
+      const seenDep = new Set();
+
       for (const [addr, blocks] of Object.entries(DATA.doors)) {{
-        for (const [sy, ey, occ, sec] of blocks) {{
-          if (yr >= sy && yr <= ey && SECTOR_COLORS[sec]) {{
-            list.push({{ addr, occ: cleanShopName(occ), fullOcc: occ.split('\\n').join(' · '), sec }});
-            break;
+        // blocks are newest-first; sort oldest-first to find true first/last appearances per shop name at this door
+        const asc = [...blocks].reverse();
+        const nameSpans = new Map();
+        for (const [sy, ey, occ, sec] of asc) {{
+          if (!SECTOR_COLORS[sec]) continue;
+          const nm = cleanShopName(occ);
+          const key = nm.toLowerCase();
+          if (!key || key === 'unknown' || key === 'blank') continue;
+          if (!nameSpans.has(key)) {{
+            nameSpans.set(key, {{ nm, sec, first: sy, last: ey }});
+          }} else {{
+            const cur = nameSpans.get(key);
+            cur.first = Math.min(cur.first, sy);
+            cur.last = Math.max(cur.last, ey);
+          }}
+        }}
+        for (const [key, info] of nameSpans.entries()) {{
+          if (info.first === yr && !seenArr.has(key)) {{
+            seenArr.add(key);
+            arrivals.push({{ addr, occ: info.nm, sec: info.sec, span: info.last - info.first + 1 }});
+          }}
+          if (info.last === yr && yr < 2026 && !seenDep.has(key)) {{
+            seenDep.add(key);
+            departures.push({{ addr, occ: info.nm, sec: info.sec, span: info.last - info.first + 1 }});
           }}
         }}
       }}
-      return list;
+      // Prefer longest-lived / most notable businesses first
+      arrivals.sort((a, b) => b.span - a.span || a.addr.localeCompare(b.addr));
+      departures.sort((a, b) => b.span - a.span || a.addr.localeCompare(b.addr));
+      return {{
+        arrivals: arrivals.slice(0, 4),
+        departures: departures.slice(0, 4),
+        totalArr: arrivals.length,
+        totalDep: departures.length
+      }};
     }}
 
-    function getDoorIn2026(addr) {{
-      const blocks = DATA.doors[addr] || [];
-      for (const [sy, ey, occ, sec] of blocks) {{
-        if (2026 >= sy && 2026 <= ey) return {{ occ: cleanShopName(occ), sec }};
-      }}
-      return {{ occ: 'Demolished / cleared site', sec: 'Demolished' }};
-    }}
-
-    function renderMemoryCard(yr, offset) {{
+    function renderMemoryCard(yr) {{
       const y = Math.max(1844, Math.min(2026, Number(yr) || 1978));
       memYearInput.value = y;
       const yd = DATA.yearly[String(y)];
-      if (!yd) return;
+      const yd26 = DATA.yearly['2026'];
+      if (!yd || !yd26) return;
 
       const denom = yd.active_plots + yd.vacant;
       const vacPct = denom > 0 ? ((100 * yd.vacant) / denom).toFixed(1) : '0.0';
+      const denom26 = yd26.active_plots + yd26.vacant;
+      const vacPct26 = denom26 > 0 ? ((100 * yd26.vacant) / denom26).toFixed(1) : '0.0';
+
       const topSectors = [...DATA.sectors]
         .map(s => [s, yd.sectors[s] || 0])
         .filter(([, c]) => c > 0)
         .sort((a, b) => b[1] - a[1])
         .slice(0, 3);
 
-      const activeDoors = getActiveDoorsInYear(y);
-      // Pick 6 diverse shops deterministically using year + offset
-      const chosen = [];
-      const seenNames = new Set();
-      if (activeDoors.length > 0) {{
-        const step = Math.max(1, Math.floor(activeDoors.length / 6));
-        const start = (y * 7 + offset * 5) % activeDoors.length;
-        for (let k = 0; k < activeDoors.length && chosen.length < 6; k++) {{
-          const item = activeDoors[(start + k * step) % activeDoors.length];
-          const key = item.occ.toLowerCase();
-          if (!seenNames.has(key)) {{
-            seenNames.add(key);
-            chosen.push(item);
-          }}
-        }}
-      }}
+      const {{ arrivals, departures, totalArr, totalDep }} = getArrivalsAndDepartures(y);
 
-      // Pick a compelling Then vs. Now pairing (prefer a door that changed into an active 2026 shop)
-      let pair = null;
-      for (let k = 0; k < chosen.length; k++) {{
-        const c = chosen[(k + offset) % chosen.length];
-        const now = getDoorIn2026(c.addr);
-        if (now.occ.toLowerCase() !== c.occ.toLowerCase()) {{
-          pair = {{ addr: c.addr, thenOcc: c.occ, thenSec: c.sec, nowOcc: now.occ, nowSec: now.sec }};
-          break;
-        }}
-      }}
-      if (!pair && chosen.length) {{
-        const c = chosen[0];
-        const now = getDoorIn2026(c.addr);
-        pair = {{ addr: c.addr, thenOcc: c.occ, thenSec: c.sec, nowOcc: now.occ, nowSec: now.sec }};
-      }}
+      const appY = yd.sectors['Apparel, Drapery & Footwear'] || 0;
+      const app26 = yd26.sectors['Apparel, Drapery & Footwear'] || 0;
+      const hospY = (yd.sectors['Pubs, Inns, Hotels & Nightlife'] || 0) + (yd.sectors['Cafes, Dining & Fast Food'] || 0);
+      const hosp26 = (yd26.sectors['Pubs, Inns, Hotels & Nightlife'] || 0) + (yd26.sectors['Cafes, Dining & Fast Food'] || 0);
 
-      lastMemState = {{ y, era: eraName(y), activePlots: yd.active_plots, distinct: yd.distinct_businesses, vac: yd.vacant, vacPct, topSectors, chosen, pair }};
+      lastMemState = {{
+        y, era: eraName(y),
+        activePlots: yd.active_plots, distinct: yd.distinct_businesses, vac: yd.vacant, vacPct,
+        active26: yd26.active_plots, vac26: yd26.vacant, vacPct26,
+        appY, app26, hospY, hosp26,
+        topSectors, arrivals, departures, totalArr, totalDep
+      }};
 
-      const shopsHtml = chosen.map(c =>
-        `<li><span class="mc-door">${{c.addr}}</span><span><strong>${{c.occ}}</strong> <span style="color:var(--ink-muted); font-size:0.76rem;">(${{c.sec}})</span></span></li>`
-      ).join('');
       const topHtml = topSectors.map(([s, c]) =>
         `<li><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${{SECTOR_COLORS[s]}};margin-right:6px;"></span><strong>${{s}}</strong> — ${{c}} plots</li>`
       ).join('');
+
+      const arrHtml = arrivals.length
+        ? arrivals.map(a => `<li><span class="mc-door">${{a.addr}}</span><span><strong>${{a.occ}}</strong></span></li>`).join('')
+        : '<li style="color:var(--ink-muted);">No new shop openings recorded this year.</li>';
+
+      const depHtml = y === 2026
+        ? '<li style="color:var(--ink-muted);">Current year — active roster as of 2026.</li>'
+        : (departures.length
+            ? departures.map(d => `<li><span class="mc-door">${{d.addr}}</span><span><strong>${{d.occ}}</strong> <span style="color:var(--ink-muted); font-size:0.74rem;">(${{d.span}}y)</span></span></li>`).join('')
+            : '<li style="color:var(--ink-muted);">No departures recorded this year.</li>');
 
       memPreview.innerHTML = `
         <div class="mc-head">
@@ -1887,21 +1901,25 @@ def main():
         <div class="mc-grid">
           <div class="mc-box">
             <h4>The Street in ${{y}}</h4>
-            <p style="margin:0 0 0.5rem;"><strong>${{yd.active_plots}} active frontages</strong> (${{yd.distinct_businesses}} distinct ground-floor shops) · <strong>${{yd.vacant}} vacant</strong> (${{vacPct}}%).</p>
+            <p style="margin:0 0 0.55rem;"><strong>${{yd.active_plots}} active frontages</strong> (${{yd.distinct_businesses}} distinct ground-floor shops) · <strong>${{yd.vacant}} vacant</strong> (${{vacPct}}%).</p>
             <ul class="mc-shops">${{topHtml}}</ul>
           </div>
           <div class="mc-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-block-end:0.4rem;">
-              <h4 style="margin:0;">On a Walk Down High Street You’d Pass…</h4>
-              <button type="button" id="shuffle-memory-btn" class="mc-subtle-btn" title="Show a different set of shops from this year">↻ Shuffle</button>
-            </div>
-            <ul class="mc-shops">${{shopsHtml}}</ul>
+            <h4>Arrived &amp; Departed in ${{y}}</h4>
+            <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:#1B5742; text-transform:uppercase; margin-bottom:0.2rem;">Opened (${{totalArr}} recorded)</div>
+            <ul class="mc-shops" style="margin-bottom:0.55rem;">${{arrHtml}}</ul>
+            <div style="font-family:var(--font-mono); font-size:0.68rem; font-weight:700; color:var(--accent); text-transform:uppercase; margin-bottom:0.2rem;">Final Year (${{totalDep}} recorded)</div>
+            <ul class="mc-shops">${{depHtml}}</ul>
           </div>
-          ${{pair ? `<div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
-            <h4>Then vs. Now (${{pair.addr}})</h4>
-            <p style="margin:0 0 0.35rem;"><strong>${{y}}:</strong> ${{pair.thenOcc}} <span style="color:var(--ink-muted); font-size:0.76rem;">(${{pair.thenSec}})</span></p>
-            <p style="margin:0;"><strong>2026:</strong> ${{pair.nowOcc}} <span style="color:var(--ink-muted); font-size:0.76rem;">(${{pair.nowSec}})</span></p>
-          </div>` : ''}}
+          <div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
+            <h4>${{y}} vs. Today (2026)</h4>
+            <ul class="mc-shops" style="gap:0.45rem;">
+              <li style="justify-content:space-between;"><span>Active frontages</span><strong style="font-family:var(--font-mono);">${{yd.active_plots}} → ${{yd26.active_plots}}</strong></li>
+              <li style="justify-content:space-between;"><span>Clothes &amp; shoe shops</span><strong style="font-family:var(--font-mono); color:var(--accent);">${{appY}} → ${{app26}}</strong></li>
+              <li style="justify-content:space-between;"><span>Pubs, music &amp; dining</span><strong style="font-family:var(--font-mono); color:#1B5742;">${{hospY}} → ${{hosp26}}</strong></li>
+              <li style="justify-content:space-between;"><span>Vacant shopfronts</span><strong style="font-family:var(--font-mono);">${{yd.vacant}} (${{vacPct}}%) → ${{yd26.vacant}} (${{vacPct26}}%)</strong></li>
+            </ul>
+          </div>
         </div>
         <div class="mc-cta-bar">
           <div style="font-family:var(--font-sans); font-size:0.86rem;">
@@ -1911,11 +1929,6 @@ def main():
           <a class="mc-cta-btn" href="./walk.html#year=${{y}}">Walk Down High Street in ${{y}} →</a>
         </div>
       `;
-      const shBtn = document.getElementById('shuffle-memory-btn');
-      if (shBtn) shBtn.addEventListener('click', () => {{
-        memSeedOffset += 1;
-        renderMemoryCard(memYearInput.value, memSeedOffset);
-      }});
       const dlBtn = document.getElementById('dl-memory-png');
       if (dlBtn) dlBtn.addEventListener('click', downloadMemoryPostcard);
     }}
@@ -1928,7 +1941,6 @@ def main():
       c.height = 630;
       const ctx = c.getContext('2d');
 
-      // Parchment frame
       ctx.fillStyle = '#F5EFE1';
       ctx.fillRect(0, 0, 1200, 630);
       ctx.strokeStyle = '#3A3126';
@@ -1940,7 +1952,6 @@ def main():
       ctx.fillStyle = '#7C1F16';
       ctx.fillRect(48, 48, 10, 534);
 
-      // Header
       ctx.fillStyle = '#7C1F16';
       ctx.font = '800 16px "Plus Jakarta Sans", sans-serif';
       ctx.fillText('NEWPORT CORNUCOPIA · HIGH STREET MEMORY CARD', 80, 78);
@@ -1960,69 +1971,90 @@ def main():
       ctx.lineTo(1140, 200);
       ctx.stroke();
 
-      // Left column: Real shops you'd pass
-      ctx.fillStyle = '#7C1F16';
+      // Left column: Arrived & Departed
+      ctx.fillStyle = '#1B5742';
       ctx.font = '800 14px "JetBrains Mono", monospace';
-      ctx.fillText('ON A WALK DOWN HIGH STREET YOU WOULD HAVE PASSED:', 80, 236);
-
-      st.chosen.forEach((item, idx) => {{
-        const yy = 276 + idx * 42;
+      ctx.fillText(`OPENED IN ${{st.y}} (${{st.totalArr}} RECORDED):`, 80, 236);
+      (st.arrivals.length ? st.arrivals.slice(0, 3) : [{{ addr: '—', occ: 'No new openings recorded' }}]).forEach((item, idx) => {{
+        const yy = 270 + idx * 34;
         ctx.fillStyle = '#9A7432';
-        ctx.font = '700 16px "JetBrains Mono", monospace';
+        ctx.font = '700 15px "JetBrains Mono", monospace';
         ctx.fillText(item.addr, 80, yy);
         ctx.fillStyle = '#1D1914';
-        ctx.font = '700 18px "Plus Jakarta Sans", sans-serif';
-        const txt = item.occ.length > 36 ? item.occ.slice(0, 34) + '…' : item.occ;
-        ctx.fillText(txt, 165, yy);
+        ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(item.occ.length > 36 ? item.occ.slice(0, 34) + '…' : item.occ, 160, yy);
       }});
 
-      // Right column: Top trades + Then vs Now
-      ctx.fillStyle = '#FAF6EC';
-      ctx.fillRect(680, 224, 460, 148);
-      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
-      ctx.strokeRect(680, 224, 460, 148);
       ctx.fillStyle = '#7C1F16';
-      ctx.font = '800 13px "JetBrains Mono", monospace';
-      ctx.fillText(`TOP TRADES IN ${{st.y}}`, 702, 254);
-      st.topSectors.forEach(([s, cnt], idx) => {{
-        const yy = 288 + idx * 32;
-        ctx.fillStyle = SECTOR_COLORS[s] || '#1B5742';
-        ctx.fillRect(702, yy - 13, 14, 14);
-        ctx.fillStyle = '#1D1914';
-        ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${{s}} (${{cnt}})`, 726, yy);
-      }});
-
-      if (st.pair) {{
-        ctx.fillStyle = '#FAF6EC';
-        ctx.fillRect(680, 392, 460, 128);
-        ctx.strokeStyle = 'rgba(58,49,38,0.25)';
-        ctx.strokeRect(680, 392, 460, 128);
+      ctx.font = '800 14px "JetBrains Mono", monospace';
+      ctx.fillText(`FINAL YEAR IN ${{st.y}} (${{st.totalDep}} RECORDED):`, 80, 396);
+      (st.departures.length ? st.departures.slice(0, 3) : [{{ addr: '—', occ: 'No departures recorded' }}]).forEach((item, idx) => {{
+        const yy = 430 + idx * 34;
         ctx.fillStyle = '#9A7432';
-        ctx.fillRect(680, 392, 6, 128);
-        ctx.fillStyle = '#7C1F16';
-        ctx.font = '800 13px "JetBrains Mono", monospace';
-        ctx.fillText(`THEN VS. NOW · ${{st.pair.addr}}`, 702, 422);
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.fillText(item.addr, 80, yy);
         ctx.fillStyle = '#1D1914';
         ctx.font = '700 17px "Plus Jakarta Sans", sans-serif';
-        ctx.fillText(`${{st.y}}: ${{st.pair.thenOcc.slice(0, 34)}}`, 702, 456);
-        ctx.fillStyle = '#1B5742';
-        ctx.fillText(`2026: ${{st.pair.nowOcc.slice(0, 34)}}`, 702, 490);
-      }}
+        ctx.fillText(item.occ.length > 36 ? item.occ.slice(0, 34) + '…' : item.occ, 160, yy);
+      }});
 
-      // Footer
+      // Right column: Top Trades + Year vs 2026
+      ctx.fillStyle = '#FAF6EC';
+      ctx.fillRect(670, 220, 470, 140);
+      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+      ctx.strokeRect(670, 220, 470, 140);
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '800 13px "JetBrains Mono", monospace';
+      ctx.fillText(`TOP TRADES IN ${{st.y}}`, 692, 248);
+      st.topSectors.forEach(([s, cnt], idx) => {{
+        const yy = 282 + idx * 30;
+        ctx.fillStyle = SECTOR_COLORS[s] || '#1B5742';
+        ctx.fillRect(692, yy - 13, 14, 14);
+        ctx.fillStyle = '#1D1914';
+        ctx.font = '700 15px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(`${{s}} (${{cnt}})`, 716, yy);
+      }});
+
+      ctx.fillStyle = '#FAF6EC';
+      ctx.fillRect(670, 378, 470, 146);
+      ctx.strokeStyle = 'rgba(58,49,38,0.25)';
+      ctx.strokeRect(670, 378, 470, 146);
+      ctx.fillStyle = '#9A7432';
+      ctx.fillRect(670, 378, 6, 146);
+      ctx.fillStyle = '#7C1F16';
+      ctx.font = '800 13px "JetBrains Mono", monospace';
+      ctx.fillText(`${{st.y}} VS. TODAY (2026)`, 692, 406);
+      const rows = [
+        ['Active frontages:', `${{st.activePlots}} → ${{st.active26}}`, '#1D1914'],
+        ['Clothes & shoe shops:', `${{st.appY}} → ${{st.app26}}`, '#7C1F16'],
+        ['Pubs, music & dining:', `${{st.hospY}} → ${{st.hosp26}}`, '#1B5742'],
+        ['Vacant shopfronts:', `${{st.vac}} (${{st.vacPct}}%) → ${{st.vac26}} (${{st.vacPct26}}%)`, '#1D1914']
+      ];
+      rows.forEach(([lbl, val, col], idx) => {{
+        const yy = 436 + idx * 26;
+        ctx.fillStyle = '#5A4E3F';
+        ctx.font = '600 15px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(lbl, 692, yy);
+        ctx.fillStyle = col;
+        ctx.font = '700 15px "JetBrains Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(val, 1122, yy);
+      }});
+      ctx.textAlign = 'left';
+
       ctx.strokeStyle = 'rgba(58,49,38,0.25)';
       ctx.beginPath();
-      ctx.moveTo(80, 545);
-      ctx.lineTo(1140, 545);
+      ctx.moveTo(80, 548);
+      ctx.lineTo(1140, 548);
       ctx.stroke();
       ctx.fillStyle = '#1D1914';
       ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('The Changing Soul of Newport High Street (1744–2026)', 80, 578);
+      ctx.fillText('The Changing Soul of Newport High Street (1744–2026)', 80, 580);
       ctx.fillStyle = '#7C1F16';
       ctx.font = '700 16px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';
-      ctx.fillText('hs.newportcornucopia.co.uk', 1140, 578);
+      ctx.fillText('hs.newportcornucopia.co.uk', 1140, 580);
 
       const a = document.createElement('a');
       a.download = `newport-high-street-${{st.y}}.png`;
@@ -2031,17 +2063,11 @@ def main():
     }}
 
     if (memYearInput && genMemBtn) {{
-      genMemBtn.addEventListener('click', () => {{
-        memSeedOffset = 0;
-        renderMemoryCard(memYearInput.value, memSeedOffset);
-      }});
+      genMemBtn.addEventListener('click', () => renderMemoryCard(memYearInput.value));
       memYearInput.addEventListener('keydown', e => {{
-        if (e.key === 'Enter') {{
-          memSeedOffset = 0;
-          renderMemoryCard(memYearInput.value, memSeedOffset);
-        }}
+        if (e.key === 'Enter') renderMemoryCard(memYearInput.value);
       }});
-      renderMemoryCard(1978, 0);
+      renderMemoryCard(1975);
     }}
   </script>
 </body>
