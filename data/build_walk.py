@@ -572,7 +572,7 @@ def build_walk_html():
     <section id="sec-east" class="side-section" aria-label="East Side Elevation">
       <div class="side-header">
         <h2>East Side — “Left Side Down from Newport Bridge” (Nos.1 → 33)</h2>
-        <span class="side-dir">NORTH (Bridge / Old Green) ───→ SOUTH (Westgate Square)</span>
+        <span class="side-dir">NORTH (Bridge / Old Green) → SOUTH (Westgate Square)</span>
       </div>
       <div class="street-scroll">
         <div id="facade-east" class="facade-row"></div>
@@ -582,7 +582,7 @@ def build_walk_html():
     <section id="sec-west" class="side-section" aria-label="West Side Elevation">
       <div class="side-header">
         <h2>West Side — “Left Side Up from Bridge Street” (Nat. Provincial Bank &amp; Nos.34 → 84)</h2>
-        <span class="side-dir">SOUTH (Westgate / Bridge St) ───→ NORTH (Shaftesbury St)</span>
+        <span class="side-dir">SOUTH (Westgate / Bridge St) → NORTH (Shaftesbury St)</span>
       </div>
       <div class="street-scroll">
         <div id="facade-west" class="facade-row"></div>
