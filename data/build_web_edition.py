@@ -908,7 +908,8 @@ def main():
       <div class="edition-tabs">
         <span class="edition-label">Special Edition:</span>
         <a class="edition-tab is-active" href="./index.html" aria-current="page">Main Broadsheet Report</a>
-        <a class="edition-tab" href="./tapestry.html">Supplement I · The 20,000-Tile Tapestry →</a>
+        <a class="edition-tab" href="./tapestry.html">Supplement I · Tapestry</a>
+        <a class="edition-tab" href="./flows.html">Supplement II · Trade Reincarnation</a>
       </div>
       <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">hs.newportcornucopia.co.uk</span>
     </nav>
@@ -1081,6 +1082,15 @@ def main():
     </div>
 
     {plate_figure("05_centurions_and_stalwarts", "Plate V: The Centurions & Stalwarts of High Street (1744–2026)", "<strong>Plate V:</strong> Lifespan timeline of twenty-six of High Street’s longest-running ground-floor inns, banks, and merchants.")}
+
+    <aside class="supplement-teaser" aria-label="Interactive Supplement II">
+      <div>
+        <div class="section-kicker" style="margin:0;">Special Supplement II · Interactive Sankey Flow</div>
+        <h4>Trace What Every Vanished Shop Turned Into (1860 → 2026)</h4>
+        <p>Follow exact plot-by-plot transitions across eras — click any ribbon to see which former tailors became pubs or vacant units, and how the <em>South Wales Argus</em> and <em>General Post Office</em> became live music venues.</p>
+      </div>
+      <a class="supplement-cta" href="./flows.html">Open Trade Reincarnation →</a>
+    </aside>
 
 
     <div class="prose">

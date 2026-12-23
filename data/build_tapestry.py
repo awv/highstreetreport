@@ -10,6 +10,7 @@ import json
 import re
 from pathlib import Path
 from generate_extras import NATIONAL_CHAIN_RE
+from parse_and_analyze import DEMOLISHED_PLOTS
 
 BASE_DIR = Path("/Users/robgale/Documents/Newport High Street Report")
 ROWS_CSV = BASE_DIR / "data" / "classified_plot_years.csv"
@@ -104,6 +105,19 @@ def build_tapestry_data():
 
             if code != 15:
                 occ_by_door[di].append((yr, occ.replace("\n", " · "), code))
+
+    # Mark demolished plots on blank post-demolition years
+    dem_clean = {clean_addr(k): v for k, v in DEMOLISHED_PLOTS.items()}
+    for di, c in enumerate(cols):
+        dem_info = dem_clean.get(c["a"])
+        if not dem_info:
+            continue
+        dem_yr, dem_reason = dem_info
+        for yi in range(N_YEARS):
+            yr = START_YR + yi
+            if yr >= dem_yr and sec_grid[di][yi] in (14, 15):
+                sec_grid[di][yi] = 13
+                occ_by_door[di].append((yr, f"Demolished ({dem_reason})", 13))
 
     # Run-length encode occupant blocks per door for fast hover & search
     blocks_by_door = []
@@ -509,7 +523,8 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
       <div class="edition-tabs">
         <span class="edition-label">Special Edition:</span>
         <a class="edition-tab" href="./index.html">← Main Broadsheet Report</a>
-        <a class="edition-tab is-active" href="./tapestry.html" aria-current="page">Supplement I · The High Street Tapestry</a>
+        <a class="edition-tab is-active" href="./tapestry.html" aria-current="page">Supplement I · Tapestry</a>
+        <a class="edition-tab" href="./flows.html">Supplement II · Trade Reincarnation</a>
       </div>
       <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">{n_doors} Doors × {N_YEARS} Years · {n_doors * N_YEARS:,} Door-Years</span>
     </nav>
