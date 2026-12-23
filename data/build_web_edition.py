@@ -978,6 +978,37 @@ def main():
       min-inline-size: 3.1rem;
     }}
 
+    .mc-cta-bar {{
+      margin-block-start: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: var(--paper-dark);
+      border: 1px solid var(--rule);
+      border-inline-start: 5px solid var(--accent);
+      border-radius: 3px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }}
+    .mc-cta-btn {{
+      display: inline-block;
+      text-decoration: none;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 4px;
+      box-shadow: 0 4px 12px rgba(124, 31, 22, 0.28);
+      letter-spacing: 0.01em;
+    }}
+    .mc-cta-btn:hover {{
+      background: #5b150e;
+      transform: translateY(-1px);
+    }}
+
     /* Print / Save-as-PDF Broadsheet Rules */
     @media print {{
       html, body {{ background: #fff !important; padding: 0 !important; }}
@@ -1217,7 +1248,6 @@ def main():
         <button id="gen-memory-btn" type="button" class="action-pill">Generate Card</button>
         <button id="shuffle-memory-btn" type="button" class="quick-btn" title="Pick a different set of shops from that year">↻ Shuffle Shops</button>
         <button id="dl-memory-png" type="button" class="action-pill">Download Postcard PNG</button>
-        <a id="walk-memory-link" href="./walk.html#year=1978" class="quick-btn" style="text-decoration:none;">Walk High Street in 1978 →</a>
       </div>
       <div id="memory-card-preview" class="memory-card-preview" aria-live="polite"></div>
     </section>
@@ -1752,10 +1782,6 @@ def main():
     function renderMemoryCard(yr, offset) {{
       const y = Math.max(1844, Math.min(2026, Number(yr) || 1978));
       memYearInput.value = y;
-      if (walkMemLink) {{
-        walkMemLink.href = `./walk.html#year=${{y}}`;
-        walkMemLink.textContent = `Walk High Street in ${{y}} →`;
-      }}
       const yd = DATA.yearly[String(y)];
       if (!yd) return;
 
@@ -1832,6 +1858,13 @@ def main():
             <p style="margin:0 0 0.35rem;"><strong>${{y}}:</strong> ${{pair.thenOcc}} <span style="color:var(--ink-muted); font-size:0.76rem;">(${{pair.thenSec}})</span></p>
             <p style="margin:0;"><strong>2026:</strong> ${{pair.nowOcc}} <span style="color:var(--ink-muted); font-size:0.76rem;">(${{pair.nowSec}})</span></p>
           </div>` : ''}}
+        </div>
+        <div class="mc-cta-bar">
+          <div style="font-family:var(--font-sans); font-size:0.86rem;">
+            <strong style="font-family:var(--font-headline); font-size:1.05rem; display:block;">See every shopfront along East &amp; West sides in ${{y}}</strong>
+            <span style="color:var(--ink-muted);">Step into the illustrated architectural elevation of High Street as it looked in ${{y}}.</span>
+          </div>
+          <a class="mc-cta-btn" href="./walk.html#year=${{y}}">Walk Down High Street in ${{y}} →</a>
         </div>
       `;
     }}
