@@ -21,12 +21,6 @@ START_YR = 1844
 END_YR = 2026
 N_YEARS = END_YR - START_YR + 1  # 183 years
 
-WOMEN_PROPRIETOR_RE = re.compile(
-    r"\b(mrs\.?|miss|madame|mme\.?|sarah church|anne allen|mary loder|emily horne|"
-    r"eva williams|ethel clissett|margaret sadler|mary m\.?\s*woodcock)\b",
-    re.I,
-)
-
 # Fixed 16-entry sector/state code table (0..9 active sectors, 10..15 states)
 CODE_NAMES = [
     "Apparel, Drapery & Footwear",          # 0
@@ -104,8 +98,6 @@ def build_tapestry_data():
             if code <= 9:
                 if NATIONAL_CHAIN_RE.search(p_occ):
                     flags |= 1  # Bit 0: National Chain / Public Body
-                if WOMEN_PROPRIETOR_RE.search(p_occ):
-                    flags |= 2  # Bit 1: Women Proprietor
             if "?" in occ:
                 flags |= 4  # Bit 2: Unconfirmed (?)
             flag_grid[di][yi] = flags
@@ -444,7 +436,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
     }}
     .pill-chain {{ background: #dce6f0; color: #1b3652; border-color: #8aa5bf; }}
     .pill-local {{ background: #dceee4; color: #144734; border-color: #7eb09a; }}
-    .pill-woman {{ background: #f3e2c6; color: #7c3f0d; border-color: #c99d56; }}
     .pill-q {{ background: #efe3c6; color: #7c4a0d; border-color: #c9a763; }}
 
     /* Canvas Stage */
@@ -536,7 +527,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
         <button type="button" class="lens-btn" data-lens="apparel" aria-pressed="false">Apparel Rise &amp; Extinction</button>
         <button type="button" class="lens-btn" data-lens="hospitality" aria-pressed="false">Pubs, Music &amp; Dining</button>
         <button type="button" class="lens-btn" data-lens="ownership" aria-pressed="false">Local vs. National Chains</button>
-        <button type="button" class="lens-btn" data-lens="women" aria-pressed="false">Women Proprietors</button>
         <button type="button" class="lens-btn" data-lens="vacancy" aria-pressed="false">Vacancy &amp; Clearances</button>
       </div>
       <div class="search-row">
@@ -740,11 +730,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
         if (code === 13) return "#D4CBB8";
         return "#F3EDE0";
       }}
-      if (currentLens === 'women') {{
-        if (code <= 9 && (flg & 2)) return "#9A3412";
-        if (code === 13) return "#D4CBB8";
-        return code <= 9 ? "#E5DCC8" : "#F3EDE0";
-      }}
       if (currentLens === 'vacancy') {{
         if (code === 10) return "#D94E3B";
         if (code === 13) return "#6D6457";
@@ -771,8 +756,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
         items = [["#1B5742", "Pubs, Inns, Hotels & Live Venues"], ["#DF8A3B", "Cafes, Dining & Fast Food"], ["#E5DCC8", "Other active trade"], ["#D4CBB8", "Demolished"]];
       }} else if (currentLens === 'ownership') {{
         items = [["#1B5742", "Local Independent Business"], ["#274059", "National / Regional Chain or Public Body"], ["#D4CBB8", "Demolished"]];
-      }} else if (currentLens === 'women') {{
-        items = [["#9A3412", "Recorded Woman Proprietor (Mrs / Miss / named)"], ["#E5DCC8", "Other active trade"], ["#D4CBB8", "Demolished"]];
       }} else if (currentLens === 'vacancy') {{
         items = [["#D94E3B", "Vacant Shopfront"], ["#6D6457", "Permanently Demolished Plot"], ["#C89632", "Rebuilding"], ["#E7DFCD", "Active Shop"]];
       }}
@@ -819,7 +802,7 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
       ctx.fillStyle = "#8C7D6B";
       ctx.font = "700 9px 'Plus Jakarta Sans', sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("HIGH STREET ROADWAY", 0, 0);
+      ctx.fillText("WESTGATE SQUARE", 0, 0);
       ctx.restore();
 
       // Draw all 20,862 cells
@@ -907,7 +890,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
       if (code <= 9) {{
         badges.push((flg & 1) ? '<span class="pill pill-chain">National Chain / Public</span>' : '<span class="pill pill-local">Local Independent</span>');
       }}
-      if (flg & 2) badges.push('<span class="pill pill-woman">Woman Proprietor</span>');
       if (flg & 4) badges.push('<span class="pill pill-q">Unconfirmed ?</span>');
 
       mainEl.innerHTML = `${{swatch}}<strong>${{d.a}} (${{d.s === 'E' ? 'East' : 'West'}} Side) · ${{yr}}</strong> — ${{occText}} <span style="color:var(--ink-muted); font-size:0.8rem;">(span: ${{spanText}})</span> ${{badges.join(' ')}}`;
