@@ -33,7 +33,7 @@
   <text x="1354" y="48" text-anchor="end" class="kicker" style="fill:#9A7432;">HIGH STREET ARCHIVE (1740–2026)</text>
   <line x1="46" y1="57" x2="1354" y2="57" stroke="#3A3126" stroke-width="1.2"/>
   <text x="46" y="88" class="title">Door-by-Door: Four Eras of Newport High Street (1850–2026)</text>
-  <text x="46" y="111" class="subtitle">Every recorded property plot color-coded by ground-floor trade across four benchmark years (1850, 1910, 1960, 2026), showing intersecting lanes and demolished ends</text>
+  <text x="46" y="111" class="subtitle">Every recorded property plot colour-coded by ground-floor trade across four benchmark years (1850, 1910, 1960, 2026), showing intersecting lanes and demolished ends</text>
   <line x1="46" y1="124" x2="1354" y2="124" stroke="#CFC3AC" stroke-width="1"/>
 
 <rect x="46" y="142" width="1308" height="418" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
