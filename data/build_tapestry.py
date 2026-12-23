@@ -525,6 +525,7 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
         <a class="edition-tab" href="./index.html">← Main Broadsheet Report</a>
         <a class="edition-tab is-active" href="./tapestry.html" aria-current="page">Supplement I · Tapestry</a>
         <a class="edition-tab" href="./flows.html">Supplement II · Trade Reincarnation</a>
+        <a class="edition-tab" href="./walk.html">Supplement III · Street Walk</a>
       </div>
       <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">{n_doors} Doors × {N_YEARS} Years · {n_doors * N_YEARS:,} Door-Years</span>
     </nav>

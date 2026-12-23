@@ -405,6 +405,7 @@ def build_flows_html():
         <a class="edition-tab" href="./index.html">← Main Broadsheet Report</a>
         <a class="edition-tab" href="./tapestry.html">Supplement I · Tapestry</a>
         <a class="edition-tab is-active" href="./flows.html" aria-current="page">Supplement II · Trade Reincarnation</a>
+        <a class="edition-tab" href="./walk.html">Supplement III · Street Walk</a>
       </div>
       <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Plot-by-Plot Sankey · 114 Doorways</span>
     </nav>
