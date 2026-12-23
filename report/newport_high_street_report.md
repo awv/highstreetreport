@@ -28,6 +28,8 @@ A pedestrian strolling High Street in the late 1840s passed currier and tanner W
 
 Because the archive draws from contemporary newspaper notices as well as directories, it also preserves vivid curiosities of nineteenth-century street life. In 1847, `No.55` enters the record purely via an advertisement for a *“Pointer Dog For Sale, owner unknown”*. A year later, bootmaker John Whitchurch at `No.16` was sharing premises with *Signor Morosini, Portrait Painter (Milan)*, while `No.11` briefly housed *J.J. Evans & Co.’s India Rubber and Gutta Percha Depot* in 1851 before Cornelius Evans turned it into a musical-instrument shop. By 1856, early photographic pioneers Villiers & Andrews had established studios alongside silversmith Nugent Wells at `No.59`.
 
+Victorian and Edwardian High Street was also shaped by a remarkable cohort of women proprietors who ran shops, inns, and dining rooms under their own names across more than 130 recorded plot-years. At `No.55`, *Mrs M.S. Holmes* conducted a millinery business for twenty years (1841–1860) before handing the shopfront to *Mrs Tadd* for a further thirty years (1861–1890), creating half a century of unbroken women-led trade at a single doorway. Around the corner at `No.35`, *Mrs Morgan Evans* ran one of Newport’s premier bookselling, printing, and stationery houses for nearly three decades (1838–1867), while *Mary Loder* made straw bonnets at `No.39` (1844–1860) and *Miss Emily Horne* and *Mrs Williams* operated a *Berlin Wool Repository* and *Mudie’s Branch Library* at `No.63` in the 1860s. Women were equally prominent as hoteliers and caterers: *Sarah Church* and *Anne Allen* presided over the *Heathcock* and *Bridge Hotel* at `No.1`, *Mrs R. Price* kept *The Greyhound* at `No.49` (1886–1895), *Mrs Margaret Sadler* and *Mrs Mary M. Woodcock* managed the *Old Ship* at `No.21`, *Mrs M.A. Rosser* ran a confectionery shop at `No.10a`, and a succession of women proprietors—*Mrs E. Gastrell*, *Mrs M. Llewellin*, *Mrs S. James*, and *Mrs F. Peters*—kept the *Bristol Dining Rooms* at `No.4` running through the early twentieth century alongside florist *Miss A.M. Harding* at *The Rosery* (`No.22b`).
+
 As Newport’s docklands boomed through the 1870s and 1880s, active occupancy climbed steadily from sixty plots to seventy-nine, while ground-floor commercial vacancy averaged a vanishingly small 0.1 per cent across the entire 1880s. Financial institutions began claiming prominent masonry corners—most enduringly at the southern foot of the West side, where the *Provincial Banking Corporation* opened in 1865 and merged into the *National Provincial Bank of England* in 1870, establishing the banking house that still trades on the exact same plot as *NatWest* 162 years later. Over the same decades, the Victorian temperance movement planted alcohol-free rivals directly opposite the street’s coaching inns, led by C. Lee’s *Great Western Coffee Tavern* at `No.64` (1882) and Harry Davies’s *Shaftesbury Temperance Hotel* and restaurant at `Nos.72–73` (1894).
 
 ![Plate III: The Rise & Extinction of Everyday High Street Trades](../infographics/03_rise_and_extinction_small_multiples.png)
@@ -88,6 +90,16 @@ Individual addresses also tell remarkably different stories of stability and rei
 
 ---
 
+## Local Independents vs. National Chains: A U-Shaped History
+
+Tracing ownership across 182 years uncovers an unexpected counter-narrative to the familiar lament that modern British high streets have been swallowed entirely by national chains. In 1845, every single active ground-floor shop on Newport High Street (57 of 57) was an independent local firm; by 1860, only the *General Post Office* represented a national institution alongside sixty Newport family businesses such as *Nappers*, *Henry Dew*, *James Ewins*, and *Mrs Morgan Evans*. Over the following century, however, corporate multiples steadily claimed the street. National clearing banks, chain tailors (*Montague Burton*, *John Collier*, *Alexandre*, *G.A. Dunn*), footwear multiples (*Trueform*, *Stead & Simpson*), and variety stores (*British Home Stores*, *W.H. Smith*) pushed corporate and public-body occupancy to a historic **peak of 53.2 per cent in 1960** (forty-two of seventy-nine active frontages), leaving local independents in the minority for the first time.
+
+Yet when national fashion multiples abandoned traditional high streets for out-of-town retail parks and modern shopping centres after the 1980s, it was local independents who stepped back into the vacated frontages. By 2026, **70.7 per cent of active ground-floor plots** (twenty-nine of forty-one) are once again run by local independent businesses, venues, and charities—from *Le Pub*, *McCann’s*, *The Corn Exchange*, and *Low and Slow BBQ* to *Popadoms*, *Riff Raff*, *The Optic Shop*, *BR Stores*, and *Classic African Foods*—leaving just twelve frontages in the hands of national chains and public bodies (*NatWest*, *McDonald’s*, *Greggs*, *Betfred*, *Hogarths*, *Belvilla*, *Tenovus*, and *Careers Wales*). High Street has fewer shops than in its Edwardian heyday, yet in ownership terms it is far more locally rooted today than it was in 1960.
+
+![Plate VIII: Local Independents vs. National Chains (1844–2026)](../infographics/08_independents_vs_chains.png)
+
+---
+
 ## The Ground-Floor Centurions of High Street
 
 Across nearly three centuries of trade, eleven ground-floor institutions achieved a century or more of active recorded life on High Street, led by the *King’s Head* (260 years), *The Greyhound* (181 years), and *NatWest / National Provincial Bank* (162 years and still trading on its 1865 corner):
@@ -123,7 +135,7 @@ Across nearly three centuries of trade, eleven ground-floor institutions achieve
 | **Booksellers, Stationers & Newsagents** | 1838 | 2005 | 6 plots (1922) |
 | **Butchers & Meat Purveyors** | 1844 | 1992 | 5 plots (1898) |
 | **Fishmongers & Poulterers** | 1844 | 1978 | 1 plot (1844–1978) |
-| **Music, Radio, TV & Electronics** | 1847 | 1992 | 4 plots (1982) |
+| **Music, Pianos, Radio & Electronics** | 1847 | 1992 | 4 plots (1982) |
 | **Tobacconists** | 1858 | 1991 | 4 plots (1937) |
 | **Photographers & Film Studios** | 1859 | 2000 | 1 plot (1859–2000) |
 | **Cinemas (*Electric Theatre / Rialto*)** | 1911 | 1922 | 1 plot (1911–1922) |

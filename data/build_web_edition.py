@@ -84,6 +84,7 @@ def plate_figure(stem, alt, caption):
       <figcaption class="plate-actions">
         <span>{caption}</span>
         <span class="dl-links">
+          <span class="zoom-hint">Click plate to zoom</span>
           <a href="./infographics/{stem}.svg" download>SVG</a>
           <a href="./infographics/{stem}.png" download>Retina PNG</a>
         </span>
@@ -158,7 +159,8 @@ def main():
   <meta property="og:type" content="article">
   <meta property="og:title" content="The Changing Soul of Newport High Street (1744–2026)">
   <meta property="og:description" content="From coaching inns and Victorian drapers to the 1972 Old Green clearance and live music venues: 283 years across 114 doors.">
-  <meta property="og:image" content="https://awv.github.io/highstreetreport/social/card_01_clothes_extinction.png">
+  <meta property="og:url" content="https://hs.newportcornucopia.co.uk/">
+  <meta property="og:image" content="https://hs.newportcornucopia.co.uk/social/card_01_clothes_extinction.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,6 +344,129 @@ def main():
       display: block;
       inline-size: 100%;
       block-size: auto;
+      cursor: zoom-in;
+    }}
+    .zoom-hint {{
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      margin-inline-end: 0.35rem;
+    }}
+
+    /* Native Lightbox Dialog */
+    dialog.plate-lightbox {{
+      max-inline-size: min(96vw, 88rem);
+      max-block-size: 94vh;
+      width: 96vw;
+      padding: 0;
+      border: 2px solid var(--rule);
+      border-radius: 5px;
+      background: var(--paper-card);
+      color: var(--ink);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+    }}
+    dialog.plate-lightbox::backdrop {{
+      background: rgba(20, 16, 12, 0.76);
+      backdrop-filter: blur(3px);
+    }}
+    .lightbox-bar {{
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.65rem 1rem;
+      background: var(--paper-dark);
+      border-block-end: 1px solid var(--rule-light);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+    }}
+    .lightbox-close {{
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.8rem;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 0.35rem 0.8rem;
+      border-radius: 3px;
+      cursor: pointer;
+    }}
+    .lightbox-body {{
+      overflow: auto;
+      max-block-size: calc(94vh - 3.5rem);
+      padding: 0.75rem;
+      background: var(--paper);
+      text-align: center;
+    }}
+    .lightbox-body img {{
+      max-inline-size: 100%;
+      block-size: auto;
+      display: block;
+      margin-inline: auto;
+    }}
+
+    /* Archival Source Coverage Ribbon */
+    .source-ribbon {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+      gap: 0.65rem;
+      margin-block: 1.25rem 1.75rem;
+    }}
+    .source-era {{
+      background: var(--paper-card);
+      border: 1px solid var(--rule-light);
+      border-block-start: 4px solid var(--accent-gold);
+      border-radius: 3px;
+      padding: 0.65rem 0.8rem;
+      font-family: var(--font-sans);
+    }}
+    .source-era .se-yrs {{
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+    }}
+    .source-era .se-name {{
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-block: 0.15rem;
+    }}
+    .source-era .se-desc {{
+      font-size: 0.74rem;
+      line-height: 1.4;
+      color: var(--ink-muted);
+    }}
+
+    /* Uncertainty badge & cross-link buttons */
+    .uncertain-badge {{
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: #efe3c6;
+      color: #7c4a0d;
+      border: 1px solid #c9a763;
+      border-radius: 3px;
+      padding: 0.05rem 0.38rem;
+      margin-inline-start: 0.4rem;
+      vertical-align: middle;
+    }}
+    .action-pill {{
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--paper-card);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 3px;
+      padding: 0.28rem 0.65rem;
+      cursor: pointer;
+    }}
+    .action-pill:hover, .action-pill[aria-pressed="true"] {{
+      background: var(--accent);
+      color: #fff;
     }}
     .plate-actions {{
       display: flex;
@@ -710,6 +835,7 @@ def main():
       <a href="#sec-bulldozer">1972 Bulldozer</a>
       <a href="#sec-modern">1980–2026 Pub &amp; Music Street</a>
       <a href="#sec-two-sides">East vs. West</a>
+      <a href="#sec-ownership">Independents vs. Chains</a>
       <a href="#sec-finder">Door &amp; Business Finder</a>
       <a href="#sec-research">Research Notes</a>
     </nav>
@@ -755,9 +881,10 @@ def main():
       <div class="section-kicker">Interactive Companion · Ground-Floor Trade Mix</div>
       <h3 id="scrubber-heading" class="panel-title">Inspect High Street Year-by-Year (1844–2026)</h3>
       <div class="scrubber-header">
-        <div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.65rem;">
           <span id="yr-display" class="year-readout">1910</span>
-          <span id="yr-era" class="era-badge" style="margin-inline-start:0.75rem;">Edwardian Peak</span>
+          <span id="yr-era" class="era-badge">Edwardian Peak</span>
+          <button id="play-timelapse" type="button" class="action-pill" aria-pressed="false">▶ Play 1844–2026</button>
         </div>
         <div id="yr-meta" style="font-family:var(--font-mono); font-size:0.82rem; color:var(--ink-muted);"></div>
       </div>
@@ -778,6 +905,8 @@ def main():
       <p>A pedestrian strolling High Street in the late 1840s passed currier and tanner William Rees at <code>No.40</code> (succeeded there by tanner W.H. Parsons until 1884), saddlers J. Llewelyn Brown and Edward Daniel, and coachbuilder Lazarus Roberts at <code>No.51</code>. Grocers such as John Morgan at <code>No.36</code> and William Compton at <code>No.57</code> doubled as tallow chandlers, rendering candles behind their provision counters, while Benjamin Jeffreys sold hardware under the emblem of <em>“The Golden Key”</em> at <code>No.18</code> and blacksmiths Hawkins &amp; Webb worked iron at <code>No.45</code>. At <code>No.39</code>, Mary Loder plaited straw bonnets for nearly twenty years, while cabinet makers David Jones (<code>No.26</code>) and Moss &amp; Newman (<code>No.52</code>) furnished growing Victorian parlours.</p>
 
       <p>Because the archive draws from contemporary newspaper notices as well as directories, it also preserves vivid curiosities of nineteenth-century street life. In 1847, <code>No.55</code> enters the record purely via an advertisement for a <em>“Pointer Dog For Sale, owner unknown”</em>. A year later, bootmaker John Whitchurch at <code>No.16</code> was sharing premises with <em>Signor Morosini, Portrait Painter (Milan)</em>, while <code>No.11</code> briefly housed <em>J.J. Evans &amp; Co.’s India Rubber and Gutta Percha Depot</em> in 1851 before Cornelius Evans turned it into a musical-instrument shop. By 1856, early photographic pioneers Villiers &amp; Andrews had established studios alongside silversmith Nugent Wells at <code>No.59</code>.</p>
+
+      <p>Victorian and Edwardian High Street was also shaped by a remarkable cohort of women proprietors who ran shops, inns, and dining rooms under their own names across more than 130 recorded plot-years. At <code>No.55</code>, <em>Mrs M.S. Holmes</em> conducted a millinery business for twenty years (1841–1860) before handing the shopfront to <em>Mrs Tadd</em> for a further thirty years (1861–1890), creating half a century of unbroken women-led trade at a single doorway. Around the corner at <code>No.35</code>, <em>Mrs Morgan Evans</em> ran one of Newport’s premier bookselling, printing, and stationery houses for nearly three decades (1838–1867), while <em>Mary Loder</em> made straw bonnets at <code>No.39</code> (1844–1860) and <em>Miss Emily Horne</em> and <em>Mrs Williams</em> operated a <em>Berlin Wool Repository</em> and <em>Mudie’s Branch Library</em> at <code>No.63</code> in the 1860s. Women were equally prominent as hoteliers and caterers: <em>Sarah Church</em> and <em>Anne Allen</em> presided over the <em>Heathcock</em> and <em>Bridge Hotel</em> at <code>No.1</code>, <em>Mrs R. Price</em> kept <em>The Greyhound</em> at <code>No.49</code> (1886–1895), <em>Mrs Margaret Sadler</em> and <em>Mrs Mary M. Woodcock</em> managed the <em>Old Ship</em> at <code>No.21</code>, <em>Mrs M.A. Rosser</em> ran a confectionery shop at <code>No.10a</code>, and a succession of women proprietors—<em>Mrs E. Gastrell</em>, <em>Mrs M. Llewellin</em>, <em>Mrs S. James</em>, and <em>Mrs F. Peters</em>—kept the <em>Bristol Dining Rooms</em> at <code>No.4</code> running through the early twentieth century alongside florist <em>Miss A.M. Harding</em> at <em>The Rosery</em> (<code>No.22b</code>).</p>
 
       <p>As Newport’s docklands boomed through the 1870s and 1880s, active occupancy climbed steadily from sixty plots to seventy-nine, while ground-floor commercial vacancy averaged a vanishingly small 0.1 per cent across the entire 1880s. Financial institutions began claiming prominent masonry corners—most enduringly at the southern foot of the West side, where the <em>Provincial Banking Corporation</em> opened in 1865 and merged into the <em>National Provincial Bank of England</em> in 1870, establishing the banking house that still trades on the exact same plot as <em>NatWest</em> 162 years later. Over the same decades, the Victorian temperance movement planted alcohol-free rivals directly opposite the street’s coaching taverns, led by C. Lee’s <em>Great Western Coffee Tavern</em> at <code>No.64</code> (1882) and Harry Davies’s <em>Shaftesbury Temperance Hotel</em> and restaurant at <code>Nos.72–73</code> (1894).</p>
     </div>
@@ -858,6 +987,15 @@ def main():
 
     {plate_figure("07_two_sides_and_chameleons", "Plate VII: The Two Sides of High Street & Chameleon Doorways", "<strong>Plate VII:</strong> East vs. West side comparison (1844–2026) and four landmark addresses that reinvented themselves across generations.")}
 
+    <div class="prose">
+      <h2 id="sec-ownership">Local Independents vs. National Chains: A U-Shaped History</h2>
+      <p>Tracing ownership across 182 years uncovers an unexpected counter-narrative to the familiar lament that modern British high streets have been swallowed entirely by national chains. In 1845, every single active ground-floor shop on Newport High Street (57 of 57) was an independent local firm; by 1860, only the <em>General Post Office</em> represented a national institution alongside sixty Newport family businesses such as <em>Nappers</em>, <em>Henry Dew</em>, <em>James Ewins</em>, and <em>Mrs Morgan Evans</em>. Over the following century, however, corporate multiples steadily claimed the street. National clearing banks, chain tailors (<em>Montague Burton</em>, <em>John Collier</em>, <em>Alexandre</em>, <em>G.A. Dunn</em>), footwear multiples (<em>Trueform</em>, <em>Stead &amp; Simpson</em>), and variety stores (<em>British Home Stores</em>, <em>W.H. Smith</em>) pushed corporate and public-body occupancy to a historic <strong>peak of 53.2 per cent in 1960</strong> (forty-two of seventy-nine active frontages), leaving local independents in the minority for the first time.</p>
+
+      <p>Yet when national fashion multiples abandoned traditional high streets for out-of-town retail parks and modern shopping centres after the 1980s, it was local independents who stepped back into the vacated frontages. By 2026, <strong>70.7 per cent of active ground-floor plots</strong> (twenty-nine of forty-one) are once again run by local independent businesses, venues, and charities—from <em>Le Pub</em>, <em>McCann’s</em>, <em>The Corn Exchange</em>, and <em>Low and Slow BBQ</em> to <em>Popadoms</em>, <em>Riff Raff</em>, <em>The Optic Shop</em>, <em>BR Stores</em>, and <em>Classic African Foods</em>—leaving just twelve frontages in the hands of national chains and public bodies (<em>NatWest</em>, <em>McDonald’s</em>, <em>Greggs</em>, <em>Betfred</em>, <em>Hogarths</em>, <em>Belvilla</em>, <em>Tenovus</em>, and <em>Careers Wales</em>). High Street has fewer shops than in its Edwardian heyday, yet in ownership terms it is far more locally rooted today than it was in 1960.</p>
+    </div>
+
+    {plate_figure("08_independents_vs_chains", "Plate VIII: Local Independents vs. National Chains (1844–2026)", "<strong>Plate VIII:</strong> Share of active ground-floor frontages held by local independent businesses vs. national chains and public bodies (1844–2026).")}
+
     <section class="interactive-panel" id="sec-finder" aria-labelledby="finder-heading">
       <div class="section-kicker">Full Archival Lookup · 1744–2026</div>
       <h3 id="finder-heading" class="panel-title">Look Up Any Door or Search Any Business</h3>
@@ -866,7 +1004,10 @@ def main():
         <select id="door-select" class="finder-select" aria-label="Select High Street address"></select>
         <input id="biz-search" class="finder-input" type="search" placeholder="Search any business, name, or trade across 1744–2026…" aria-label="Search businesses and trades">
       </div>
-      <div id="finder-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted); margin-block-end:0.65rem;"></div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-block-end:0.65rem;">
+        <div id="finder-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);"></div>
+        <button id="copy-door-link" type="button" class="action-pill">Copy link to this door</button>
+      </div>
       <div id="finder-results" class="timeline-list"></div>
     </section>
 
@@ -893,7 +1034,7 @@ def main():
           <tr><th scope="row">Booksellers, Stationers &amp; Newsagents</th><td>1838</td><td>2005</td><td>6 plots (1922)</td></tr>
           <tr><th scope="row">Butchers &amp; Meat Purveyors</th><td>1844</td><td>1992</td><td>5 plots (1898)</td></tr>
           <tr><th scope="row">Fishmongers &amp; Poulterers</th><td>1844</td><td>1978</td><td>1 plot (1844–1978)</td></tr>
-          <tr><th scope="row">Music, Radio, TV &amp; Electronics</th><td>1847</td><td>1992</td><td>4 plots (1982)</td></tr>
+          <tr><th scope="row">Music, Pianos, Radio &amp; Electronics</th><td>1847</td><td>1992</td><td>4 plots (1982)</td></tr>
           <tr><th scope="row">Tobacconists</th><td>1858</td><td>1991</td><td>4 plots (1937)</td></tr>
           <tr><th scope="row">Photographers &amp; Film Studios</th><td>1859</td><td>2000</td><td>1 plot (1859–2000)</td></tr>
           <tr><th scope="row">Cinemas (Electric Theatre / Rialto)</th><td>1911</td><td>1922</td><td>1 plot (1911–1922)</td></tr>
@@ -921,6 +1062,33 @@ def main():
 
     <div class="prose">
       <h2 id="sec-research">Research Notes: How This Archive Was Compiled</h2>
+      <div class="source-ribbon" aria-label="Archival source coverage across 1744 to 2026">
+        <div class="source-era" style="border-block-start-color:#7C1F16;">
+          <div class="se-yrs">1744–1821</div>
+          <div class="se-name">Early Newspapers</div>
+          <div class="se-desc"><em>Gloucester Journal</em> notices capturing coaching inns, auctions &amp; posting houses.</div>
+        </div>
+        <div class="source-era" style="border-block-start-color:#9A7432;">
+          <div class="se-yrs">1822–1860s</div>
+          <div class="se-name">Unnumbered Directories</div>
+          <div class="se-desc"><em>Pigot’s</em> &amp; early trade lists cross-referenced against <em>Monmouthshire Merlin</em> adverts.</div>
+        </div>
+        <div class="source-era" style="border-block-start-color:#1B5742;">
+          <div class="se-yrs">1870s–1970s</div>
+          <div class="se-name">Newport Library Directories</div>
+          <div class="se-desc">Systematic door-by-door street directories; ground-floor shops &amp; noted chambers.</div>
+        </div>
+        <div class="source-era" style="border-block-start-color:#274059;">
+          <div class="se-yrs">1980s–2000s</div>
+          <div class="se-name">Goad Insurance Maps</div>
+          <div class="se-desc">Retail footprint plans filling the post-directory era, supplemented by phone books.</div>
+        </div>
+        <div class="source-era" style="border-block-start-color:#2E6B6E;">
+          <div class="se-yrs">2010s–2026</div>
+          <div class="se-name">Contemporary Surveys</div>
+          <div class="se-desc">Direct observation, Street View &amp; local press tracking modern hospitality &amp; venues.</div>
+        </div>
+      </div>
       <p>Building this continuous timeline of High Street required years of manual checking and cross-referencing across overlapping historical sources. Prior to the arrival of trade directories, eighteenth-century evidence comes from advertisements published in early regional newspapers such as <em>The Gloucester Journal</em>, which offer invaluable glimpses of High Street’s earliest inns, auctions, and coaching houses. The first street directories appeared in 1822, but between 1822 and the mid-1860s most entries lacked numbered street addresses; placing businesses onto specific plots during those decades meant cross-referencing directory names against contemporary advertisements in the <em>Monmouthshire Merlin</em>.</p>
 
       <p>From the 1870s onwards, the backbone of the dataset was compiled by working systematically through every surviving street directory in Newport Library, recording each business predominantly with a focus on ground-floor shops while also noting many upper-floor tenants in the street’s named chambers. Where directories had missing years or gaps, entries were either inferred with care or cross-referenced against newspaper advertisements. When street directories ceased publication in the 1970s, <strong>Goad insurance maps</strong> became a primary source for tracking the 1980s through the 2000s; telephone directories and the <em>Yellow Pages</em> were also consulted, though they yielded little useful detail for filling specific gaps.</p>
@@ -934,10 +1102,20 @@ def main():
     </div>
 
     <footer style="border-block-start: 3px double var(--rule); margin-block-start: 2.5rem; padding-block-start: 1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-muted);">
-      <span><strong>Newport Cornucopia</strong> · Newport High Street Archival Report (1740–2026)</span>
-      <span>Ground-Floor Commercial Analysis &amp; Six Archival Plates</span>
+      <span><strong>Newport Cornucopia</strong> · Newport High Street Archival Report (1744–2026)</span>
+      <span>Ground-Floor Commercial Analysis &amp; Eight Archival Plates</span>
     </footer>
   </article>
+
+  <dialog id="plate-lightbox" class="plate-lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-bar">
+      <strong id="lightbox-title">Archival Plate</strong>
+      <button id="lightbox-close" type="button" class="lightbox-close">Close ×</button>
+    </div>
+    <div class="lightbox-body">
+      <img id="lightbox-img" src="" alt="">
+    </div>
+  </dialog>
 
   <script>
     const DATA = {payload_json};
@@ -991,6 +1169,41 @@ def main():
     const yrMeta = document.getElementById('yr-meta');
     const barsContainer = document.getElementById('sector-bars');
     const quickBar = document.getElementById('quick-years-bar');
+    const playBtn = document.getElementById('play-timelapse');
+    let playTimer = null;
+
+    function stopTimelapse() {{
+      if (playTimer) {{
+        clearInterval(playTimer);
+        playTimer = null;
+      }}
+      if (playBtn) {{
+        playBtn.textContent = '▶ Play 1844–2026';
+        playBtn.setAttribute('aria-pressed', 'false');
+      }}
+    }}
+
+    if (playBtn) {{
+      playBtn.addEventListener('click', () => {{
+        if (playTimer) {{
+          stopTimelapse();
+          return;
+        }}
+        let cur = Number(slider.value);
+        if (cur >= 2026) cur = 1844;
+        playBtn.textContent = '⏸ Pause';
+        playBtn.setAttribute('aria-pressed', 'true');
+        playTimer = setInterval(() => {{
+          cur += 1;
+          if (cur > 2026) {{
+            stopTimelapse();
+            return;
+          }}
+          slider.value = cur;
+          renderYear(cur, false);
+        }}, 120);
+      }});
+    }}
 
     const QUICK_YRS = [1845, 1875, 1906, 1927, 1938, 1960, 1973, 1988, 2003, 2018, 2026];
     QUICK_YRS.forEach(y => {{
@@ -999,8 +1212,9 @@ def main():
       b.className = 'quick-btn';
       b.textContent = y;
       b.addEventListener('click', () => {{
+        stopTimelapse();
         slider.value = y;
-        renderYear(y);
+        renderYear(y, true);
       }});
       quickBar.appendChild(b);
     }});
@@ -1016,7 +1230,7 @@ def main():
       return "Contemporary Hospitality, Salons & Live Music";
     }}
 
-    function renderYear(yr) {{
+    function renderYear(yr, syncHash) {{
       const yd = DATA.yearly[String(yr)];
       if (!yd) return;
       yrDisplay.textContent = yr;
@@ -1041,10 +1255,16 @@ def main():
           <div class="bar-val"><strong>${{cnt}}</strong> (${{pct}}%)</div>
         </div>`;
       }}).join('');
+      if (syncHash) {{
+        history.replaceState(null, '', `#year=${{yr}}`);
+      }}
     }}
 
-    slider.addEventListener('input', () => renderYear(Number(slider.value)));
-    renderYear(1910);
+    slider.addEventListener('input', () => {{
+      stopTimelapse();
+      renderYear(Number(slider.value), true);
+    }});
+    renderYear(1910, false);
 
     // Door-by-Door Plot Inspector
     const snapBtnsWrap = document.getElementById('snap-year-btns');
@@ -1052,9 +1272,20 @@ def main():
     const stripWest = document.getElementById('strip-west');
     const inspector = document.getElementById('plot-inspector');
 
+    function jumpToDoor(addr) {{
+      if (!DATA.doors[addr]) return;
+      doorSelect.value = addr;
+      bizSearch.value = '';
+      renderDoorTimeline(addr, true);
+      const secEl = document.getElementById('sec-finder');
+      if (secEl) secEl.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+    }}
+
     function showPlotDetail(yr, item) {{
       const col = SECTOR_COLORS[item.c] || STATE_BG[item.c] || "#888";
       const lm = item.l ? ` <span style="color:var(--accent); font-weight:700;">(Next to ${{item.l}})</span>` : "";
+      const hasDoor = Boolean(DATA.doors[item.a]);
+      const jumpBtn = hasDoor ? `<button type="button" class="action-pill" data-jump-door="${{item.a}}" style="margin-top:0.5rem;">View full 1744–2026 history for ${{item.a}} ↓</button>` : "";
       inspector.innerHTML = `
         <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.5rem; font-family:var(--font-sans);">
           <div>
@@ -1064,7 +1295,10 @@ def main():
           <span style="font-family:var(--font-mono); font-size:0.78rem; font-weight:700; color:var(--accent);">${{item.c}} — ${{item.t}}</span>
         </div>
         <div style="font-family:var(--font-body); font-size:0.95rem; margin-top:0.35rem;">${{item.o}}</div>
+        ${{jumpBtn}}
       `;
+      const btn = inspector.querySelector('[data-jump-door]');
+      if (btn) btn.addEventListener('click', () => jumpToDoor(item.a));
     }}
 
     function renderStripMap(yr) {{
@@ -1141,23 +1375,40 @@ def main():
     }});
     if (doorKeys.includes('No.30')) doorSelect.value = 'No.30';
 
-    function renderDoorTimeline(addr) {{
+    const copyDoorBtn = document.getElementById('copy-door-link');
+    if (copyDoorBtn) {{
+      copyDoorBtn.addEventListener('click', () => {{
+        const url = `${{window.location.origin}}${{window.location.pathname}}#door=${{encodeURIComponent(doorSelect.value)}}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {{
+          navigator.clipboard.writeText(url).catch(() => {{}});
+        }}
+        history.replaceState(null, '', `#door=${{encodeURIComponent(doorSelect.value)}}`);
+        copyDoorBtn.textContent = '✓ Link copied';
+        setTimeout(() => {{ copyDoorBtn.textContent = 'Copy link to this door'; }}, 1800);
+      }});
+    }}
+
+    function renderDoorTimeline(addr, syncHash) {{
       const blocks = DATA.doors[addr] || [];
       finderStatus.textContent = `Showing ${{blocks.length}} recorded periods for ${{addr}} (newest first):`;
       finderResults.innerHTML = blocks.map(([sy, ey, occ, sec]) => {{
         const col = SECTOR_COLORS[sec] || STATE_BG[sec] || '#9A7432';
         const yrSpan = sy === ey ? `${{sy}}` : `${{sy}}–${{ey}}`;
+        const badge = occ.includes('?') ? '<span class="uncertain-badge" title="Marked with ? in archival spreadsheet — likely trading, unconfirmed">Unconfirmed ?</span>' : '';
         return `<div class="timeline-item" style="border-inline-start-color:${{col}};">
           <div class="tl-years">${{yrSpan}}</div>
-          <div><strong>${{occ.split('\\n').join(' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{sec}}</span></div>
+          <div><strong>${{occ.split('\\n').join(' · ')}}</strong>${{badge}}<br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{sec}}</span></div>
         </div>`;
       }}).join('');
+      if (syncHash) {{
+        history.replaceState(null, '', `#door=${{encodeURIComponent(addr)}}`);
+      }}
     }}
 
     function runBusinessSearch(query) {{
       const q = query.trim().toLowerCase();
       if (!q) {{
-        renderDoorTimeline(doorSelect.value);
+        renderDoorTimeline(doorSelect.value, false);
         return;
       }}
       const matches = [];
@@ -1174,19 +1425,68 @@ def main():
       finderResults.innerHTML = shown.map(m => {{
         const col = SECTOR_COLORS[m.sec] || STATE_BG[m.sec] || '#9A7432';
         const yrSpan = m.sy === m.ey ? `${{m.sy}}` : `${{m.sy}}–${{m.ey}}`;
+        const badge = m.occ.includes('?') ? '<span class="uncertain-badge" title="Marked with ? in archival spreadsheet — likely trading, unconfirmed">Unconfirmed ?</span>' : '';
         return `<div class="timeline-item" style="border-inline-start-color:${{col}};">
           <div class="tl-years">${{m.addr}}<br>${{yrSpan}}</div>
-          <div><strong>${{m.occ.split('\\n').join(' · ')}}</strong><br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{m.sec}}</span></div>
+          <div><strong>${{m.occ.split('\\n').join(' · ')}}</strong>${{badge}}<br><span style="font-family:var(--font-sans); font-size:0.76rem; color:var(--ink-muted);">${{m.sec}}</span></div>
         </div>`;
       }}).join('') || '<div style="font-family:var(--font-sans); font-size:0.86rem; color:var(--ink-muted);">No matching records found.</div>';
     }}
 
     doorSelect.addEventListener('change', () => {{
       bizSearch.value = '';
-      renderDoorTimeline(doorSelect.value);
+      renderDoorTimeline(doorSelect.value, true);
     }});
     bizSearch.addEventListener('input', () => runBusinessSearch(bizSearch.value));
-    renderDoorTimeline(doorSelect.value);
+    renderDoorTimeline(doorSelect.value, false);
+
+    // URL Hash Deep-Linking (#door=No.30 or #year=1938)
+    function applyHashRoute() {{
+      const h = window.location.hash.replace(/^#/, '');
+      if (!h) return;
+      const params = new URLSearchParams(h);
+      const yrParam = params.get('year');
+      if (yrParam) {{
+        const yNum = Number(yrParam);
+        if (yNum >= 1844 && yNum <= 2026) {{
+          slider.value = yNum;
+          renderYear(yNum, false);
+        }}
+      }}
+      const doorParam = params.get('door');
+      if (doorParam && DATA.doors[doorParam]) {{
+        doorSelect.value = doorParam;
+        bizSearch.value = '';
+        renderDoorTimeline(doorParam, false);
+        const secEl = document.getElementById('sec-finder');
+        if (secEl) secEl.scrollIntoView({{ behavior: 'smooth', block: 'start' }});
+      }}
+    }}
+    applyHashRoute();
+    window.addEventListener('hashchange', applyHashRoute);
+
+    // Mobile Lightbox Zoom (<dialog closedby="any"> + Safari fallback)
+    const lightbox = document.getElementById('plate-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    if (lightbox && lightboxImg && lightboxClose) {{
+      document.querySelectorAll('.plate-frame img').forEach(img => {{
+        img.addEventListener('click', () => {{
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightboxTitle.textContent = img.alt || 'Archival Plate';
+          lightbox.showModal();
+        }});
+      }});
+      lightboxClose.addEventListener('click', () => lightbox.close());
+      if (!('closedBy' in HTMLDialogElement.prototype)) {{
+        lightbox.addEventListener('click', e => {{
+          if (e.target === lightbox) lightbox.close();
+        }});
+      }}
+    }}
   </script>
 </body>
 </html>
