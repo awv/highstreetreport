@@ -240,12 +240,13 @@ def build_plate_8(rows, stats):
 
     # In-area labels
     svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(40):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:14px; font-weight:800; letter-spacing:1px; fill:#FFF;">LOCAL INDEPENDENT BUSINESSES</text>')
-    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(33):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 47% in 1960 · Rebounded to 71% in 2026</text>')
-    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(76):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:13.5px; font-weight:800; letter-spacing:1px; fill:#FFF;">NATIONAL CHAINS &amp; INSTITUTIONS</text>')
-    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(69):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#DCE6F0;">Peaked at 53.2% of active frontages (42 plots) in 1960</text>')
+    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(33):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 35% in 1978 · Rebounded to 71% in 2026</text>')
+    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(80):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:13.5px; font-weight:800; letter-spacing:1px; fill:#FFF;">NATIONAL CHAINS &amp; INSTITUTIONS</text>')
+    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(73):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#DCE6F0;">Crossed 53% in 1960 · Peaked at 65.2% (30 of 46 plots) in 1978</text>')
 
-    # Key dots
-    for myr, mlbl, dy in [(1960, "1960 Chain Peak: 53.2%", -14), (2026, "2026: 70.7% Local", 28)]:
+    # Key dots placed directly on actual trough (1977 on smoothed curve) and 2026 endpoint
+    trough_yr = min(range(1940, 1990), key=lambda y: sm_loc[y - 1844])
+    for myr, mlbl, dy in [(trough_yr, "1977–78 Chain Peak: 65.2%", 20), (2026, "2026: 70.7% Local", 28)]:
         mx, my = x_of(myr), y_of(sm_loc[myr - 1844])
         svg.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="5" fill="#F5EFE1" stroke="{PALETTE["burgundy"]}" stroke-width="2"/>')
         anch = "end" if myr == 2026 else "middle"
@@ -255,7 +256,7 @@ def build_plate_8(rows, stats):
     kx = 1228
     kpis = [
         ("100%", "Local in 1845", "57 of 57 shops", "#1B5742"),
-        ("53.2%", "Chains in 1960", "42 of 79 frontages", "#274059"),
+        ("65.2%", "Chains in 1978", "30 of 46 frontages", "#274059"),
         ("70.7%", "Local in 2026", "29 of 41 frontages", "#1B5742"),
     ]
     for idx, (num, kh, ks, kcol) in enumerate(kpis):
@@ -278,7 +279,7 @@ def build_plate_8(rows, stats):
             "• Thomas Jacob Jones &amp; E.J. Phillips (Chemists)",
             "Only one national/civic institution (General Post Office)."
         ]),
-        ("1960 · Peak of the National Multiples", "53% National Chains & Public Bodies", "#274059", [
+        ("1960 · Mid-Century National Multiples", "53% National Chains & Public Bodies (42 plots)", "#274059", [
             "Corporate multiples claimed over half the street:",
             "• Montague Burton, John Collier, Alexandre &amp; Dunn",
             "• British Home Stores, W.H. Smith &amp; Trueform Boots",
@@ -388,7 +389,7 @@ def main():
         "WHO OWNS HIGH STREET?",
         "70.7%",
         "Local independents have retaken High Street",
-        "After chains peaked at 53% in 1960, local businesses now hold 29 of 41 active plots.",
+        "After chains peaked at 65% in 1978, local businesses now hold 29 of 41 active plots.",
         "#9A7432",
     )
 
