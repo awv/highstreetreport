@@ -1874,11 +1874,12 @@
           </div>
           <div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
             <h4>${y} vs. Today (2026)</h4>
-            <ul class="mc-shops" style="gap:0.45rem;">
-              <li style="justify-content:space-between;"><span>Active frontages</span><strong style="font-family:var(--font-mono);">${yd.active_plots} → ${yd26.active_plots}</strong></li>
-              <li style="justify-content:space-between;"><span>Clothes &amp; shoe shops</span><strong style="font-family:var(--font-mono); color:var(--accent);">${appY} → ${app26}</strong></li>
-              <li style="justify-content:space-between;"><span>Pubs, music &amp; dining</span><strong style="font-family:var(--font-mono); color:#1B5742;">${hospY} → ${hosp26}</strong></li>
-              <li style="justify-content:space-between;"><span>Vacant shopfronts</span><strong style="font-family:var(--font-mono);">${yd.vacant} (${vacPct}%) → ${yd26.vacant} (${vacPct26}%)</strong></li>
+            <ul class="mc-shops" style="gap:0.5rem;">
+              <li style="justify-content:space-between; border-bottom:1px dotted var(--rule-light); padding-bottom:0.35rem;"><span>Active frontages</span><strong style="font-family:var(--font-mono); white-space:nowrap;">${yd.active_plots} → ${yd26.active_plots}</strong></li>
+              <li style="justify-content:space-between; border-bottom:1px dotted var(--rule-light); padding-bottom:0.35rem;"><span>Clothes &amp; shoe shops</span><strong style="font-family:var(--font-mono); color:var(--accent); white-space:nowrap;">${appY} → ${app26}</strong></li>
+              <li style="justify-content:space-between; border-bottom:1px dotted var(--rule-light); padding-bottom:0.35rem;"><span>Pubs, music &amp; dining</span><strong style="font-family:var(--font-mono); color:#1B5742; white-space:nowrap;">${hospY} → ${hosp26}</strong></li>
+              <li style="justify-content:space-between; border-bottom:1px dotted var(--rule-light); padding-bottom:0.35rem;"><span>Vacant shopfronts</span><strong style="font-family:var(--font-mono); white-space:nowrap;">${yd.vacant} → ${yd26.vacant}</strong></li>
+              <li style="justify-content:space-between;"><span>Vacancy rate</span><strong style="font-family:var(--font-mono); white-space:nowrap;">${vacPct}% → ${vacPct26}%</strong></li>
             </ul>
           </div>
         </div>
