@@ -10,7 +10,7 @@ import re
 import collections
 from pathlib import Path
 
-BASE_DIR = Path("/Users/robgale/.gemini/antigravity/scratch/newport-high-street-cornucopia")
+BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_PATH = BASE_DIR / "data" / "master_list.csv"
 OUT_RECORDS_CSV = BASE_DIR / "data" / "classified_plot_years.csv"
 OUT_SUMMARY_JSON = BASE_DIR / "data" / "summary_stats.json"
