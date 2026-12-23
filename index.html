@@ -746,20 +746,60 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-      margin-block: 0.75rem 1rem;
+      gap: 0.65rem;
+      margin-block: 0.75rem 1.05rem;
+    }
+    .memory-input-group {
+      display: inline-flex;
+      align-items: stretch;
+      border: 1.5px solid var(--accent);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--paper);
     }
     .memory-year-input {
       font-family: var(--font-mono);
       font-size: 1.05rem;
       font-weight: 700;
-      width: 7.5rem;
-      padding: 0.45rem 0.65rem;
-      border: 1px solid var(--rule);
-      border-radius: 3px;
+      width: 6.5rem;
+      padding: 0.48rem 0.6rem;
+      border: 0;
       background: var(--paper);
-      color: var(--accent);
+      color: var(--ink);
       text-align: center;
+    }
+    .memory-year-input:focus {
+      outline: none;
+      background: #fff;
+    }
+    .memory-submit-btn {
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 0.5rem 1.05rem;
+      cursor: pointer;
+    }
+    .memory-submit-btn:hover {
+      background: #5b150e;
+    }
+    .mc-subtle-btn {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--ink-muted);
+      border: 1px solid var(--rule-light);
+      border-radius: 3px;
+      padding: 0.18rem 0.5rem;
+      cursor: pointer;
+    }
+    .mc-subtle-btn:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      background: var(--paper);
     }
     .memory-card-preview {
       background: var(--paper);
@@ -1204,11 +1244,12 @@
       <h3 id="memory-heading" class="panel-title">High Street in the Year You Were Born</h3>
       <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Enter any year between <strong>1844</strong> and <strong>2026</strong> to generate a vintage <em>Newport Cornucopia</em> snapshot of High Street as it stood that year—complete with real shops you would have passed, a Then vs. Now pairing, and a downloadable postcard PNG.</p>
       <div class="memory-controls">
-        <label for="memory-year" style="font-family:var(--font-sans); font-size:0.82rem; font-weight:700;">Pick a year:</label>
-        <input id="memory-year" class="memory-year-input" type="number" min="1844" max="2026" value="1978" aria-label="Enter a year between 1844 and 2026">
-        <button id="gen-memory-btn" type="button" class="action-pill">Generate Card</button>
-        <button id="shuffle-memory-btn" type="button" class="quick-btn" title="Pick a different set of shops from that year">↻ Shuffle Shops</button>
-        <button id="dl-memory-png" type="button" class="action-pill">Download Postcard PNG</button>
+        <label for="memory-year" style="font-family:var(--font-sans); font-size:0.85rem; font-weight:700;">Enter a year:</label>
+        <div class="memory-input-group">
+          <input id="memory-year" class="memory-year-input" type="number" min="1844" max="2026" value="1978" aria-label="Enter a year between 1844 and 2026">
+          <button id="gen-memory-btn" type="button" class="memory-submit-btn">Generate Card</button>
+        </div>
+        <span style="font-family:var(--font-sans); font-size:0.78rem; color:var(--ink-muted);">Type any year (1844–2026) and press <strong>Generate Card</strong>.</span>
       </div>
       <div id="memory-card-preview" class="memory-card-preview" aria-live="polite"></div>
     </section>
@@ -1709,9 +1750,6 @@
     const memYearInput = document.getElementById('memory-year');
     const memPreview = document.getElementById('memory-card-preview');
     const genMemBtn = document.getElementById('gen-memory-btn');
-    const shuffleMemBtn = document.getElementById('shuffle-memory-btn');
-    const dlMemBtn = document.getElementById('dl-memory-png');
-    const walkMemLink = document.getElementById('walk-memory-link');
     let memSeedOffset = 0;
     let lastMemState = null;
 
@@ -1802,7 +1840,10 @@
             <div style="font-family:var(--font-mono); font-size:0.7rem; font-weight:700; color:var(--accent); letter-spacing:0.1em; text-transform:uppercase;">Newport Cornucopia · High Street Memory Card</div>
             <h4 class="mc-title">Newport High Street in ${y}</h4>
           </div>
-          <span class="era-badge">${eraName(y)}</span>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem;">
+            <span class="era-badge">${eraName(y)}</span>
+            <button type="button" id="dl-memory-png" class="mc-subtle-btn" title="Download this memory card as a PNG postcard">↓ Save PNG</button>
+          </div>
         </div>
         <div class="mc-grid">
           <div class="mc-box">
@@ -1811,7 +1852,10 @@
             <ul class="mc-shops">${topHtml}</ul>
           </div>
           <div class="mc-box">
-            <h4>On a Walk Down High Street You’d Pass…</h4>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem; margin-block-end:0.4rem;">
+              <h4 style="margin:0;">On a Walk Down High Street You’d Pass…</h4>
+              <button type="button" id="shuffle-memory-btn" class="mc-subtle-btn" title="Show a different set of shops from this year">↻ Shuffle</button>
+            </div>
             <ul class="mc-shops">${shopsHtml}</ul>
           </div>
           ${pair ? `<div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
@@ -1828,6 +1872,13 @@
           <a class="mc-cta-btn" href="./walk.html#year=${y}">Walk Down High Street in ${y} →</a>
         </div>
       `;
+      const shBtn = document.getElementById('shuffle-memory-btn');
+      if (shBtn) shBtn.addEventListener('click', () => {
+        memSeedOffset += 1;
+        renderMemoryCard(memYearInput.value, memSeedOffset);
+      });
+      const dlBtn = document.getElementById('dl-memory-png');
+      if (dlBtn) dlBtn.addEventListener('click', downloadMemoryPostcard);
     }
 
     function downloadMemoryPostcard() {
@@ -1951,11 +2002,6 @@
           renderMemoryCard(memYearInput.value, memSeedOffset);
         }
       });
-      shuffleMemBtn.addEventListener('click', () => {
-        memSeedOffset += 1;
-        renderMemoryCard(memYearInput.value, memSeedOffset);
-      });
-      dlMemBtn.addEventListener('click', downloadMemoryPostcard);
       renderMemoryCard(1978, 0);
     }
   </script>
