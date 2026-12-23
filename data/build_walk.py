@@ -309,10 +309,28 @@ def build_walk_html():
 
     .street-scroll {{
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
       background: linear-gradient(180deg, #e7dfd0 0%, #f3ede0 68%, #c9bea8 68%, #b9ad95 100%);
       border: 1px solid var(--rule);
       border-radius: 4px;
       padding: 1.4rem 1rem 0.9rem;
+    }}
+    @media (max-width: 860px) {{
+      .time-dock {{
+        position: static;
+        box-shadow: none;
+      }}
+      .walk-legend {{
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 0.35rem;
+      }}
+      .wleg-btn {{
+        flex: none;
+        white-space: nowrap;
+      }}
     }}
     .facade-row {{
       display: inline-flex;
@@ -816,7 +834,7 @@ def build_walk_html():
           occ,
           blk,
           sign: shortSignName(occ),
-          addrLabel: group.length === 1 ? group[0].addr : `${{group[0].addr}}–${{group[group.length - 1].short}}`,
+          addrLabel: group.length === 1 ? group[0].addr : (group[0].short === '7' && group[group.length - 1].short === '7-8' ? 'Nos.7–8' : `${{group[0].addr}}–${{group[group.length - 1].short}}`),
           shortRange: group.length === 1 ? group[0].short : (group[0].short === '7' && group[group.length - 1].short === '7-8' ? '7–8' : `${{group[0].short}}–${{group[group.length - 1].short}}`)
         }});
 
