@@ -215,6 +215,32 @@
       flex: 1 1 16rem;
       max-inline-size: 26rem;
     }
+    .try-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+      margin-block-start: 0.15rem;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+    }
+    .try-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--paper);
+      color: var(--ink-muted);
+      border: 1px dashed var(--rule-light);
+      border-radius: 3px;
+      padding: 0.16rem 0.5rem;
+      cursor: pointer;
+    }
+    .try-chip:hover {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--accent);
+      background: #fff;
+    }
     .search-count {
       font-family: var(--font-mono);
       font-size: 0.75rem;
@@ -382,11 +408,53 @@
       <div class="search-row">
         <div class="search-wrap">
           <span class="ctrl-label">Spotlight:</span>
-          <input id="tap-search" class="tap-search" type="search" placeholder="Highlight any business or trade (e.g. Burton, Argus, Smith, Murenger, Pub)…" aria-label="Spotlight business or trade on tapestry">
+          <input id="tap-search" class="tap-search" type="search" list="tapestry-suggestions" placeholder="Search a shop or trade…" aria-label="Spotlight business or trade on tapestry">
+          <datalist id="tapestry-suggestions">
+            <option value="Burton"></option>
+            <option value="South Wales Argus"></option>
+            <option value="W.H. Smith"></option>
+            <option value="British Home Stores"></option>
+            <option value="Post Office"></option>
+            <option value="King's Head"></option>
+            <option value="Murenger"></option>
+            <option value="Greyhound"></option>
+            <option value="Le Pub"></option>
+            <option value="McDonald's"></option>
+            <option value="Tailor"></option>
+            <option value="Draper"></option>
+            <option value="Bootmaker"></option>
+            <option value="Butcher"></option>
+            <option value="Chemist"></option>
+            <option value="Grocer"></option>
+            <option value="Confectioner"></option>
+            <option value="Tobacconist"></option>
+            <option value="Jeweller"></option>
+            <option value="Optician"></option>
+            <option value="Bank"></option>
+            <option value="Saddler"></option>
+            <option value="Ironmonger"></option>
+            <option value="Photographer"></option>
+            <option value="Hairdresser"></option>
+            <option value="Records"></option>
+            <option value="Cinema"></option>
+            <option value="Cafe"></option>
+          </datalist>
           <button type="button" id="clear-search" class="lens-btn" style="display:none;">Clear</button>
           <span id="search-count" class="search-count"></span>
         </div>
         <button type="button" id="download-png" class="action-btn">Download Poster PNG</button>
+      </div>
+      <div class="try-chips" id="try-chips" aria-label="Quick spotlight examples">
+        <span class="ctrl-label" style="margin-inline-end:0.15rem;">Try:</span>
+        <button type="button" class="try-chip" data-q="Burton">Burton</button>
+        <button type="button" class="try-chip" data-q="Argus">Argus</button>
+        <button type="button" class="try-chip" data-q="Butcher">Butcher</button>
+        <button type="button" class="try-chip" data-q="Chemist">Chemist</button>
+        <button type="button" class="try-chip" data-q="Boot">Bootmakers</button>
+        <button type="button" class="try-chip" data-q="Tobacconist">Tobacconist</button>
+        <button type="button" class="try-chip" data-q="Bank">Banks</button>
+        <button type="button" class="try-chip" data-q="Photographer">Photographers</button>
+        <button type="button" class="try-chip" data-q="Hairdress">Hairdressers</button>
       </div>
     </section>
 
@@ -823,6 +891,15 @@
       computeSearchMask('');
       renderLegend();
       drawTapestry();
+    });
+    document.querySelectorAll('#try-chips .try-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        searchInput.value = chip.dataset.q;
+        searchQuery = chip.dataset.q;
+        computeSearchMask(searchQuery);
+        renderLegend();
+        drawTapestry();
+      });
     });
 
     // Download PNG

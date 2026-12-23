@@ -1271,7 +1271,27 @@
       <p style="font-family:var(--font-sans); font-size:0.85rem; color:var(--ink-muted); margin-top:0;">Select a street number to view its complete chronological history, or type any business, person, or trade (e.g., <em>Burton</em>, <em>Chemist</em>, <em>Le Pub</em>, <em>Frost</em>) to search all 114 properties.</p>
       <div class="finder-controls">
         <select id="door-select" class="finder-select" aria-label="Select High Street address"></select>
-        <input id="biz-search" class="finder-input" type="search" placeholder="Search any business, name, or trade across 1744–2026…" aria-label="Search businesses and trades">
+        <input id="biz-search" class="finder-input" type="search" list="finder-suggestions" placeholder="Search any business, name, or trade (e.g. Burton, Chemist, Butcher, Le Pub)…" aria-label="Search businesses and trades">
+        <datalist id="finder-suggestions">
+          <option value="Burton"></option>
+          <option value="South Wales Argus"></option>
+          <option value="W.H. Smith"></option>
+          <option value="British Home Stores"></option>
+          <option value="Post Office"></option>
+          <option value="King's Head"></option>
+          <option value="Murenger"></option>
+          <option value="Le Pub"></option>
+          <option value="John Frost"></option>
+          <option value="Butcher"></option>
+          <option value="Chemist"></option>
+          <option value="Bootmaker"></option>
+          <option value="Tailor"></option>
+          <option value="Draper"></option>
+          <option value="Tobacconist"></option>
+          <option value="Photographer"></option>
+          <option value="Bank"></option>
+          <option value="Cinema"></option>
+        </datalist>
       </div>
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-block-end:0.65rem;">
         <div id="finder-status" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-muted);"></div>
