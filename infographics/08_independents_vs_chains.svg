@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 920" width="1400" height="920">
+  <title>Local Independents vs. National Chains (1844–2026)</title>
+  <defs>
+    <pattern id="diagHatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="8" height="8" fill="#DED4BE"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#ABA08C" stroke-width="2"/>
+    </pattern>
+    <pattern id="vacantHatch" width="6" height="6" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#FBEAE5"/>
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#D94E3B" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <style>
+    .kicker { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase; fill: #7C1F16; }
+    .title { font-family: 'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size: 30px; font-weight: 800; fill: #1D1914; }
+    .subtitle { font-family: 'Libre Baskerville', 'Georgia', 'Baskerville', serif; font-size: 14.5px; fill: #5A4E3F; }
+    .sec-head { font-family: 'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size: 16.5px; font-weight: 700; fill: #1D1914; }
+    .axis-lbl { font-family: 'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size: 11.5px; fill: #5A4E3F; }
+    .axis-title { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; fill: #5A4E3F; }
+    .annot-title { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11.5px; font-weight: 700; fill: #1D1914; }
+    .annot-sub { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 10.8px; fill: #5A4E3F; }
+    .legend-lbl { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 12px; font-weight: 600; fill: #1D1914; }
+    .footer { font-family: 'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size: 11px; fill: #5A4E3F; }
+  </style>
+  <!-- Broadsheet Paper Background & Double Frame -->
+  <rect x="0" y="0" width="1400" height="920" fill="#F5EFE1"/>
+  <rect x="14" y="14" width="1372" height="892" fill="none" stroke="#3A3126" stroke-width="1.5"/>
+  <rect x="19" y="19" width="1362" height="882" fill="none" stroke="#CFC3AC" stroke-width="1"/>
+
+
+  <text x="46" y="48" class="kicker">NEWPORT CORNUCOPIA · PLATE VIII · OWNERSHIP &amp; CORPORATE WAVES</text>
+  <text x="1354" y="48" text-anchor="end" class="kicker" style="fill:#9A7432;">HIGH STREET ARCHIVE (1740–2026)</text>
+  <line x1="46" y1="57" x2="1354" y2="57" stroke="#3A3126" stroke-width="1.2"/>
+  <text x="46" y="88" class="title">Local Independents vs. National Chains (1844–2026)</text>
+  <text x="46" y="111" class="subtitle">Share of active ground-floor frontages held by local independent businesses vs. national/regional chains and public bodies across 182 years</text>
+  <line x1="46" y1="124" x2="1354" y2="124" stroke="#CFC3AC" stroke-width="1"/>
+
+<text x="76" y="152" class="sec-head">A. The U-Shaped Ownership Arc: From Victorian Family Firms to Mid-Century Multiples and Back</text>
+<rect x="76" y="166" width="1134" height="370" fill="#274059" fill-opacity="0.9"/>
+<polygon points="76.0,536.0 76.0,166.0 82.2,166.0 88.5,166.0 94.7,166.0 100.9,168.0 107.2,169.9 113.4,171.9 119.6,171.9 125.8,172.1 132.1,172.2 138.3,172.2 144.5,172.3 150.8,172.3 157.0,172.2 163.2,172.0 169.5,171.9 175.7,172.1 181.9,172.1 188.2,172.1 194.4,172.1 200.6,172.2 206.8,172.2 213.1,172.2 219.3,172.3 225.5,172.3 231.8,172.4 238.0,176.6 244.2,181.0 250.5,187.4 256.7,191.7 262.9,195.1 269.2,194.8 275.4,193.3 281.6,192.3 287.8,190.9 294.1,188.3 300.3,186.1 306.5,186.7 312.8,186.4 319.0,187.6 325.2,188.4 331.5,192.3 337.7,194.9 343.9,197.9 350.2,198.7 356.4,200.6 362.6,204.8 368.8,209.4 375.1,216.0 381.3,221.1 387.5,225.4 393.8,227.5 400.0,226.4 406.2,224.9 412.5,223.7 418.7,221.3 424.9,220.0 431.2,221.6 437.4,226.2 443.6,227.1 449.8,223.7 456.1,219.0 462.3,224.5 468.5,229.5 474.8,236.1 481.0,238.6 487.2,240.5 493.5,239.3 499.7,235.8 505.9,231.2 512.2,229.4 518.4,229.9 524.6,233.7 530.8,240.0 537.1,243.8 543.3,244.8 549.5,246.2 555.8,250.2 562.0,256.2 568.2,258.2 574.5,257.5 580.7,258.2 586.9,260.5 593.2,262.9 599.4,266.3 605.6,269.0 611.8,274.4 618.1,275.4 624.3,274.0 630.5,276.7 636.8,286.2 643.0,299.5 649.2,310.4 655.5,317.1 661.7,326.7 667.9,333.6 674.2,343.7 680.4,348.5 686.6,351.0 692.8,347.7 699.1,345.2 705.3,341.3 711.5,340.6 717.8,340.8 724.0,343.2 730.2,346.3 736.5,349.4 742.7,352.6 748.9,354.1 755.2,358.1 761.4,358.9 767.6,360.5 773.8,360.4 780.1,362.7 786.3,361.9 792.5,361.1 798.8,356.5 805.0,353.3 811.2,348.7 817.5,349.4 823.7,349.4 829.9,354.2 836.2,359.0 842.4,362.8 848.6,359.6 854.8,354.0 861.1,355.3 867.3,362.2 873.5,376.6 879.8,385.1 886.0,386.2 892.2,387.0 898.5,390.3 904.7,400.3 910.9,381.9 917.2,361.7 923.4,338.8 929.6,338.8 935.8,338.8 942.1,326.9 948.3,307.5 954.5,287.2 960.8,274.5 967.0,277.3 973.2,278.5 979.5,283.2 985.7,280.6 991.9,286.9 998.2,298.7 1004.4,309.5 1010.6,311.7 1016.8,316.5 1023.1,322.5 1029.3,333.1 1035.5,336.7 1041.8,340.3 1048.0,339.4 1054.2,336.3 1060.5,327.9 1066.7,317.7 1072.9,313.0 1079.2,308.0 1085.4,307.2 1091.6,306.7 1097.8,310.9 1104.1,310.8 1110.3,307.0 1116.5,297.4 1122.8,293.8 1129.0,293.1 1135.2,294.0 1141.5,293.9 1147.7,290.2 1153.9,286.6 1160.2,281.6 1166.4,281.6 1172.6,280.6 1178.8,275.7 1185.1,265.4 1191.3,260.6 1197.5,269.5 1203.8,274.8 1210.0,274.3 1210.0,536.0" fill="#1B5742" fill-opacity="0.93" stroke="#F5EFE1" stroke-width="1.2"/>
+<line x1="76" y1="351.0" x2="1210" y2="351.0" stroke="#F5EFE1" stroke-dasharray="5,4" stroke-width="1.3" stroke-opacity="0.85"/>
+<text x="66" y="540.0" text-anchor="end" class="axis-lbl">0%</text>
+<text x="66" y="447.5" text-anchor="end" class="axis-lbl">25%</text>
+<text x="66" y="355.0" text-anchor="end" class="axis-lbl">50%</text>
+<text x="66" y="262.5" text-anchor="end" class="axis-lbl">75%</text>
+<text x="66" y="170.0" text-anchor="end" class="axis-lbl">100%</text>
+<line x1="76" y1="536" x2="1210" y2="536" stroke="#3A3126" stroke-width="1.5"/>
+<line x1="113.4" y1="536" x2="113.4" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="113.4" y="557" text-anchor="middle" class="axis-lbl">1850</text>
+<line x1="175.7" y1="536" x2="175.7" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="175.7" y="557" text-anchor="middle" class="axis-lbl">1860</text>
+<line x1="238.0" y1="536" x2="238.0" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="238.0" y="557" text-anchor="middle" class="axis-lbl">1870</text>
+<line x1="300.3" y1="536" x2="300.3" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="300.3" y="557" text-anchor="middle" class="axis-lbl">1880</text>
+<line x1="362.6" y1="536" x2="362.6" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="362.6" y="557" text-anchor="middle" class="axis-lbl">1890</text>
+<line x1="424.9" y1="536" x2="424.9" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="424.9" y="557" text-anchor="middle" class="axis-lbl">1900</text>
+<line x1="487.2" y1="536" x2="487.2" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="487.2" y="557" text-anchor="middle" class="axis-lbl">1910</text>
+<line x1="549.5" y1="536" x2="549.5" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="549.5" y="557" text-anchor="middle" class="axis-lbl">1920</text>
+<line x1="611.8" y1="536" x2="611.8" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="611.8" y="557" text-anchor="middle" class="axis-lbl">1930</text>
+<line x1="674.2" y1="536" x2="674.2" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="674.2" y="557" text-anchor="middle" class="axis-lbl">1940</text>
+<line x1="736.5" y1="536" x2="736.5" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="736.5" y="557" text-anchor="middle" class="axis-lbl">1950</text>
+<line x1="798.8" y1="536" x2="798.8" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="798.8" y="557" text-anchor="middle" class="axis-lbl">1960</text>
+<line x1="861.1" y1="536" x2="861.1" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="861.1" y="557" text-anchor="middle" class="axis-lbl">1970</text>
+<line x1="923.4" y1="536" x2="923.4" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="923.4" y="557" text-anchor="middle" class="axis-lbl">1980</text>
+<line x1="985.7" y1="536" x2="985.7" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="985.7" y="557" text-anchor="middle" class="axis-lbl">1990</text>
+<line x1="1048.0" y1="536" x2="1048.0" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="1048.0" y="557" text-anchor="middle" class="axis-lbl">2000</text>
+<line x1="1110.3" y1="536" x2="1110.3" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<text x="1110.3" y="557" text-anchor="middle" class="axis-lbl">2010</text>
+<line x1="1172.6" y1="536" x2="1172.6" y2="542" stroke="#3A3126" stroke-width="1.2"/>
+<line x1="1210.0" y1="536" x2="1210.0" y2="542" stroke="#7C1F16" stroke-width="1.5"/>
+<text x="1210.0" y="557" text-anchor="middle" class="axis-lbl" style="font-weight:700; fill:#7C1F16;">2026</text>
+<text x="350.2" y="388.0" text-anchor="middle" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:14px; font-weight:800; letter-spacing:1px; fill:#FFF;">LOCAL INDEPENDENT BUSINESSES</text>
+<text x="350.2" y="413.9" text-anchor="middle" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 35% in 1978 · Rebounded to 71% in 2026</text>
+<text x="811.2" y="240.0" text-anchor="middle" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:13.5px; font-weight:800; letter-spacing:1px; fill:#FFF;">NATIONAL CHAINS &amp; INSTITUTIONS</text>
+<text x="811.2" y="265.9" text-anchor="middle" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:600; fill:#DCE6F0;">Crossed 53% in 1960 · Peaked at 65.2% (30 of 46 plots) in 1978</text>
+<circle cx="904.7" cy="400.3" r="5" fill="#F5EFE1" stroke="#7C1F16" stroke-width="2"/>
+<text x="904.7" y="420.3" text-anchor="middle" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:800; fill:#FFF;">1977–78 Chain Peak: 65.2%</text>
+<circle cx="1210.0" cy="274.3" r="5" fill="#F5EFE1" stroke="#7C1F16" stroke-width="2"/>
+<text x="1200.0" y="302.3" text-anchor="end" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:800; fill:#FFF;">2026: 70.7% Local</text>
+<rect x="1228" y="166" width="126" height="112" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="1228" y="166" width="5" height="112" rx="2" fill="#1B5742"/>
+<text x="1244" y="208" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:28px; font-weight:800; fill:#1B5742;">100%</text>
+<text x="1244" y="232" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:700; fill:#1D1914;">Local in 1845</text>
+<text x="1244" y="250" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:10px; fill:#5A4E3F;">57 of 57 shops</text>
+<rect x="1228" y="292" width="126" height="112" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="1228" y="292" width="5" height="112" rx="2" fill="#274059"/>
+<text x="1244" y="334" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:28px; font-weight:800; fill:#274059;">65.2%</text>
+<text x="1244" y="358" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:700; fill:#1D1914;">Chains in 1978</text>
+<text x="1244" y="376" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:10px; fill:#5A4E3F;">30 of 46 frontages</text>
+<rect x="1228" y="418" width="126" height="112" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="1228" y="418" width="5" height="112" rx="2" fill="#1B5742"/>
+<text x="1244" y="460" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:28px; font-weight:800; fill:#1B5742;">70.7%</text>
+<text x="1244" y="484" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11px; font-weight:700; fill:#1D1914;">Local in 2026</text>
+<text x="1244" y="502" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:10px; fill:#5A4E3F;">29 of 41 frontages</text>
+<text x="46" y="584" class="sec-head">B. Three Snapshots of High Street Ownership</text>
+<rect x="46.0" y="598" width="424.0" height="248" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="46.0" y="598" width="424.0" height="6" rx="2" fill="#1B5742"/>
+<text x="62.0" y="628" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:15px; font-weight:800; fill:#1D1914;">1860 · The Local Family Street</text>
+<text x="62.0" y="648" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; font-weight:700; fill:#1B5742;">98% Local Independents</text>
+<line x1="62.0" y1="658" x2="454.0" y2="658" stroke="#CFC3AC"/>
+<text x="62.0" y="682" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:700;">Almost every shopfront bore a Newport family name:</text>
+<text x="62.0" y="708" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Nappers (Grocers) &amp; Henry Dew (Draper)</text>
+<text x="62.0" y="734" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• James Ewins (Confectioner) &amp; Edgar Fennell (Fish)</text>
+<text x="62.0" y="760" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Mrs Morgan Evans (Books) &amp; Mrs Holmes (Millinery)</text>
+<text x="62.0" y="786" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Thomas Jacob Jones &amp; E.J. Phillips (Chemists)</text>
+<text x="62.0" y="812" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:400;">Only one national/civic institution (General Post Office).</text>
+<rect x="488.0" y="598" width="424.0" height="248" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="488.0" y="598" width="424.0" height="6" rx="2" fill="#274059"/>
+<text x="504.0" y="628" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:15px; font-weight:800; fill:#1D1914;">1960 · Mid-Century National Multiples</text>
+<text x="504.0" y="648" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; font-weight:700; fill:#274059;">53% National Chains &amp; Public Bodies (42 plots)</text>
+<line x1="504.0" y1="658" x2="896.0" y2="658" stroke="#CFC3AC"/>
+<text x="504.0" y="682" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:700;">Corporate multiples claimed over half the street:</text>
+<text x="504.0" y="708" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Montague Burton, John Collier, Alexandre &amp; Dunn</text>
+<text x="504.0" y="734" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• British Home Stores, W.H. Smith &amp; Trueform Boots</text>
+<text x="504.0" y="760" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Wimpy Bar, Mac Fisheries &amp; Watches of Switzerland</text>
+<text x="504.0" y="786" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Nat. Provincial, Martins &amp; Lloyds Banks + GPO</text>
+<text x="504.0" y="812" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:400;">Local stalwarts (Masters, Cordy, Esdaile) held 47%.</text>
+<rect x="930.0" y="598" width="424.0" height="248" rx="4" fill="#FAF6EC" stroke="#CFC3AC"/>
+<rect x="930.0" y="598" width="424.0" height="6" rx="2" fill="#7C1F16"/>
+<text x="946.0" y="628" style="font-family:'Playfair Display', 'Georgia', 'Baskerville', 'Times New Roman', serif; font-size:15px; font-weight:800; fill:#1D1914;">2026 · The Independent Cultural Return</text>
+<text x="946.0" y="648" style="font-family:'JetBrains Mono', 'Menlo', 'Consolas', monospace; font-size:11px; font-weight:700; fill:#7C1F16;">71% Local Independents</text>
+<line x1="946.0" y1="658" x2="1338.0" y2="658" stroke="#CFC3AC"/>
+<text x="946.0" y="682" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:700;">As chain fashion left for retail parks, locals returned:</text>
+<text x="946.0" y="708" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Le Pub, McCann’s, Carpenters &amp; The Corn Exchange</text>
+<text x="946.0" y="734" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Low and Slow BBQ, Popadoms &amp; Arcadia Coffee</text>
+<text x="946.0" y="760" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• Riff Raff, Harrison Rabbitt, VJ Nails &amp; Optic Shop</text>
+<text x="946.0" y="786" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#5A4E3F; font-weight:400;">• BR Stores, Classic African Foods &amp; St David’s Hospice</text>
+<text x="946.0" y="812" style="font-family:'Plus Jakarta Sans', 'Helvetica Neue', 'Arial', sans-serif; font-size:11.2px; fill:#1D1914; font-weight:400;">12 chain/public plots remain (NatWest, McDonald’s, Greggs).</text>
+
+  <line x1="46" y1="872" x2="1354" y2="872" stroke="#CFC3AC" stroke-width="1"/>
+  <text x="46" y="890" class="footer">Source: Newport High Street Master Archive (1844–2026). National/regional chains include UK multiples, clearing banks, GPO, utilities &amp; national charities.</text>
+  <text x="1354" y="890" text-anchor="end" class="footer" style="font-weight:700; fill:#7C1F16;">NEWPORT CORNUCOPIA</text>
+</svg>

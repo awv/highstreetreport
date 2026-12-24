@@ -6,6 +6,7 @@ Generates Plate VII (Two Sides of High Street & Chameleon Plots) and
 
 import csv
 import json
+import re
 import subprocess
 from pathlib import Path
 from PIL import Image
@@ -19,6 +20,27 @@ ROWS_CSV = REPO_DIR / "data" / "classified_plot_years.csv"
 STATS_JSON = REPO_DIR / "data" / "summary_stats.json"
 INFO_DIR = REPO_DIR / "infographics"
 SOCIAL_DIR = REPO_DIR / "social"
+
+NATIONAL_CHAIN_RE = re.compile(
+    r"\b(singer|bradbury & co|stead & simpson|eastman'?s|maypole dairy|george oliver|w\.?\s*h\.?\s*smith|"
+    r"marks and spencer|h\.?\s*samuel|trueform|cash & co|hepworth|montague burton|fifty shilling|john collier|"
+    r"weaver to wearer|alexandre|great universal|universal stores|british home stores|hills and steele|hills & steele|"
+    r"mac fisheries|national provincial|national westminster|natwest|lloyds bank|barclays|martins bank|midland bank|"
+    r"united counties bank|county of glos|london and provincial bank|abbey national|halifax|cheltenham and gloucester|"
+    r"provincial building|principality|general post office|newport post office|post office|western mail|bbc cymru|"
+    r"salisbury'?s|salisburys|g\.?\s*a\.?\s*dunn|dunn & co|richard shops|willsons|c & a|paige|noel fashions|"
+    r"watches of switzerland|ratners|meesons|max stone|rediffusion|boyds of bond|godfrey & co|spillers|tandy|"
+    r"wimpy|mcdonald'?s|greggs|subway|william hill|betfred|tote offices|specsavers|toni & guy|supasnaps|"
+    r"johnson cleaners|johnsons|bollom|anglian windows|dewhurst|ravel|greenlees|easiephit|van allan|wetherall|"
+    r"manpower|staff uk|careers wales|meridian business|poundworld|pricerite|what!|tenovus|ty hafan|barnado|"
+    r"help the aged|cancer research|yates'?s|chicago rock|reflex|edwards|hogarths|belvilla|ciro citterio|"
+    r"french connection|hawkshead|foster bros|direct raincoat|stone-dri|famous army stores|national fur|"
+    r"maynard'?s|bewlay|supercigs|supernews|slendos|fanbury|style & mantle|whitfields|jay'?s furnishing|"
+    r"f\.?\s*jay & co|victoria tea co|bombay tea co|chinese tea|broomhall|peglers|waller bros|arthur cooper|"
+    r"john dobell|fisons|pearl assurance|wesleyan|scottish equitable|s\.p\.c\.k|promoting christian|"
+    r"south wales electricity|electricity dept|cadbury'?s|cardshops|card shop|civic electrical|atkinsons electrical)\b",
+    re.I
+)
 
 
 def build_plate_7(rows, stats):
@@ -159,6 +181,137 @@ def build_plate_7(rows, stats):
     return "\n".join(svg)
 
 
+def build_plate_8(rows, stats):
+    w, h = 1400, 920
+    svg = [svg_header(w, h, "Local Independents vs. National Chains (1844–2026)")]
+    svg.append(masthead_block(
+        w, "PLATE VIII · OWNERSHIP & CORPORATE WAVES",
+        "Local Independents vs. National Chains (1844–2026)",
+        "Share of active ground-floor frontages held by local independent businesses vs. national/regional chains and public bodies across 182 years"
+    ))
+
+    years = list(range(1844, 2027))
+    sectors = set(stats["sectors"])
+    by_yr = {y: {"nat": 0, "loc": 0} for y in years}
+    for r in rows:
+        y = int(r["Year"])
+        if y not in by_yr or r["Macro_Sector_or_State"] not in sectors:
+            continue
+        if NATIONAL_CHAIN_RE.search(r["Primary_Occupant"]) or NATIONAL_CHAIN_RE.search(r["Full_Cell_Text"].split("|")[0]):
+            by_yr[y]["nat"] += 1
+        else:
+            by_yr[y]["loc"] += 1
+
+    loc_pct = [100.0 * by_yr[y]["loc"] / max(1, by_yr[y]["loc"] + by_yr[y]["nat"]) for y in years]
+    sm_loc = rolling_avg(loc_pct, 1)
+    sm_loc[0], sm_loc[-1] = loc_pct[0], loc_pct[-1]
+
+    # --- PANEL A: 100% Stacked Area (Local bottom, National/Chain top) ---
+    cx0, cx1 = 76, 1210
+    cy0, cy1 = 166, 536
+    cw, ch = cx1 - cx0, cy1 - cy0
+
+    def x_of(yr): return cx0 + (yr - 1844) / (2026 - 1844) * cw
+    def y_of(pct): return cy1 - (pct / 100.0) * ch
+
+    svg.append(f'<text x="{cx0}" y="{cy0-14}" class="sec-head">A. The U-Shaped Ownership Arc: From Victorian Family Firms to Mid-Century Multiples and Back</text>')
+
+    # Background = National/Chains (Slate Navy), Foreground polygon = Local Independents (Forest Emerald)
+    svg.append(f'<rect x="{cx0}" y="{cy0}" width="{cw}" height="{ch}" fill="#274059" fill-opacity="0.9"/>')
+    loc_pts = [f"{x_of(1844):.1f},{cy1:.1f}"] + [f"{x_of(y):.1f},{y_of(v):.1f}" for y, v in zip(years, sm_loc)] + [f"{x_of(2026):.1f},{cy1:.1f}"]
+    svg.append(f'<polygon points="{" ".join(loc_pts)}" fill="#1B5742" fill-opacity="0.93" stroke="{PALETTE["paper"]}" stroke-width="1.2"/>')
+
+    # 50% Parity dashed line
+    y50 = y_of(50)
+    svg.append(f'<line x1="{cx0}" y1="{y50:.1f}" x2="{cx1}" y2="{y50:.1f}" stroke="{PALETTE["paper"]}" stroke-dasharray="5,4" stroke-width="1.3" stroke-opacity="0.85"/>')
+    for pct in (0, 25, 50, 75, 100):
+        yy = y_of(pct)
+        svg.append(f'<text x="{cx0-10}" y="{yy+4:.1f}" text-anchor="end" class="axis-lbl">{pct}%</text>')
+
+    svg.append(f'<line x1="{cx0}" y1="{cy1}" x2="{cx1}" y2="{cy1}" stroke="{PALETTE["rule"]}" stroke-width="1.5"/>')
+    for yr in range(1850, 2030, 10):
+        if yr > 2026: continue
+        xx = x_of(yr)
+        svg.append(f'<line x1="{xx:.1f}" y1="{cy1}" x2="{xx:.1f}" y2="{cy1+6}" stroke="{PALETTE["rule"]}" stroke-width="1.2"/>')
+        if yr != 2020:
+            svg.append(f'<text x="{xx:.1f}" y="{cy1+21}" text-anchor="middle" class="axis-lbl">{yr}</text>')
+    svg.append(f'<line x1="{x_of(2026):.1f}" y1="{cy1}" x2="{x_of(2026):.1f}" y2="{cy1+6}" stroke="{PALETTE["burgundy"]}" stroke-width="1.5"/>')
+    svg.append(f'<text x="{x_of(2026):.1f}" y="{cy1+21}" text-anchor="middle" class="axis-lbl" style="font-weight:700; fill:{PALETTE["burgundy"]};">2026</text>')
+
+    # In-area labels
+    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(40):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:14px; font-weight:800; letter-spacing:1px; fill:#FFF;">LOCAL INDEPENDENT BUSINESSES</text>')
+    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(33):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 35% in 1978 · Rebounded to 71% in 2026</text>')
+    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(80):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:13.5px; font-weight:800; letter-spacing:1px; fill:#FFF;">NATIONAL CHAINS &amp; INSTITUTIONS</text>')
+    svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(73):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#DCE6F0;">Crossed 53% in 1960 · Peaked at 65.2% (30 of 46 plots) in 1978</text>')
+
+    # Key dots placed directly on actual trough (1977 on smoothed curve) and 2026 endpoint
+    trough_yr = min(range(1940, 1990), key=lambda y: sm_loc[y - 1844])
+    for myr, mlbl, dy in [(trough_yr, "1977–78 Chain Peak: 65.2%", 20), (2026, "2026: 70.7% Local", 28)]:
+        mx, my = x_of(myr), y_of(sm_loc[myr - 1844])
+        svg.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="5" fill="#F5EFE1" stroke="{PALETTE["burgundy"]}" stroke-width="2"/>')
+        anch = "end" if myr == 2026 else "middle"
+        svg.append(f'<text x="{mx - (10 if myr == 2026 else 0):.1f}" y="{my+dy:.1f}" text-anchor="{anch}" style="font-family:{FONT_SANS}; font-size:11px; font-weight:800; fill:#FFF;">{esc(mlbl)}</text>')
+
+    # Right KPI column
+    kx = 1228
+    kpis = [
+        ("100%", "Local in 1845", "57 of 57 shops", "#1B5742"),
+        ("65.2%", "Chains in 1978", "30 of 46 frontages", "#274059"),
+        ("70.7%", "Local in 2026", "29 of 41 frontages", "#1B5742"),
+    ]
+    for idx, (num, kh, ks, kcol) in enumerate(kpis):
+        ky = cy0 + idx * 126
+        svg.append(f'<rect x="{kx}" y="{ky}" width="126" height="112" rx="4" fill="{PALETTE["paper_card"]}" stroke="{PALETTE["rule_light"]}"/>')
+        svg.append(f'<rect x="{kx}" y="{ky}" width="5" height="112" rx="2" fill="{kcol}"/>')
+        svg.append(f'<text x="{kx+16}" y="{ky+42}" style="font-family:{FONT_SERIF}; font-size:28px; font-weight:800; fill:{kcol};">{num}</text>')
+        svg.append(f'<text x="{kx+16}" y="{ky+66}" style="font-family:{FONT_SANS}; font-size:11px; font-weight:700; fill:{PALETTE["ink"]};">{esc(kh)}</text>')
+        svg.append(f'<text x="{kx+16}" y="{ky+84}" style="font-family:{FONT_SANS}; font-size:10px; fill:{PALETTE["ink_muted"]};">{esc(ks)}</text>')
+
+    # --- PANEL B: Three Era Ownership Snapshots ---
+    by0 = 584
+    svg.append(f'<text x="46" y="{by0}" class="sec-head">B. Three Snapshots of High Street Ownership</text>')
+    era_cards = [
+        ("1860 · The Local Family Street", "98% Local Independents", "#1B5742", [
+            "Almost every shopfront bore a Newport family name:",
+            "• Nappers (Grocers) &amp; Henry Dew (Draper)",
+            "• James Ewins (Confectioner) &amp; Edgar Fennell (Fish)",
+            "• Mrs Morgan Evans (Books) &amp; Mrs Holmes (Millinery)",
+            "• Thomas Jacob Jones &amp; E.J. Phillips (Chemists)",
+            "Only one national/civic institution (General Post Office)."
+        ]),
+        ("1960 · Mid-Century National Multiples", "53% National Chains & Public Bodies (42 plots)", "#274059", [
+            "Corporate multiples claimed over half the street:",
+            "• Montague Burton, John Collier, Alexandre &amp; Dunn",
+            "• British Home Stores, W.H. Smith &amp; Trueform Boots",
+            "• Wimpy Bar, Mac Fisheries &amp; Watches of Switzerland",
+            "• Nat. Provincial, Martins &amp; Lloyds Banks + GPO",
+            "Local stalwarts (Masters, Cordy, Esdaile) held 47%."
+        ]),
+        ("2026 · The Independent Cultural Return", "71% Local Independents", "#7C1F16", [
+            "As chain fashion left for retail parks, locals returned:",
+            "• Le Pub, McCann’s, Carpenters &amp; The Corn Exchange",
+            "• Low and Slow BBQ, Popadoms &amp; Arcadia Coffee",
+            "• Riff Raff, Harrison Rabbitt, VJ Nails &amp; Optic Shop",
+            "• BR Stores, Classic African Foods &amp; St David’s Hospice",
+            "12 chain/public plots remain (NatWest, McDonald’s, Greggs)."
+        ]),
+    ]
+    card_w = (w - 92 - 36) / 3
+    for idx, (ctitle, cbadge, ccol, clines) in enumerate(era_cards):
+        cx = 46 + idx * (card_w + 18)
+        cy = by0 + 14
+        svg.append(f'<rect x="{cx:.1f}" y="{cy}" width="{card_w:.1f}" height="248" rx="4" fill="{PALETTE["paper_card"]}" stroke="{PALETTE["rule_light"]}"/>')
+        svg.append(f'<rect x="{cx:.1f}" y="{cy}" width="{card_w:.1f}" height="6" rx="2" fill="{ccol}"/>')
+        svg.append(f'<text x="{cx+16:.1f}" y="{cy+30}" style="font-family:{FONT_SERIF}; font-size:15px; font-weight:800; fill:{PALETTE["ink"]};">{esc(ctitle)}</text>')
+        svg.append(f'<text x="{cx+16:.1f}" y="{cy+50}" style="font-family:{FONT_MONO}; font-size:11px; font-weight:700; fill:{ccol};">{esc(cbadge)}</text>')
+        svg.append(f'<line x1="{cx+16:.1f}" y1="{cy+60}" x2="{cx+card_w-16:.1f}" y2="{cy+60}" stroke="{PALETTE["rule_light"]}"/>')
+        for l_i, line in enumerate(clines):
+            svg.append(f'<text x="{cx+16:.1f}" y="{cy+84 + l_i*26}" style="font-family:{FONT_SANS}; font-size:11.2px; fill:{PALETTE["ink"] if l_i in (0,5) else PALETTE["ink_muted"]}; font-weight:{"700" if l_i == 0 else "400"};">{line}</text>')
+
+    svg.append(footer_block(w, h, "Source: Newport High Street Master Archive (1844–2026). National/regional chains include UK multiples, clearing banks, GPO, utilities & national charities."))
+    return "\n".join(svg)
+
+
 def build_social_card(filename, kicker, big_num, headline, body_line, accent_col):
     w, h = 1200, 630
     svg = [
@@ -175,7 +328,7 @@ def build_social_card(filename, kicker, big_num, headline, body_line, accent_col
         f'<text x="92" y="432" style="font-family:{FONT_BODY}; font-size:23px; fill:{PALETTE["ink_muted"]};">{esc(body_line)}</text>',
         f'<line x1="92" y1="520" x2="{w-56}" y2="520" stroke="{PALETTE["rule_light"]}" stroke-width="1.5"/>',
         f'<text x="92" y="560" style="font-family:{FONT_SANS}; font-size:18px; font-weight:700; fill:{PALETTE["ink"]};">The Changing Soul of Newport High Street (1744–2026)</text>',
-        f'<text x="{w-56}" y="560" text-anchor="end" style="font-family:{FONT_MONO}; font-size:17px; font-weight:700; fill:{PALETTE["burgundy"]};">awv.github.io/highstreetreport</text>',
+        f'<text x="{w-56}" y="560" text-anchor="end" style="font-family:{FONT_MONO}; font-size:17px; font-weight:700; fill:{PALETTE["burgundy"]};">hs.newportcornucopia.co.uk</text>',
         f'</svg>',
     ]
     svg_p = SOCIAL_DIR / f"{filename}.svg"
@@ -201,6 +354,12 @@ def main():
     render_svg_to_png(p7_svg, p7_png, 1400, 940)
     print(f"✔ Generated {p7_svg.name} and {p7_png.name} (2800×1880px)")
 
+    p8_svg = INFO_DIR / "08_independents_vs_chains.svg"
+    p8_png = INFO_DIR / "08_independents_vs_chains.png"
+    p8_svg.write_text(build_plate_8(rows, stats), encoding="utf-8")
+    render_svg_to_png(p8_svg, p8_png, 1400, 920)
+    print(f"✔ Generated {p8_svg.name} and {p8_png.name} (2800×1840px)")
+
     build_social_card(
         "card_01_clothes_extinction",
         "THE VANISHING CLOTHES SHOP",
@@ -224,6 +383,14 @@ def main():
         "Pubs, live music & dining now lead the street",
         "Le Pub, The Corn Exchange, McCann's & cafes anchor 23 of 41 active frontages.",
         "#1B5742",
+    )
+    build_social_card(
+        "card_04_independent_revival",
+        "WHO OWNS HIGH STREET?",
+        "70.7%",
+        "Local independents have retaken High Street",
+        "After chains peaked at 65% in 1978, local businesses now hold 29 of 41 active plots.",
+        "#9A7432",
     )
 
 

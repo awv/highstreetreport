@@ -619,7 +619,7 @@ def build_infographic_4(data):
     svg.append(masthead_block(
         w, "PLATE IV · SPATIAL ANATOMY OF THE STREET",
         "Door-by-Door: Four Eras of Newport High Street (1850–2026)",
-        "Every recorded property plot color-coded by ground-floor trade across four benchmark years (1850, 1910, 1960, 2026), showing intersecting lanes and demolished ends"
+        "Every recorded property plot colour-coded by ground-floor trade across four benchmark years (1850, 1910, 1960, 2026), showing intersecting lanes and demolished ends"
     ))
 
     snap_years = ["1850", "1910", "1960", "2026"]
