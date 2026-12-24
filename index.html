@@ -1929,8 +1929,8 @@
         topSectors, arrivals, departures, totalArr, totalDep
       };
 
-      const topHtml = topSectors.map(([s, c]) =>
-        `<li><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SECTOR_COLORS[s]};margin-right:6px;"></span><strong>${s}</strong> — ${c} plots</li>`
+      const topHtml = topSectors.map(([s, c], idx) =>
+        `<li style="justify-content:space-between; align-items:center;${idx < topSectors.length - 1 ? ' border-bottom:1px dotted var(--rule-light); padding-bottom:0.35rem;' : ''}"><span style="display:inline-flex; align-items:center; gap:0.45rem;"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${SECTOR_COLORS[s]};flex:none;"></span><span>${s}</span></span><strong style="font-family:var(--font-mono); white-space:nowrap;">${c} ${c === 1 ? 'plot' : 'plots'}</strong></li>`
       ).join('');
 
       const arrHtml = arrivals.length
@@ -1955,10 +1955,10 @@
           </div>
         </div>
         <div class="mc-grid">
-          <div class="mc-box">
+          <div class="mc-box" style="border-inline-start:4px solid var(--accent-gold);">
             <h4>The Street in ${y}</h4>
-            <p style="margin:0 0 0.55rem;"><strong>${yd.active_plots} active frontages</strong> (${yd.distinct_businesses} distinct ground-floor shops) · <strong>${yd.vacant} vacant</strong> (${vacPct}%).</p>
-            <ul class="mc-shops">${topHtml}</ul>
+            <p style="margin:0 0 0.65rem; padding-bottom:0.5rem; border-bottom:1px dotted var(--rule-light);"><strong>${yd.active_plots} active frontages</strong> (${yd.distinct_businesses} distinct ground-floor shops) · <strong>${yd.vacant} vacant</strong> (${vacPct}%).</p>
+            <ul class="mc-shops" style="gap:0.5rem;">${topHtml}</ul>
           </div>
           <div class="mc-box">
             <h4>Arrived &amp; Departed in ${y}</h4>
