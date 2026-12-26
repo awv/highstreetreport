@@ -161,12 +161,11 @@
       padding-block-end: 1.5rem;
       margin-block-end: 2.25rem;
     }
-    .masthead-brand {
-      font-family: var(--font-masthead);
-      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
-      color: var(--ink);
-      margin: 0;
-      line-height: 1.1;
+    .masthead-logo {
+      display: block;
+      inline-size: min(100%, 34rem);
+      block-size: auto;
+      margin: 0 auto 0.85rem;
     }
     .masthead-meta {
       display: flex;
@@ -1024,8 +1023,8 @@
     </nav>
 
     <header class="masthead">
-      <p class="masthead-brand">Newport Cornucopia</p>
-      <h1 class="headline" style="margin-block-start:0.85rem;">The Changing Soul of Newport High Street</h1>
+      <img class="masthead-logo" src="./media/newport_cornucopia_masthead.png" alt="The Newport Cornucopia" width="1134" height="135">
+      <h1 class="headline" style="margin-block-start:0.25rem;">The Changing Soul of Newport High Street</h1>
       <p class="deck">How one street changed from coaching inns and family drapers to pubs, cafes, and live music venues.</p>
     </header>
 
