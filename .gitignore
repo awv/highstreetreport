@@ -1,3 +1,7 @@
+# Keep raw spreadsheets, classified datasets, and build scripts off the public GitHub Pages repo
+data/
+
+# macOS / Python clutter
 .DS_Store
 __pycache__/
 *.pyc
