@@ -621,9 +621,14 @@ def main():
     }}
     .clipping-grid {{
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.9rem;
       align-items: start;
+    }}
+    @media (max-width: 680px) {{
+      .clipping-grid {{
+        grid-template-columns: 1fr;
+      }}
     }}
     .clipping-card {{
       margin: 0;
@@ -1262,16 +1267,24 @@ def main():
 
       <p>Around these early inns, early nineteenth-century records offer tentative flashes of a working river port—including a single 1801 entry under <code>No.37</code> noting <em>“John Wells? Carpenter and Boat Builder”</em>, a reminder of how closely the yards behind the West side communicated with the Usk quays and Pillgwenlly wharves. Two decades later, the opening of the <em>Masonic Hall</em> at <code>No.15</code> in 1821 and the publication of <em>Pigot’s Directory</em> in 1822 bring Georgian High Street into sharper focus. Wine merchant David Harrhy, ironmonger Thomas Hawkins at <code>No.45</code>, saddler and harness maker J. Llewelyn Brown at <code>No.46</code>, grocer Peter Napper at <code>No.65</code>, surgeon and county coroner William Brewer at <code>No.66</code>, and bootmaker Morris Morris at <code>No.73</code> already formed the spine of a self-contained market town. Most evocative of all are tentative entries in 1822 and 1830 placing <em>John Frost</em> around <code>Nos.52–53</code>. Long before he marched down Stow Hill at the head of the Chartists toward the Westgate Hotel in November 1839, Newport’s famous draper and reformist mayor was rooted in the daily commercial life of High Street.</p>
 
-      <aside class="clipping-strip" aria-label="18th-century Heath Cock newspaper notices">
-        <div class="clipping-kicker">From the 18th-Century Press · The Heath Cock (No.1, by Newport Bridge)</div>
+      <aside class="clipping-strip" aria-label="18th- and early 19th-century High Street inn newspaper notices">
+        <div class="clipping-kicker">From the Early Press · Three Great Inns of High Street (1771–1812)</div>
         <div class="clipping-grid">
           <figure class="clipping-card">
             <img src="./media/adverts/heathcock_1771_stray_cow.jpg" alt="1771 newspaper notice placed by William Davis of the Heath Cock, Newport, regarding a stray cow" loading="lazy">
-            <figcaption><strong>September 1771:</strong> Landlord <em>William Davis, of the Heath Cock</em> gives nine final days to claim a cow that had strayed in June. Under old estray law, a stray animal had to be proclaimed (“cried”) by town criers in three different market towns—and formally kept for a year and a day to give the owner time to claim it—before it could legally be sold to cover its feed and stabling.</figcaption>
+            <figcaption><strong>September 1771 · The Heath Cock (No.1):</strong> Landlord <em>William Davis</em> gives nine final days to claim a cow that had strayed in June. Under old estray law, a stray animal had to be proclaimed (“cried”) by town criers in three different market towns—and formally kept for a year and a day to give the owner time to claim it—before it could legally be sold to cover its feed and stabling.</figcaption>
           </figure>
           <figure class="clipping-card">
             <img src="./media/adverts/heathcock_auction_hay.jpg" alt="18th-century auction notice at the Sign of the Heath-Cock, near the Bridge in Newport, for 120 tons of hay handy for shipping" loading="lazy">
-            <figcaption><strong>Auction “at the Sign of the Heath-Cock, near the Bridge”:</strong> An auction of 120 tons of hay “very handy for shipping”—showing both why coaching inns appear so often in 18th-century papers and how closely High Street tied into the River Usk trade.</figcaption>
+            <figcaption><strong>Auction “at the Sign of the Heath-Cock, near the Bridge”:</strong> An auction of 120 tons of hay “very handy for shipping”—showing both why coaching inns appear so often in early newspapers and how closely High Street tied into the River Usk trade.</figcaption>
+          </figure>
+          <figure class="clipping-card">
+            <img src="./media/adverts/kings_head_1812_auction.jpg" alt="1812 auction notice at the King's Head Inn, Newport, for Marshfield estates" loading="lazy">
+            <figcaption><strong>c. 1812 · King’s Head Inn (Nos.7–8):</strong> A Marshfield estate auction naming <em>Sir Charles Morgan</em> (Tredegar House), the daily <em>London to Milford</em> mail road, and young Newport solicitor <em>Mr. Prothero, Jun.</em>—later coal magnate Thomas Prothero, famous rival of Chartist leader John Frost.</figcaption>
+          </figure>
+          <figure class="clipping-card">
+            <img src="./media/adverts/carpenters_arms_1806_auction.jpg" alt="1806 auction notice at the Carpenter's Arms, Newport, for ash plantation and coppice wood at St. Julian's Wood" loading="lazy">
+            <figcaption><strong>November 1806 · Carpenter’s Arms (No.9):</strong> Auction of ash and coppice woodland at <em>St. Julian’s Wood</em> near Caerleon, noting the weekly “Market Boat” trading down the River Usk from Caerleon to Bristol.</figcaption>
           </figure>
         </div>
       </aside>
