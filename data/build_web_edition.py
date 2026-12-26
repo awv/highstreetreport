@@ -214,7 +214,7 @@ def main():
     }}
 
     .broadsheet {{
-      max-inline-size: 76rem;
+      max-inline-size: 92rem;
       margin-inline: auto;
       background-color: var(--paper);
       border: 1px solid var(--rule);
