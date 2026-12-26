@@ -33,7 +33,7 @@ NATIONAL_CHAIN_RE = re.compile(
     r"wimpy|mcdonald'?s|greggs|subway|william hill|betfred|tote offices|specsavers|toni & guy|supasnaps|"
     r"johnson cleaners|johnsons|bollom|anglian windows|dewhurst|ravel|greenlees|easiephit|van allan|wetherall|"
     r"manpower|staff uk|careers wales|meridian business|poundworld|pricerite|what!|tenovus|ty hafan|barnado|"
-    r"help the aged|cancer research|yates'?s|chicago rock|reflex|edwards|hogarths|belvilla|ciro citterio|"
+    r"help the aged|cancer research|yates'?s|chicago rock|reflex|edwards|belvilla|ciro citterio|"
     r"french connection|hawkshead|foster bros|direct raincoat|stone-dri|famous army stores|national fur|"
     r"maynard'?s|bewlay|supercigs|supernews|slendos|fanbury|style & mantle|whitfields|jay'?s furnishing|"
     r"f\.?\s*jay & co|victoria tea co|bombay tea co|chinese tea|broomhall|peglers|waller bros|arthur cooper|"
@@ -240,13 +240,13 @@ def build_plate_8(rows, stats):
 
     # In-area labels
     svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(40):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:14px; font-weight:800; letter-spacing:1px; fill:#FFF;">LOCAL INDEPENDENT BUSINESSES</text>')
-    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(33):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 35% in 1978 · Rebounded to 71% in 2026</text>')
+    svg.append(f'<text x="{x_of(1888):.1f}" y="{y_of(33):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#E6F2EC;">100% in 1845 · Dipped to 35% in 1978 · Rebounded to 76% in 2026</text>')
     svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(80):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:13.5px; font-weight:800; letter-spacing:1px; fill:#FFF;">NATIONAL CHAINS &amp; INSTITUTIONS</text>')
     svg.append(f'<text x="{x_of(1962):.1f}" y="{y_of(73):.1f}" text-anchor="middle" style="font-family:{FONT_SANS}; font-size:11px; font-weight:600; fill:#DCE6F0;">Crossed 53% in 1960 · Peaked at 65.2% (30 of 46 plots) in 1978</text>')
 
     # Key dots placed directly on actual trough (1977 on smoothed curve) and 2026 endpoint
     trough_yr = min(range(1940, 1990), key=lambda y: sm_loc[y - 1844])
-    for myr, mlbl, dy in [(trough_yr, "1977–78 Chain Peak: 65.2%", 20), (2026, "2026: 70.7% Local", 28)]:
+    for myr, mlbl, dy in [(trough_yr, "1977–78 Chain Peak: 65.2%", 20), (2026, "2026: 75.6% Local", 28)]:
         mx, my = x_of(myr), y_of(sm_loc[myr - 1844])
         svg.append(f'<circle cx="{mx:.1f}" cy="{my:.1f}" r="5" fill="#F5EFE1" stroke="{PALETTE["burgundy"]}" stroke-width="2"/>')
         anch = "end" if myr == 2026 else "middle"
@@ -257,7 +257,7 @@ def build_plate_8(rows, stats):
     kpis = [
         ("100%", "Local in 1845", "57 of 57 shops", "#1B5742"),
         ("65.2%", "Chains in 1978", "30 of 46 frontages", "#274059"),
-        ("70.7%", "Local in 2026", "29 of 41 frontages", "#1B5742"),
+        ("75.6%", "Local in 2026", "31 of 41 frontages", "#1B5742"),
     ]
     for idx, (num, kh, ks, kcol) in enumerate(kpis):
         ky = cy0 + idx * 126
@@ -287,13 +287,13 @@ def build_plate_8(rows, stats):
             "• Nat. Provincial, Martins &amp; Lloyds Banks + GPO",
             "Local stalwarts (Masters, Cordy, Esdaile) held 47%."
         ]),
-        ("2026 · The Independent Cultural Return", "71% Local Independents", "#7C1F16", [
+        ("2026 · The Independent Cultural Return", "76% Local Independents", "#7C1F16", [
             "As chain fashion left for retail parks, locals returned:",
             "• Le Pub, McCann’s, Carpenters &amp; The Corn Exchange",
             "• Low and Slow BBQ, Popadoms &amp; Arcadia Coffee",
             "• Riff Raff, Harrison Rabbitt, VJ Nails &amp; Optic Shop",
-            "• BR Stores, Classic African Foods &amp; St David’s Hospice",
-            "12 chain/public plots remain (NatWest, McDonald’s, Greggs)."
+            "• Hogarths, Classic African Foods &amp; St David’s Hospice",
+            "10 chain/public plots remain (NatWest, McDonald’s, Greggs)."
         ]),
     ]
     card_w = (w - 92 - 36) / 3
@@ -387,9 +387,9 @@ def main():
     build_social_card(
         "card_04_independent_revival",
         "WHO OWNS HIGH STREET?",
-        "70.7%",
+        "75.6%",
         "Local independents have retaken High Street",
-        "After chains peaked at 65% in 1978, local businesses now hold 29 of 41 active plots.",
+        "After chains peaked at 65% in 1978, local businesses now hold 31 of 41 active plots.",
         "#9A7432",
     )
 
