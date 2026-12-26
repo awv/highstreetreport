@@ -322,14 +322,14 @@ def main():
     .masthead {{
       text-align: center;
       border-block-end: 3px double var(--rule);
-      padding-block-end: 1.5rem;
-      margin-block-end: 2.25rem;
+      padding-block: 1.65rem 2.25rem;
+      margin-block-end: 2.75rem;
     }}
     .masthead-logo {{
       display: block;
       inline-size: min(100%, 34rem);
       block-size: auto;
-      margin: 0 auto 0.85rem;
+      margin: 0 auto 1.75rem;
     }}
     .masthead-meta {{
       display: flex;
@@ -356,11 +356,12 @@ def main():
     }}
     .deck {{
       font-family: var(--font-body);
-      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      font-size: clamp(1.02rem, 1.35vw, 1.18rem);
       color: var(--ink-muted);
-      max-inline-size: 52rem;
-      margin: 0.6rem auto 0;
+      max-inline-size: 44rem;
+      margin: 1.15rem auto 0;
       font-style: italic;
+      text-wrap: balance;
     }}
 
     /* Prose Column */
@@ -1188,7 +1189,7 @@ def main():
 
     <header class="masthead">
       <img class="masthead-logo" src="./media/newport_cornucopia_masthead.png" alt="The Newport Cornucopia" width="1134" height="135">
-      <h1 class="headline" style="margin-block-start:0.25rem;">The Changing Soul of Newport High Street</h1>
+      <h1 class="headline" style="line-height:1.18;">The Changing Soul of<br>Newport High Street</h1>
       <p class="deck">How one street changed from coaching inns and family drapers to pubs, cafes, and live music venues.</p>
     </header>
 
