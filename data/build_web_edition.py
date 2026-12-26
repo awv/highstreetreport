@@ -246,28 +246,28 @@ def main():
       font-size: 0.8rem;
     }}
     .edition-tabs {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      inline-size: 100%;
     }}
-    .edition-label {{
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-inline-end: 0.25rem;
+    @media (max-width: 680px) {{
+      .edition-tabs {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
     }}
     .edition-tab {{
       text-decoration: none;
       font-weight: 700;
       color: var(--ink);
-      padding: 0.3rem 0.72rem;
+      padding: 0.38rem 0.72rem;
       border-radius: 3px;
       border: 1px solid var(--rule-light);
       background: var(--paper-card);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }}
     .edition-tab:hover {{
       border-color: var(--accent);
@@ -1189,12 +1189,7 @@ def main():
 
     <header class="masthead">
       <p class="masthead-brand">Newport Cornucopia</p>
-      <div class="masthead-meta">
-        <span>Newport, Monmouthshire</span>
-        <span>114 Properties</span>
-        <span>1744–2026</span>
-      </div>
-      <h1 class="headline">The Changing Soul of Newport High Street</h1>
+      <h1 class="headline" style="margin-block-start:0.85rem;">The Changing Soul of Newport High Street</h1>
       <p class="deck">How one street changed from coaching inns and family drapers to pubs, cafes, and live music venues.</p>
     </header>
 
@@ -1646,7 +1641,7 @@ def main():
     </div>
 
     <footer style="border-block-start: 3px double var(--rule); margin-block-start: 2.5rem; padding-block-start: 1.25rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-family:var(--font-sans); font-size:0.82rem; color:var(--ink-muted);">
-      <span><strong>Newport Cornucopia</strong> — Researched from Newport Reference Library street directories, local newspapers, and Goad maps.</span>
+      <span>A <strong>Newport Cornucopia</strong> Research Project.</span>
       <a href="#top" onclick="window.scrollTo({{top:0,behavior:'smooth'}});return false;" style="color:var(--accent); font-weight:700; text-decoration:none;">Back to top ↑</a>
     </footer>
   </article>

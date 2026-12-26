@@ -102,24 +102,29 @@ def build_walk_html():
       font-family: var(--font-sans);
       font-size: 0.8rem;
     }}
-    .edition-tabs {{ display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }}
-    .edition-label {{
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-inline-end: 0.25rem;
+    .edition-tabs {{
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      inline-size: 100%;
+    }}
+    @media (max-width: 680px) {{
+      .edition-tabs {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
     }}
     .edition-tab {{
       text-decoration: none;
       font-weight: 700;
       color: var(--ink);
-      padding: 0.3rem 0.72rem;
+      padding: 0.38rem 0.72rem;
       border-radius: 3px;
       border: 1px solid var(--rule-light);
       background: var(--paper-card);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }}
     .edition-tab:hover {{ border-color: var(--accent); color: var(--accent); }}
     .edition-tab.is-active {{ background: var(--accent); color: #fff; border-color: var(--accent); }}

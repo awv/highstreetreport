@@ -246,28 +246,28 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
       font-size: 0.8rem;
     }}
     .edition-tabs {{
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.5rem;
+      inline-size: 100%;
     }}
-    .edition-label {{
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-inline-end: 0.25rem;
+    @media (max-width: 680px) {{
+      .edition-tabs {{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }}
     }}
     .edition-tab {{
       text-decoration: none;
       font-weight: 700;
       color: var(--ink);
-      padding: 0.3rem 0.72rem;
+      padding: 0.38rem 0.72rem;
       border-radius: 3px;
       border: 1px solid var(--rule-light);
       background: var(--paper-card);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }}
     .edition-tab:hover {{
       border-color: var(--accent);
@@ -552,7 +552,6 @@ def build_tapestry_html(n_doors: int, east_count: int, west_count: int):
         <a class="edition-tab" href="./flows.html">What Shops Became</a>
         <a class="edition-tab" href="./walk.html">Walk Down High Street</a>
       </div>
-      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">{n_doors} Doors × {N_YEARS} Years</span>
     </nav>
 
     <header class="masthead">
