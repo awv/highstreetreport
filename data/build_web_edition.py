@@ -1267,7 +1267,7 @@ def main():
         <div class="clipping-grid">
           <figure class="clipping-card">
             <img src="./media/adverts/heathcock_1771_stray_cow.jpg" alt="1771 newspaper notice placed by William Davis of the Heath Cock, Newport, regarding a stray cow" loading="lazy">
-            <figcaption><strong>September 1771:</strong> Landlord <em>William Davis, of the Heath Cock</em> gives nine final days to claim a cow that had strayed in June. Under old estray law, a stray animal had to be proclaimed (“cried”) by town criers in three different market towns before a landlord could legally sell it to cover its feed and stabling.</figcaption>
+            <figcaption><strong>September 1771:</strong> Landlord <em>William Davis, of the Heath Cock</em> gives nine final days to claim a cow that had strayed in June. Under old estray law, a stray animal had to be proclaimed (“cried”) by town criers in three different market towns—and formally kept for a year and a day to give the owner time to claim it—before it could legally be sold to cover its feed and stabling.</figcaption>
           </figure>
           <figure class="clipping-card">
             <img src="./media/adverts/heathcock_auction_hay.jpg" alt="18th-century auction notice at the Sign of the Heath-Cock, near the Bridge in Newport, for 120 tons of hay handy for shipping" loading="lazy">
