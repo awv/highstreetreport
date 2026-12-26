@@ -601,6 +601,53 @@ def main():
       color: #fff;
     }}
 
+    /* Vintage Newspaper Clippings & Archival Photo Strips */
+    .clipping-strip {{
+      margin: 1.75rem 0 2.1rem;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-light);
+      border-block-start: 3px solid var(--accent-gold);
+      border-radius: 4px;
+      padding: 0.9rem 1rem 1rem;
+    }}
+    .clipping-kicker {{
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-block-end: 0.65rem;
+    }}
+    .clipping-grid {{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 0.9rem;
+      align-items: start;
+    }}
+    .clipping-card {{
+      margin: 0;
+      background: var(--paper);
+      border: 1px solid var(--rule-light);
+      padding: 0.5rem;
+      border-radius: 2px;
+    }}
+    .clipping-card img {{
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+      filter: sepia(0.18) contrast(1.04);
+      border: 1px solid rgba(58, 49, 38, 0.22);
+      cursor: zoom-in;
+    }}
+    .clipping-card figcaption {{
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      line-height: 1.45;
+      color: var(--ink-muted);
+      padding-block-start: 0.5rem;
+    }}
+
     /* Interactive Panels */
     .interactive-panel {{
       background: var(--paper-card);
@@ -1214,6 +1261,20 @@ def main():
       <p>During the century before regular town directories and systematic street numbering took hold, High Street enters the historical record mostly through its great coaching and posting inns, alongside well-known townspeople such as surgeons and prominent shop owners. That early prominence does not mean Georgian High Street lacked everyday shops—rather, coaching inns, posting houses, pubs, and leading tradespeople were the ones most likely to advertise in early regional newspapers or be named as venues for auctions, public meetings, and stagecoach departures. The earliest anchor point uncovered so far in this ongoing research appears in 1744 at <code>No.1</code>, immediately beside the river crossing, where William Morgan kept the <em>Heathcock Inn</em>. Under a succession of landlords—William Hughes in the 1760s, William Davis in the 1780s, Henry Jones in the 1820s, and John and Sarah Church in the 1840s—the <em>Heathcock</em> greeted arrivals off the bridge for 106 years before evolving into the <em>Bridge Hotel</em> in 1850 and finally falling to bridge-approach widening in 1894. Nine years after the <em>Heathcock</em> first appears, the <em>King’s Head Inn</em> enters the record in 1753 at <code>Nos.7</code> and <code>7-8</code>. Outlasting every other commercial name on the street, the <em>King’s Head</em> logged an astonishing 260 active years before closing as a hotel after 2012 and becoming <em>King’s Court Apartments</em> in 2016. Just across Carpenter’s Arms Lane at <code>No.9</code>, Richard Hopkins was keeping the <em>Carpenters Arms</em> by 1785—an inn that had also hosted council meetings in the mid-eighteenth century; though wine merchants <em>John Dobell &amp; Co.</em> held the primary directory listing at <code>No.9</code> between 1873 and 1952 (with a shop at the front and the pub set further back in the building in later years), a public house still trades there as <em>Carpenters</em> in 2026, spanning 242 years of Newport history.</p>
 
       <p>Around these early inns, early nineteenth-century records offer tentative flashes of a working river port—including a single 1801 entry under <code>No.37</code> noting <em>“John Wells? Carpenter and Boat Builder”</em>, a reminder of how closely the yards behind the West side communicated with the Usk quays and Pillgwenlly wharves. Two decades later, the opening of the <em>Masonic Hall</em> at <code>No.15</code> in 1821 and the publication of <em>Pigot’s Directory</em> in 1822 bring Georgian High Street into sharper focus. Wine merchant David Harrhy, ironmonger Thomas Hawkins at <code>No.45</code>, saddler and harness maker J. Llewelyn Brown at <code>No.46</code>, grocer Peter Napper at <code>No.65</code>, surgeon and county coroner William Brewer at <code>No.66</code>, and bootmaker Morris Morris at <code>No.73</code> already formed the spine of a self-contained market town. Most evocative of all are tentative entries in 1822 and 1830 placing <em>John Frost</em> around <code>Nos.52–53</code>. Long before he marched down Stow Hill at the head of the Chartists toward the Westgate Hotel in November 1839, Newport’s famous draper and reformist mayor was rooted in the daily commercial life of High Street.</p>
+
+      <aside class="clipping-strip" aria-label="18th-century Heath Cock newspaper notices">
+        <div class="clipping-kicker">From the 18th-Century Press · The Heath Cock (No.1, by Newport Bridge)</div>
+        <div class="clipping-grid">
+          <figure class="clipping-card">
+            <img src="./media/adverts/heathcock_1771_stray_cow.jpg" alt="1771 newspaper notice placed by William Davis of the Heath Cock, Newport, regarding a stray cow" loading="lazy">
+            <figcaption><strong>September 1771:</strong> Landlord <em>William Davis, of the Heath Cock</em> places a notice for a stray cow cried in three market towns—a glimpse of how early inns acted as public noticeboards for the surrounding countryside.</figcaption>
+          </figure>
+          <figure class="clipping-card">
+            <img src="./media/adverts/heathcock_auction_hay.jpg" alt="18th-century auction notice at the Sign of the Heath-Cock, near the Bridge in Newport, for 120 tons of hay handy for shipping" loading="lazy">
+            <figcaption><strong>Auction “at the Sign of the Heath-Cock, near the Bridge”:</strong> An auction of 120 tons of hay “very handy for shipping”—showing both why coaching inns appear so often in 18th-century papers and how closely High Street tied into the River Usk trade.</figcaption>
+          </figure>
+        </div>
+      </aside>
 
       <h2 id="sec-victorian">The Self-Sufficient Victorian Emporium (1844–1889)</h2>
       <p>By 1844, propelled by the opening of Newport’s Town Dock in 1842 and surging Monmouthshire coal exports, street-wide directory coverage leaps to fifty-seven active ground-floor shops—with not a single vacant frontage recorded. What distinguishes mid-Victorian High Street from any modern shopping street is that it did not merely retail goods manufactured elsewhere; it actively fashioned, cured, stitched, and blended what it sold on the premises. In 1845, four-fifths of the street was dedicated to feeding, clothing, shoeing, or equipping the town and its horse-drawn hinterland.</p>
@@ -1863,7 +1924,7 @@ def main():
     const lightboxClose = document.getElementById('lightbox-close');
 
     if (lightbox && lightboxImg && lightboxClose) {{
-      document.querySelectorAll('.plate-frame img').forEach(img => {{
+      document.querySelectorAll('.plate-frame img, .clipping-card img').forEach(img => {{
         img.addEventListener('click', () => {{
           lightboxImg.src = img.src;
           lightboxImg.alt = img.alt;
