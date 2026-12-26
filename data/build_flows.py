@@ -399,19 +399,17 @@ def build_flows_html():
 </head>
 <body>
   <main class="broadsheet">
-    <nav class="edition-bar" aria-label="Newport Cornucopia Special Edition">
+    <nav class="edition-bar" aria-label="High Street sections">
       <div class="edition-tabs">
-        <span class="edition-label">Special Edition:</span>
-        <a class="edition-tab" href="./index.html">← Main Broadsheet Report</a>
-        <a class="edition-tab" href="./tapestry.html">Supplement I · Tapestry</a>
-        <a class="edition-tab is-active" href="./flows.html" aria-current="page">Supplement II · Trade Reincarnation</a>
-        <a class="edition-tab" href="./walk.html">Supplement III · Street Walk</a>
+        <a class="edition-tab" href="./index.html">← Main Report</a>
+        <a class="edition-tab" href="./tapestry.html">High Street Tapestry</a>
+        <a class="edition-tab is-active" href="./flows.html" aria-current="page">What Shops Became</a>
+        <a class="edition-tab" href="./walk.html">Walk Down High Street</a>
       </div>
-      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Plot-by-Plot Sankey · 114 Doorways</span>
     </nav>
 
     <header class="masthead">
-      <p class="masthead-kicker">Newport Cornucopia · Special Supplement II</p>
+      <p class="masthead-kicker">Newport Cornucopia</p>
       <h1 class="headline">Trade Reincarnation: What High Street’s Shops Became</h1>
       <p class="deck">Every ribbon below traces exact numbered doorways from one era to the next. Hover or click any band or trade block to inspect the exact shops—from tailors to pubs, and from the General Post Office to The Corn Exchange.</p>
     </header>
@@ -449,8 +447,8 @@ def build_flows_html():
     </section>
 
     <footer style="border-block-start: 3px double var(--rule); margin-block-start: 1.5rem; padding-block-start: 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-muted);">
-      <span><strong>Newport Cornucopia</strong> · Supplement II: Trade Reincarnation Flow (1860–2026)</span>
-      <a href="./index.html" style="color:var(--accent); font-weight:700; text-decoration:none;">← Return to Main Broadsheet Report</a>
+      <span><strong>Newport Cornucopia</strong> · What High Street’s Shops Became (1860–2026)</span>
+      <a href="./index.html" style="color:var(--accent); font-weight:700; text-decoration:none;">← Return to Main Report</a>
     </footer>
   </main>
 

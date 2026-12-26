@@ -577,19 +577,17 @@ def build_walk_html():
 </head>
 <body>
   <main class="broadsheet">
-    <nav class="edition-bar" aria-label="Newport Cornucopia Special Edition">
+    <nav class="edition-bar" aria-label="High Street sections">
       <div class="edition-tabs">
-        <span class="edition-label">Special Edition:</span>
-        <a class="edition-tab" href="./index.html">← Main Broadsheet Report</a>
-        <a class="edition-tab" href="./tapestry.html">Supplement I · Tapestry</a>
-        <a class="edition-tab" href="./flows.html">Supplement II · Trade Reincarnation</a>
-        <a class="edition-tab is-active" href="./walk.html" aria-current="page">Supplement III · Street Walk</a>
+        <a class="edition-tab" href="./index.html">← Main Report</a>
+        <a class="edition-tab" href="./tapestry.html">High Street Tapestry</a>
+        <a class="edition-tab" href="./flows.html">What Shops Became</a>
+        <a class="edition-tab is-active" href="./walk.html" aria-current="page">Walk Down High Street</a>
       </div>
-      <span style="font-family:var(--font-mono); font-size:0.72rem; color:var(--ink-muted);">Stylised Shopfront Elevation · 1844–2026</span>
     </nav>
 
     <header class="masthead">
-      <p class="masthead-kicker">Newport Cornucopia · Special Supplement III</p>
+      <p class="masthead-kicker">Newport Cornucopia</p>
       <h1 class="headline">Walk Down Newport High Street (1844–2026)</h1>
       <p class="deck">Drag the Time Dial to stroll past both sides of High Street in any year. Neighbouring plots occupied by the same firm merge into wide multi-bay frontages, side arcades mark your route, and cleared blocks fade into ghost outlines.</p>
     </header>
@@ -643,8 +641,8 @@ def build_walk_html():
     </section>
 
     <footer style="border-block-start: 3px double var(--rule); margin-block-start: 1.5rem; padding-block-start: 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; font-family:var(--font-sans); font-size:0.8rem; color:var(--ink-muted);">
-      <span><strong>Newport Cornucopia</strong> · Supplement III: Walk Down Newport High Street (1844–2026)</span>
-      <a href="./index.html" style="color:var(--accent); font-weight:700; text-decoration:none;">← Return to Main Broadsheet Report</a>
+      <span><strong>Newport Cornucopia</strong> · Walk Down Newport High Street (1844–2026)</span>
+      <a href="./index.html" style="color:var(--accent); font-weight:700; text-decoration:none;">← Return to Main Report</a>
     </footer>
   </main>
 
