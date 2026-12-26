@@ -137,10 +137,10 @@ def rolling_avg(arr, radius=1):
 # ==============================================================================
 def build_infographic_1(data):
     w, h = 1400, 960
-    svg = [svg_header(w, h, "The Changing Soul of Newport High Street (1744–2026)")]
+    svg = [svg_header(w, h, "The Changing Face of Newport High Street (1744–2026)")]
     svg.append(masthead_block(
         w, "PLATE I · SECTOR COMPOSITION",
-        "The Changing Soul of Newport High Street (1744–2026)",
+        "The Changing Face of Newport High Street (1744–2026)",
         "Share of occupied ground-floor commercial frontages across ten trade sectors (1844–2026), preceded by the 1744–1843 coaching-inn prologue"
     ))
 

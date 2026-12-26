@@ -167,10 +167,10 @@ def main():
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Changing Soul of Newport High Street (1744–2026) — Newport Cornucopia</title>
+  <title>The Changing Face of Newport High Street (1744–2026) — Newport Cornucopia</title>
   <meta name="description" content="An archival investigation tracing 114 numbered properties and 283 years of recorded trade on Newport High Street (1744–2026) for Newport Cornucopia.">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="The Changing Soul of Newport High Street (1744–2026)">
+  <meta property="og:title" content="The Changing Face of Newport High Street (1744–2026)">
   <meta property="og:description" content="From coaching inns and Victorian drapers to the 1972 Old Green clearance and live music venues: 283 years across 114 doors.">
   <meta property="og:url" content="https://hs.newportcornucopia.co.uk/">
   <meta property="og:image" content="https://hs.newportcornucopia.co.uk/social/card_01_clothes_extinction.png">
@@ -1189,7 +1189,7 @@ def main():
 
     <header class="masthead">
       <img class="masthead-logo" src="./media/newport_cornucopia_masthead.png" alt="The Newport Cornucopia" width="1134" height="135">
-      <h1 class="headline" style="line-height:1.18;">The Changing Soul of<br>Newport High Street</h1>
+      <h1 class="headline" style="line-height:1.18;">The Changing Face of<br>Newport High Street</h1>
       <p class="deck">How one street changed from coaching inns and family drapers to pubs, cafes, and live music venues.</p>
     </header>
 
@@ -1199,7 +1199,7 @@ def main():
       <p>By tracking who occupied each of the 114 numbered properties year by year—walking south down the left-hand East side from <code>No.1</code> by Newport Bridge to <code>No.33</code> toward Westgate, and back north up the West side from the <code>NatWest Bank</code> corner and <code>No.34</code> at Bridge Street to <code>No.84</code> beyond Shaftesbury Street—more than a thousand different ground-floor business names emerge across 283 years. Counting ground-floor shops only, the records show a street that grew to an Edwardian peak of ninety-three shops open at the same time in 1906–1908, dressed generations of Newportonians during an interwar menswear boom when over two-fifths of the street sold clothes or shoes, lost nearly a third of its historic buildings to twentieth-century road clearances, and eventually reinvented itself after the last clothes shop closed. Today, more than fifty-six per cent of occupied ground-floor units on High Street are pubs, live music venues, cafes, or restaurants—a huge change from a century ago, when the street was overwhelmingly a place to buy clothes, boots, and groceries.</p>
     </div>
 
-    {plate_figure("01_changing_soul_1844_2026", "Plate I: The Changing Soul of Newport High Street (1744–2026)", "<strong>Plate I:</strong> Ground-floor trade sector composition (1844–2026) with the 1744–1843 coaching-inn prologue.")}
+    {plate_figure("01_changing_soul_1844_2026", "Plate I: The Changing Face of Newport High Street (1744–2026)", "<strong>Plate I:</strong> Ground-floor trade sector composition (1844–2026) with the 1744–1843 coaching-inn prologue.")}
 
     <!-- Interactive Scrubber -->
     <section class="interactive-panel" aria-labelledby="scrubber-heading">
@@ -2253,7 +2253,7 @@ def main():
       ctx.stroke();
       ctx.fillStyle = '#1D1914';
       ctx.font = '700 16px "Plus Jakarta Sans", sans-serif';
-      ctx.fillText('The Changing Soul of Newport High Street (1744–2026)', 80, 580);
+      ctx.fillText('The Changing Face of Newport High Street (1744–2026)', 80, 580);
       ctx.fillStyle = '#7C1F16';
       ctx.font = '700 16px "JetBrains Mono", monospace';
       ctx.textAlign = 'right';

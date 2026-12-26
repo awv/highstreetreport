@@ -1,4 +1,4 @@
-# The Changing Soul of Newport High Street (1744–2026)
+# The Changing Face of Newport High Street (1744–2026)
 
 *A look back at the changing shops, pubs, and businesses of Newport’s oldest street across 114 numbered properties and 283 years of recorded trade (1744–2026) for **Newport Cornucopia**.*
 
@@ -8,7 +8,7 @@ For nearly three centuries, High Street has been the commercial heart of Newport
 
 By tracking who occupied each of the 114 numbered properties year by year—walking south down the left-hand East side from `No.1` by Newport Bridge to `No.33` toward Westgate, and back north up the West side from the `NatWest Bank` corner and `No.34` at Bridge Street to `No.84` beyond Shaftesbury Street—more than a thousand different ground-floor business names emerge across 283 years. Counting ground-floor shops only, the records show a street that grew to an Edwardian peak of ninety-three shops open at the same time in 1906–1908, dressed generations of Newportonians during an interwar menswear boom when over two-fifths of the street sold clothes or shoes, lost nearly a third of its historic buildings to twentieth-century road clearances, and eventually reinvented itself after the last clothes shop closed. Today, more than fifty-six per cent of occupied ground-floor units on High Street are pubs, live music venues, cafes, or restaurants—a huge change from a century ago, when the street was overwhelmingly a place to buy clothes, boots, and groceries.
 
-![Plate I: The Changing Soul of Newport High Street (1744–2026)](../infographics/01_changing_soul_1844_2026.png)
+![Plate I: The Changing Face of Newport High Street (1744–2026)](../infographics/01_changing_soul_1844_2026.png)
 
 ---
 

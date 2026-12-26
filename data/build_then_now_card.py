@@ -183,7 +183,7 @@ html = f"""<!DOCTYPE html>
         </div>
       </div>
       <div class="footer">
-        <span class="footer-left">The Changing Soul of Newport High Street (1744–2026)</span>
+        <span class="footer-left">The Changing Face of Newport High Street (1744–2026)</span>
         <span class="footer-url">hs.newportcornucopia.co.uk</span>
       </div>
     </div>

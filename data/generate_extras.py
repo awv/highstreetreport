@@ -327,7 +327,7 @@ def build_social_card(filename, kicker, big_num, headline, body_line, accent_col
         f'<text x="92" y="374" style="font-family:{FONT_SERIF}; font-size:40px; font-weight:800; fill:{PALETTE["ink"]};">{esc(headline)}</text>',
         f'<text x="92" y="432" style="font-family:{FONT_BODY}; font-size:23px; fill:{PALETTE["ink_muted"]};">{esc(body_line)}</text>',
         f'<line x1="92" y1="520" x2="{w-56}" y2="520" stroke="{PALETTE["rule_light"]}" stroke-width="1.5"/>',
-        f'<text x="92" y="560" style="font-family:{FONT_SANS}; font-size:18px; font-weight:700; fill:{PALETTE["ink"]};">The Changing Soul of Newport High Street (1744–2026)</text>',
+        f'<text x="92" y="560" style="font-family:{FONT_SANS}; font-size:18px; font-weight:700; fill:{PALETTE["ink"]};">The Changing Face of Newport High Street (1744–2026)</text>',
         f'<text x="{w-56}" y="560" text-anchor="end" style="font-family:{FONT_MONO}; font-size:17px; font-weight:700; fill:{PALETTE["burgundy"]};">hs.newportcornucopia.co.uk</text>',
         f'</svg>',
     ]
